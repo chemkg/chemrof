@@ -49,6 +49,7 @@ from chemrof.converter.enrichers.base import rewrite_references
 from chemrof.converter.parse import parse_input
 from chemrof.converter.protonation import predict_major_microspecies
 from chemrof.converter.siblings import DEFAULT_MAX_SIBLINGS, _mirror, siblings
+from chemrof.converter.stereonaming import absolute_configuration, stereo_name
 
 logger = logging.getLogger(__name__)
 
@@ -251,9 +252,8 @@ def _mirror_family(entity: dict, mol: Chem.Mol, stripped: Chem.Mol) -> list[dict
         ent = _mol_to_entity(m, "Enantiomer")
         ent["isomeric_smiles_string"] = Chem.MolToSmiles(m)
         ent["enantiomer_form_of"] = agnostic["id"]
-        centers = FindMolChiralCenters(m)
-        if len(centers) == 1:
-            ent["absolute_configuration"] = f"({centers[0][1]})"
+        if config := absolute_configuration(m):
+            ent["absolute_configuration"] = config
         family.append(ent)
     left, right = sorted(family[1:], key=lambda e: e["id"])
     family.append(
@@ -404,9 +404,10 @@ def derive_names(entities: list[dict]) -> None:
             elif _type(e) == "RacemicMixture":
                 agnostic = named(e.get("chirality_agnostic_form"))
                 name = f"rac-{agnostic}" if agnostic else None
-            elif _type(e) == "Enantiomer" and e.get("absolute_configuration"):
+            elif _type(e) == "Enantiomer":
                 agnostic = named(e.get("enantiomer_form_of"))
-                name = f"{e['absolute_configuration']}-{agnostic}" if agnostic else None
+                mol = Chem.MolFromSmiles(e.get("smiles_string", ""))
+                name = stereo_name(mol, agnostic) if agnostic and mol is not None else None
             if name is None and named(acid_of.get(e["id"])):
                 charge = _net_charge(e)
                 if charge:

@@ -14,13 +14,14 @@
 from __future__ import annotations
 
 from rdkit import Chem
-from rdkit.Chem import Descriptors, rdMolDescriptors, inchi, FindMolChiralCenters
+from rdkit.Chem import Descriptors, rdMolDescriptors, inchi
 
 from chemrof.converter.atoms import atom_fields, is_single_atom
 from chemrof.converter.classify import classify_entity
 from chemrof.converter.enrichers.base import Enricher, EnrichmentContext
 from chemrof.converter.inchi import parse_inchi_sublayers
 from chemrof.converter.parse import ParsedInput, parse_input
+from chemrof.converter.stereonaming import absolute_configuration
 
 
 # chemrof type URI prefix
@@ -141,9 +142,8 @@ class ChemConverter:
         # Enantiomer-specific slots
         if entity_type == "Enantiomer":
             obj["isomeric_smiles_string"] = Chem.MolToSmiles(mol, isomericSmiles=True)
-            chiral_centers = FindMolChiralCenters(mol)
-            if len(chiral_centers) == 1:
-                obj["absolute_configuration"] = f"({chiral_centers[0][1]})"
+            if config := absolute_configuration(mol):
+                obj["absolute_configuration"] = config
 
         return obj
 

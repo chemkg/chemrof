@@ -31,6 +31,7 @@ from rdkit.Chem.MolStandardize import rdMolStandardize
 from chemrof.converter.atoms import atom_fields, is_single_atom
 from chemrof.converter.classify import classify_entity
 from chemrof.converter.inchi import parse_inchi_sublayers
+from chemrof.converter.stereonaming import absolute_configuration
 
 logger = logging.getLogger(__name__)
 
@@ -142,9 +143,8 @@ def _build_stereo_graph(entity: dict, mol: Chem.Mol, include_mixture: bool) -> l
         enantiomer["enantiomer_form_of"] = agnostic["id"]
         enantiomer["isomeric_smiles_string"] = Chem.MolToSmiles(iso_mol, isomericSmiles=True)
 
-        centers = FindMolChiralCenters(iso_mol)
-        if len(centers) == 1:
-            enantiomer["absolute_configuration"] = f"({centers[0][1]})"
+        if config := absolute_configuration(iso_mol):
+            enantiomer["absolute_configuration"] = config
 
         enantiomers.append(enantiomer)
 

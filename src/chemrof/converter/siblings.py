@@ -30,7 +30,7 @@ from __future__ import annotations
 import logging
 
 from rdkit import Chem
-from rdkit.Chem import EnumerateStereoisomers, FindMolChiralCenters, inchi
+from rdkit.Chem import EnumerateStereoisomers, inchi
 
 from chemrof.converter.atoms import is_single_atom
 from chemrof.converter.autochain import _mol_to_entity, _strip_stereo
@@ -38,6 +38,7 @@ from chemrof.converter.classify import _is_salt
 from chemrof.converter.convert import ChemConverter
 from chemrof.converter.parse import parse_input
 from chemrof.converter.species import species_of_element
+from chemrof.converter.stereonaming import absolute_configuration
 
 logger = logging.getLogger(__name__)
 
@@ -135,9 +136,8 @@ def _stereo_siblings(entity: dict, mol: Chem.Mol, max_siblings: int) -> list[dic
         ent["isomeric_smiles_string"] = smiles
         if chiral:
             ent["enantiomer_form_of"] = agnostic["id"]
-            centers = FindMolChiralCenters(iso_mol)
-            if len(centers) == 1:
-                ent["absolute_configuration"] = f"({centers[0][1]})"
+            if config := absolute_configuration(iso_mol):
+                ent["absolute_configuration"] = config
         isomers[smiles] = ent
 
     # Group each mirror-image pair (both members present) in a racemic mixture
