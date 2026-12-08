@@ -322,6 +322,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -354,6 +356,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -362,9 +366,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#uri-encoding-of-inchis" class="md-nav__link">
+  <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
-      URI encoding of InChIs
+      Example
     </span>
   </a>
   
@@ -641,6 +645,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -649,9 +655,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#uri-encoding-of-inchis" class="md-nav__link">
+  <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
-      URI encoding of InChIs
+      Example
     </span>
   </a>
   
@@ -676,15 +682,35 @@
   
 
 
-  <h1>URI Encoding</h1>
-
-<h2 id="uri-encoding-of-inchis">URI encoding of InChIs</h2>
-<p>SELECT ?x WHERE {
-  BIND(ENCODE_FOR_URI('InChI=1S/C6H8O6/c7-1-2(8)5-3(9)4(10)6(11)12-5/h2,5,7-8,10-11H,1H2/t2-,5+/m0/s1') as ?x)
-}</p>
-<p><code>InChI=1S/C6H8O6/c7-1-2(8)5-3(9)4(10)6(11)12-5/h2,5,7-8,10-11H,1H2/t2-,5+/m0/s1</code></p>
-<p>===&gt;</p>
-<p><code>InChI%3D1S%2FC6H8O6%2Fc7-1-2%288%295-3%289%294%2810%296%2811%2912-5%2Fh2%2C5%2C7-8%2C10-11H%2C1H2%2Ft2-%2C5%2B%2Fm0%2Fs1</code></p>
+<h1 id="uri-encoding-of-inchis">URI Encoding of InChIs</h1>
+<p>CHEMROF uses <a href="https://www.iupac.org/inchi">InChI</a> strings as the identifier for
+individual chemical entities, so a valid entity IRI is the w3id.org base plus the
+percent-encoded form of the InChI:</p>
+<div class="highlight"><pre><span></span><code>https://w3id.org/chemrof/ChemicalEntity/&lt;InChI percent-encoded&gt;
+</code></pre></div>
+<p>Because an InChI contains characters such as <code>=</code>, <code>/</code>, <code>,</code>, <code>+</code>, <code>#</code> and <code>(</code>
+that are not permitted in an IRI, they are percent-encoded using
+<a href="https://www.w3.org/TR/sparql11-query/#func-encode-for-uri">SPARQL <code>ENCODE_FOR_URI</code></a>.</p>
+<h2 id="example">Example</h2>
+<p>Take the InChI for ascorbic acid (vitamin C):</p>
+<div class="highlight"><pre><span></span><code>InChI=1S/C6H8O6/c7-1-2(8)5-3(9)4(10)6(11)12-5/h2,5,7-8,10-11H,1H2/t2-,5+/m0/s1
+</code></pre></div>
+<p>The following SPARQL query performs the encoding:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span> <span class="nv">?x</span> <span class="k">WHERE</span> <span class="p">{</span>
+  <span class="k">BIND</span><span class="p">(</span><span class="nf">ENCODE_FOR_URI</span><span class="p">(</span><span class="s">&#39;InChI=1S/C6H8O6/c7-1-2(8)5-3(9)4(10)6(11)12-5/h2,5,7-8,10-11H,1H2/t2-,5+/m0/s1&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="nv">?x</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>which returns the percent-encoded string:</p>
+<div class="highlight"><pre><span></span><code>InChI%3D1S%2FC6H8O6%2Fc7-1-2%288%295-3%289%294%2810%296%2811%2912-5%2Fh2%2C5%2C7-8%2C10-11H%2C1H2%2Ft2-%2C5%2B%2Fm0%2Fs1
+</code></pre></div>
+<p>Note that <code>-</code>, <code>_</code> and <code>.</code> are left unencoded, as they are valid in an IRI path
+segment.</p>
+<p>Putting the two together gives the entity IRI:</p>
+<div class="highlight"><pre><span></span><code>https://w3id.org/chemrof/ChemicalEntity/InChI%3D1S%2FC6H8O6%2Fc7-1-2%288%295-3%289%294%2810%296%2811%2912-5%2Fh2%2C5%2C7-8%2C10-11H%2C1H2%2Ft2-%2C5%2B%2Fm0%2Fs1
+</code></pre></div>
+<p>Decoding is the reverse operation: apply
+<a href="https://www.w3.org/TR/sparql11-query/#func-iri">SPARQL <code>IRI</code>, <code>CONCAT</code> or percent-decoding</a>
+to recover the original InChI.</p>
 
 
 

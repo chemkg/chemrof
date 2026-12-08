@@ -831,7 +831,7 @@ they are instances, but can be later translated to OWL classes.</p>
 <p>The schema and overall framework uses <a href="https://linkml.io/linkml">LinkML</a></p>
 <ul>
 <li>Browse the schema here: <a href="http://chemkg.github.io/chemrof">http://chemkg.github.io/chemrof</a></li>
-<li>See the yaml source in the <a href="https://github.com/chemkg/chemrof/blob/master/src/schema">src/schema</a> directory</li>
+<li>See the yaml source in the <a href="https://github.com/chemkg/chemrof/blob/main/src/chemrof/schema">src/schema</a> directory</li>
 </ul>
 <h3 id="schema-organization">Schema Organization</h3>
 <p>The main division is between:</p>
@@ -848,7 +848,7 @@ approach. At the same time we can generate an OBO-style ontology from this repre
 <p><img alt="img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Thalidomide_enantiomers.svg/400px-Thalidomide_enantiomers.svg.png" /></p>
 <p>The <a href="/Enantiomer">Enantiomer class</a> represents a chemical entity that has a form (e.g L/D) specified.</p>
 <p><a href="/Racemic mixture">Racemic mixtures</a> are compounds with equal amounts left and right-handed enantiomers. </p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Schema</label><label for="__tabbed_1_2">Example Data (Turtle)</label><label for="__tabbed_1_3">Example Data (YAML)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Schema</label><label for="__tabbed_1_2">Example Data (Turtle)</label><label for="__tabbed_1_3">Example Data (YAML)</label><label for="__tabbed_1_4">OWL (TBox)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">racemic mixture</span><span class="p">:</span>
@@ -895,20 +895,15 @@ approach. At the same time we can generate an OBO-style ontology from this repre
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>```yaml
-  id: "ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29%2Fs3"
-  type: "RacemicMixture"
-  label: "thalidomide"
-  chebi_iri: "CHEBI:9513"
-  chirality_agnostic_form: "ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29"
-  has_left_enantiomer: "ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29%2Ft9-%2Fm0%2Fs1"
-  has_right_enantiomer: "ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%291</p>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29%2Fs3&quot;</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;RacemicMixture&quot;</span>
+<span class="w">  </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;thalidomide&quot;</span>
+<span class="w">  </span><span class="nt">chebi_iri</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;CHEBI:9513&quot;</span>
+<span class="w">  </span><span class="nt">chirality_agnostic_form</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29&quot;</span>
+<span class="w">  </span><span class="nt">has_left_enantiomer</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29%2Ft9-%2Fm0%2Fs1&quot;</span>
+<span class="w">  </span><span class="nt">has_right_enantiomer</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%291</span>
+</code></pre></div>
 </div>
-</div>
-</div>
-<p>``````</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">OWL (TBox)</label></div>
-<div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;owl:Class</span><span class="w"> </span><span class="na">rdf:about=</span><span class="s">&quot;https://w3id.org/chemrof/ChemicalEntity/InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29%2Fs3&quot;</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;owl:equivalentClass&gt;</span>
@@ -947,7 +942,7 @@ approach. At the same time we can generate an OBO-style ontology from this repre
 <p>Note that a class "Enantiomer" does not really make sense at an OBO level where all chemical entities are classes; it is a metaclass.</p>
 <h2 id="mappings">Mappings</h2>
 <ul>
-<li><a href="https://github.com/chemkg/chemrof/tree/master/schema/sssom">SSSOM</a></li>
+<li><a href="https://github.com/chemkg/chemrof/tree/main/src/chemrof/schema/sssom">SSSOM</a></li>
 </ul>
 <p>Example mappings:</p>
 <table>
@@ -1015,13 +1010,13 @@ approach. At the same time we can generate an OBO-style ontology from this repre
 <h2 id="derived-artefacts">Derived artefacts</h2>
 <p>Currently the main derived artefacts of interest are:</p>
 <ul>
-<li><a href="https://github.com/chemkg/chemrof/tree/master/schema/jsonschema">JSON Schema</a></li>
-<li><a href="https://github.com/chemkg/chemrof/tree/master/schema/shex">ShEx</a></li>
-<li><a href="https://github.com/chemkg/chemrof/tree/master/schema/shacl">SHACL</a></li>
+<li><a href="https://github.com/chemkg/chemrof/tree/main/src/chemrof/schema/jsonschema">JSON Schema</a></li>
+<li><a href="https://github.com/chemkg/chemrof/tree/main/src/chemrof/schema/shex">ShEx</a></li>
+<li><a href="https://github.com/chemkg/chemrof/tree/main/src/chemrof/schema/shacl">SHACL</a></li>
 </ul>
 <p>With care, you also see:</p>
 <ul>
-<li><a href="https://github.com/chemkg/chemrof/tree/master/schema/owl">OWL</a> -- note this should be read as a meta-ontology by OBO people</li>
+<li><a href="https://github.com/chemkg/chemrof/tree/main/src/chemrof/schema/owl">OWL</a> -- note this should be read as a meta-ontology by OBO people</li>
 </ul>
 <h2 id="comparison-with-chebi-and-wikidata">Comparison with CHEBI and Wikidata</h2>
 <p>TODO</p>
