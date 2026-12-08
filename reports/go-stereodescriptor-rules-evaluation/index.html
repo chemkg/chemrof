@@ -1,0 +1,2364 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://chemkg.github.io/chemrof/reports/go-stereodescriptor-rules-evaluation/">
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Stereodescriptors in GO labels: evaluation of the 2026-12-07 proposal, and chemrof's naming tested against it - CHEMROF</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#stereodescriptors-in-go-labels-evaluation-of-the-2026-12-07-proposal-and-chemrofs-naming-tested-against-it" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="CHEMROF" class="md-header__button md-logo" aria-label="CHEMROF" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CHEMROF
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Stereodescriptors in GO labels: evaluation of the 2026-12-07 proposal, and chemrof's naming tested against it
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/chemkg/chemrof/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CHEMROF" class="md-nav__button md-logo" aria-label="CHEMROF" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CHEMROF
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/chemkg/chemrof/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../motivation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Motivation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CLI Reference
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../converter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SMILES Converter
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../uris/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    URI Encoding
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Database
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ontology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Ontology
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Schema
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metaclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Metaclasses
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Explanations
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            Explanations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanations/clinical-assays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Clinical Assays
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanations/fluxomics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fluxomics
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanations/thermodynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reaction Thermodynamics
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-controller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    AI Controller Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Credits
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-how-chemrof-names-things-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. How chemrof names things today
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-proposal-against-iupac-and-chebi" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. The proposal against IUPAC and ChEBI
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The proposal against IUPAC and ChEBI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-what-checks-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 What checks out
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Errors
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-weak-or-incomplete-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Weak or incomplete examples
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-ambiguous-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Ambiguous boundaries
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Gaps
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-test-set-and-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Test set and results
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Recommendations
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-for-the-go-proposal-for-pascale-at-the-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      (a) For the GO proposal (for Pascale, at the call)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-for-chemrof-this-pr-and-follow-ups" class="md-nav__link">
+    <span class="md-ellipsis">
+      (b) For chemrof (this PR, and follow-ups)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reproducing
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="stereodescriptors-in-go-labels-evaluation-of-the-2026-12-07-proposal-and-chemrofs-naming-tested-against-it">Stereodescriptors in GO labels: evaluation of the 2026-12-07 proposal, and chemrof's naming tested against it</h1>
+<p>Date: 2026-12-07.
+Proposal: GO ontology call 2026-12-07, section "Stereodescriptors in GO term labels and definitions: D/L vs R/S"
+(https://wiki.geneontology.org/Ontology_meeting_2026-12-07). This evaluation used a copy of the wiki text
+taken the same day. The wiki is the authoritative version.
+Test set: <code>tests/data/stereodescriptors/go_stereodescriptor_examples.tsv</code> (92 rows). Results:
+<code>results_before.tsv</code> and <code>results_after.tsv</code> in the same directory.</p>
+<h2 id="summary">Summary</h2>
+<p>The proposal's main principle is sound and matches IUPAC and ChEBI. Use D/L for amino acids and
+carbohydrates, sn- for glycerolipids, and CIP R/S for everything else. Take R/S from ChEBI, never by
+analogy. All three R/S claims in the proposal check out against ChEBI structures: L-lactate is (S),
+L-carnitine is (R), and L-erythro-3-methylmalyl-CoA is (2R,3S). L-methylmalonyl-CoA = (R) agrees
+with enzyme usage, but ChEBI has no D/L synonym to check it against. Every class assignment in the
+tables is consistent with the ChEBI label of the example.</p>
+<p>Errors and weak points to fix before the call (details in section 2):</p>
+<ol>
+<li><strong>Optical rotation signs.</strong> The proposal calls (+)/(−) "not stereodescriptors" and drops them from
+   new labels. This is only safe when a D/L or R/S descriptor is also present, as in L(+)-tartrate.
+   1,433 ChEBI labels start with (+)- or (−)-, for example (+)-pinoresinol (CHEBI:40), (−)-menthol
+   (CHEBI:15409) and (+)-borneol (CHEBI:15393). In these the sign is the only thing that tells the two
+   enantiomers apart.</li>
+<li><strong>D-octopine.</strong> The non-proteinogenic row says "the D/L refers to the alpha carbon". In D-octopine
+   (CHEBI:15805), D refers to the 1-carboxyethyl carbon, which is (R). The arginine alpha carbon is L
+   (S). Opine trivial names do not follow the alpha-carbon rule.</li>
+<li><strong>Locants.</strong> "Give the locant when the name needs it" cannot be applied as written, and three
+   examples disagree with ChEBI in opposite directions:</li>
+<li>GO "(3S)-3-hydroxyacyl-CoA" vs ChEBI "(S)-3-hydroxyacyl-CoA" (CHEBI:15455)</li>
+<li>GO "(S)-3-hydroxy-3-methylglutaryl-CoA" vs ChEBI "(3S)-…" (CHEBI:15467)</li>
+<li>GO "(2S)-2-hydroxycarboxylate" vs ChEBI "(2S)-2-hydroxy monocarboxylic acid anion" (CHEBI:58123)</li>
+<li><strong>Relabelling group classes is not exact.</strong> "L-2-hydroxy acid" and "(S)-2-hydroxy acid" do not have
+   the same members. (R)-3-sulfolactate (CHEBI:58738) has the same spatial arrangement as L-lactate,
+   because its C3 sulfur outranks the carboxyl. The same is true of any 2-hydroxy acid with S, Cl or Br
+   at C3. A relabelled term changes extension, and the old label should not become an EXACT synonym.</li>
+<li><strong>Synonym policy contradicts itself.</strong> "EC and Rhea names that use D/L stay as RELATED" conflicts
+   with "L-lactate dehydrogenase … stay as EXACT synonyms": the old GO label and the EC accepted name
+   are the same string.</li>
+<li><strong>"Follow ChEBI" vs "not the inconsistent ChEBI label".</strong> The exceptions section overrides ChEBI
+   (O-acyl-L-carnitine, L-erythro-3-methylmalyl-CoA) without a stated tie-break rule.</li>
+<li><strong>Weak or incomplete examples:</strong></li>
+<li>"glycocholate-type conjugates" carry no D/L.</li>
+<li>"gamma-glutamyl-L-cysteine" omits the glutamyl L. ChEBI has L-gamma-glutamyl-L-cysteine
+     (CHEBI:17515).</li>
+<li>"1D/1L with locant" is illustrated by D-pinitol, which has no locant.</li>
+<li>L-sepiapterin's only stereocentre is an (S)-lactoyl, so the pterin row and the "(R)-lactoyl"
+     row conflict.</li>
+<li><strong>Gaps.</strong> The proposal does not cover:</li>
+<li>E/Z and cis/trans</li>
+<li>anomeric alpha/beta</li>
+<li>steroid alpha/beta</li>
+<li>allo, erythro and threo outside sugars</li>
+<li>meso, LL and DD diamino acids</li>
+<li>racemates (DL-, rac-, (RS)-)</li>
+<li>ent- and epi-</li>
+<li>eicosanoid "12(S)-" style</li>
+<li>partly specified stereo</li>
+</ol>
+<p><strong>chemrof today</strong> names a generated stereoisomer by putting the CIP label of its single stereocentre
+on the parent's name, for example "(S)-glutamate" or "(R)-glycerol 3-phosphate". It gets <strong>16 of the
+86</strong> proposal examples in the GO form. All 16 are single-centre R/S cases. It uses CIP for every
+amino acid, sugar and glycerol, and leaves every multi-centre stereoisomer named by its formula.</p>
+<p><strong>With this PR</strong> chemrof chooses D/L, sn- or CIP by the type of stereocentre, the way IUPAC and ChEBI
+do. It now gets <strong>36 of 86</strong>. Results by section:</p>
+<table>
+<thead>
+<tr>
+<th>section</th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D/L</td>
+<td>0/54</td>
+<td>19/54</td>
+</tr>
+<tr>
+<td>sn</td>
+<td>0/3</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>R/S</td>
+<td>16/25</td>
+<td>16/25</td>
+</tr>
+</tbody>
+</table>
+<p>The 50 that still disagree fall into these groups:</p>
+<ul>
+<li>43 are left unnamed, so chemrof does not get them wrong. 37 of these have several stereo elements;
+  the other 6 are CoA esters, which chemrof's stereo generator does not produce.</li>
+<li>4 have the right configuration but differ only in locant or in where the descriptor goes.</li>
+<li>3 still get CIP where the GO form uses D/L or sn-: L-sepiapterin and the two acyl-sn-glycerol
+  3-phosphate classes.</li>
+</ul>
+<p>The PR also replaces RDKit's legacy CIP perception. The legacy code labels the sulfoxide S of
+L-methionine (S)-S-oxide as (R), mislabels 1D-myo-inositol 3-phosphate and D-pinitol, and finds no
+stereocentres at all in 1D-chiro-inositol.</p>
+<h2 id="1-how-chemrof-names-things-today">1. How chemrof names things today</h2>
+<p>chemrof has no rule-based naming of whole structures. Names come from three places:</p>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>code</th>
+<th>what it does with stereo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>derived names in <code>saturate</code></td>
+<td><code>converter/saturate.py:derive_names</code></td>
+<td>An <code>Enantiomer</code> gets <code>&lt;absolute_configuration&gt;-&lt;parent name&gt;</code> if its parent is named. <code>absolute_configuration</code> is set only when the molecule has exactly one stereocentre, so multi-centre stereoisomers, meso forms and diastereomers keep the formula as their name. Racemates get <code>rac-&lt;parent&gt;</code>. Ions get <code>&lt;acid&gt;(n-)</code> and zwitterions <code>&lt;name&gt; zwitterion</code>.</td>
+</tr>
+<tr>
+<td><code>absolute_configuration</code> slot</td>
+<td><code>convert.py</code>, <code>siblings.py</code>, <code>autochain.py</code>, <code>saturate.py</code></td>
+<td><code>(R)</code>/<code>(S)</code> from RDKit's legacy <code>FindMolChiralCenters</code></td>
+</tr>
+<tr>
+<td>openclatura enricher (optional)</td>
+<td><code>converter/enrichers/openclatura.py</code></td>
+<td>A systematic IUPAC name with full CIP descriptors and locants, for example "(2S)-2-aminopentanedioate". It goes into <code>IUPAC_name</code>, and into <code>name</code> only when the name is still the formula.</td>
+</tr>
+</tbody>
+</table>
+<p>The schema has slots for other systems but nothing fills them:</p>
+<ul>
+<li><code>dl_configuration</code>: an enum (D/L) on monosaccharides only.</li>
+<li><code>relative_configuration</code> and <code>optical_configuration</code>: free strings on <code>Enantiomer</code>.</li>
+</ul>
+<p>The schema has nothing for sn-, cyclitol 1D/1L, erythro/threo or meso as a descriptor (meso compounds
+are typed <code>Stereoisomer</code>). It has nothing for rotation signs either.</p>
+<p>So for the systems in the proposal, chemrof on main:</p>
+<ul>
+<li><strong>D/L:</strong> never generated. L-alanine's mirror image is named "(R)-alanine". L-cysteine comes out as
+  "(R)-cysteine".</li>
+<li><strong>R/S (CIP):</strong> single stereocentre only, and without locants: "(S)-3,6-diaminohexanoate", not "(3S)-".</li>
+<li><strong>sn-:</strong> never. sn-glycerol 3-phosphate comes out as "(R)-glycerol 3-phosphate".</li>
+<li><strong>erythro/threo, meso, cyclitol 1D/1L:</strong> never. These compounds have several centres, so they stay
+  unnamed. openclatura gives a CIP name instead, for example "(2R,3S)-2,3-dihydroxybutanedioate" for
+  meso-tartrate.</li>
+<li><strong>Optical rotation signs:</strong> never generated. They survive only in seed names.</li>
+</ul>
+<h2 id="2-the-proposal-against-iupac-and-chebi">2. The proposal against IUPAC and ChEBI</h2>
+<h3 id="21-what-checks-out">2.1 What checks out</h3>
+<p>Each example was resolved to a ChEBI entity, and CIP labels were computed from the ChEBI structure with
+RDKit's new CIP labeler (Hanson et al. 2018). The legacy labeler was not used because it is wrong in
+places (see 2.6).</p>
+<table>
+<thead>
+<tr>
+<th>claim</th>
+<th>check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L-lactate = (S)</td>
+<td>CHEBI:16651 (S)-lactate, synonym L-lactate</td>
+</tr>
+<tr>
+<td>L-carnitine = (R)</td>
+<td>CHEBI:16347 (R)-carnitine, synonym L-Carnitine; centre computes (R)</td>
+</tr>
+<tr>
+<td>L-methylmalonyl-CoA (old usage) = (R)</td>
+<td>ChEBI has no D/L synonym for either epimer (CHEBI:15465, 15466), so this cannot be checked against ChEBI. It agrees with the methylmalonyl-CoA epimerase/mutase literature.</td>
+</tr>
+<tr>
+<td>L-erythro-3-methylmalyl-CoA = (2R,3S)</td>
+<td>CHEBI:27855: the OH carbon (malate C2) computes R and the methyl carbon (C3) S. Correct.</td>
+</tr>
+<tr>
+<td>L-tartrate = (2R,3R), meso = (2R,3S)</td>
+<td>CHEBI:30924 computes (R,R); CHEBI:30928 (R,S). Correct.</td>
+</tr>
+<tr>
+<td>D-threo-isocitrate</td>
+<td>CHEBI:15562: (2R,3S) in the isocitrate numbering that openclatura uses</td>
+</tr>
+<tr>
+<td>L-methionine (S)-S-oxide</td>
+<td>CHEBI:49031: sulfur (S), alpha carbon (S). Correct. The legacy RDKit labeler says (R) at sulfur.</td>
+</tr>
+<tr>
+<td>(R)-citramalate = D-citramalate</td>
+<td>CHEBI:30934 D-citramalate(2-), synonym (3R)-citramalate</td>
+</tr>
+<tr>
+<td>D-erythro-sphingosine</td>
+<td>CHEBI:16393 computes (2S,3R)</td>
+</tr>
+<tr>
+<td>sn-glycerol 3-phosphate</td>
+<td>CHEBI:15978 computes (R). sn-, not L-, is right (IUPAC-IUB Lip-1.13).</td>
+</tr>
+<tr>
+<td>ChEBI IDs quoted in the text</td>
+<td>CHEBI:16659, 58272, 30924, 38290, 15562, 16347, 75659, 17490 and 27855 all have the labels the text gives</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>class assignments</strong> match ChEBI's label for every example. R/S is used for lactate, malate,
+2-hydroxy acids, 3-hydroxy acids, carnitine, chiral acyl-CoAs, lactaldehyde and acetoin, beta-amino
+acids and terpenoids. D/L is used for amino acids, sugars, alditols, sugar acids, ascorbate,
+isocitrate, pterins and sphingoids.</p>
+<h3 id="22-errors">2.2 Errors</h3>
+<p><strong>E1. Optical rotation signs (section "Not stereodescriptors").</strong> (+)/(−) is a stereodescriptor, just
+not a configurational one. It is redundant only when a D/L or R/S descriptor is also present
+(L(+)-tartrate → L-tartrate is right). For many natural products, ChEBI's label uses the sign <em>as the
+only descriptor</em>:</p>
+<ul>
+<li>(+)-pinoresinol (CHEBI:40)</li>
+<li>(−)-secoisolariciresinol (CHEBI:65004)</li>
+<li>(−)-menthol (CHEBI:15409)</li>
+<li>(+)-neomenthol (CHEBI:15402)</li>
+<li>(+)-borneol (CHEBI:15393)</li>
+</ul>
+<p>In all, 1,433 ChEBI labels begin with "(+)-" or "(−)-". GO uses these in labels such as
+"(+)-borneol dehydrogenase activity". Dropping the sign there merges two enantiomers. Proposed wording:
+<em>"Drop (+)/(−) when the name also has a D/L or R/S descriptor that specifies the configuration.
+Otherwise keep the ChEBI label, which may use the sign as the only descriptor."</em></p>
+<p><strong>E2. D-octopine.</strong> The non-proteinogenic row says "the D/L refers to the alpha carbon". The
+substituted row says "a second, non-amino-acid stereocentre inside the name may take R/S". D-octopine
+contradicts both:</p>
+<ul>
+<li>Its CHEBI:15805 structure is N2-[(R)-1-carboxyethyl]-L-arginine.</li>
+<li>The arginine alpha carbon is (S), which is L.</li>
+<li>The trivial-name "D" describes the carboxyethyl (alanine-derived) carbon, which is (R).</li>
+</ul>
+<p>L-saccharopine is L at both centres. Opine names are trivial names whose single D/L does not refer to
+the amino acid's alpha carbon. The note should say "follow the ChEBI label for opines".</p>
+<p><strong>E3. Locant rule.</strong> "Give the locant when the name needs it" is not decidable, and the examples go both
+ways (see Summary item 3). ChEBI itself is inconsistent, with and without locants:</p>
+<table>
+<thead>
+<tr>
+<th>with a locant</th>
+<th>without a locant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(3S)-3,6-diaminohexanoic acid</td>
+<td>(R)-3-hydroxybutyrate</td>
+</tr>
+<tr>
+<td>(3S)-3-hydroxy-3-methylglutaryl-CoA</td>
+<td>(S)-3-aminoisobutyrate</td>
+</tr>
+</tbody>
+</table>
+<p>Two rules are workable:</p>
+<ul>
+<li>(a) "copy the descriptor, with or without locant, from the ChEBI label", or</li>
+<li>(b) "always give the locant", which follows current IUPAC practice.</li>
+</ul>
+<p>Rule (a) fits the principle and is mechanically checkable. Rule (b) is cleaner but will often differ
+from ChEBI.</p>
+<p><strong>E4. Group-class relabelling changes membership.</strong> D/L is spatial, by analogy with glyceraldehyde.
+CIP depends on substituent priorities. For a group class, "L-x" and "(S)-x" therefore coincide only
+while no member has a substituent that changes the priority order. (R)-3-sulfolactate (CHEBI:58738)
+has the same spatial arrangement as L-lactate: C3 carries sulfur, so CH2SO3⁻ outranks COO⁻. 3-Chloro-
+and 3-mercaptolactate behave the same way. Consequences:</p>
+<ul>
+<li>Relabelling "L-2-hydroxy acid" to "(S)-2-hydroxy acid" (ChEBI CHEBI:17375, a CIP-defined class)
+  changes which substrates the term covers. The old label is not an EXACT synonym.</li>
+<li>The same caveat applies in principle to L-3-hydroxyacyl-CoA vs (3S)-3-hydroxyacyl-CoA, though not
+  for alkyl chains.</li>
+<li>Curators should check the substrate list of each relabelled group term. Where the term was really
+  "the L-configured ones", record the old label as a RELATED or BROAD synonym.</li>
+</ul>
+<p><strong>E5. Synonym policy contradiction.</strong> The principle says EC and Rhea D/L names stay RELATED. The
+exceptions section keeps "L-lactate dehydrogenase" (the EC accepted name and the old GO label) as
+EXACT. Make the scope depend on meaning, not on source:</p>
+<ul>
+<li><strong>EXACT:</strong> the D/L name denotes exactly the same entity or activity (L-lactate = (S)-lactate).</li>
+<li><strong>RELATED (or NARROW/BROAD):</strong> it denotes a different set (E4), or is ambiguous ("L-glycol").</li>
+</ul>
+<p>ChEBI keeps D/L names as related synonyms (L-lactate on CHEBI:16651, L-Carnitine on CHEBI:16347). A GO
+EXACT synonym is a stronger claim than ChEBI makes, which is fine for single entities.</p>
+<p><strong>E6. "Follow ChEBI" vs "GO labels follow this convention, not the inconsistent ChEBI label".</strong> This
+needs an explicit tie-break, for example: <em>"Use the ChEBI label's descriptors, unless ChEBI uses D/L
+for a class this convention puts under R/S. In that case use CIP, computed from the ChEBI structure,
+and report it to ChEBI."</em> That rule also covers O-acyl-D-carnitine (CHEBI:86043), which the text does
+not mention.</p>
+<h3 id="23-weak-or-incomplete-examples">2.3 Weak or incomplete examples</h3>
+<ul>
+<li><strong>"glycocholate-type conjugates"</strong> (peptides row). The name carries no D/L: glycine is achiral, and
+  the steroid configuration is implied by the trivial name. Replace it with a conjugate that has an
+  amino acid D/L, such as N-(indol-3-ylacetyl)-L-aspartate or N-acetyl-L-glutamate.</li>
+<li><strong>"gamma-glutamyl-L-cysteine"</strong>. Under the proposal's own rule, and in ChEBI, this is
+  L-gamma-glutamyl-L-cysteine (CHEBI:17515).</li>
+<li><strong>Cyclitol row.</strong> It says "1D/1L with locant" but gives D-pinitol. The ChEBI labels are D-pinitol
+  (CHEBI:28548) and 1D-chiro-inositol (CHEBI:27372). Say: "1D/1L with locant for myo-inositol
+  derivatives; trivial cyclitol names as in ChEBI."</li>
+<li><strong>L-sepiapterin vs "(R)-lactoyl".</strong> Sepiapterin has one side-chain centre, an (S)-2-hydroxypropanoyl
+  (lactoyl) group. ChEBI's L-sepiapterin (CHEBI:194527) follows the pterin convention, which conflicts
+  with the "lactoyl → R/S" row. State that the pterin convention wins for pterin side chains. Also,
+  "L-erythro" needs both biopterin side-chain centres: CHEBI:136570, (6R)-5,6,7,8-tetrahydrobiopterin,
+  leaves the side chain unspecified.</li>
+<li><strong>Names that differ from the ChEBI label, apart from the descriptor.</strong> Decide whether "name as ChEBI
+  does" covers the whole name or only the descriptor:</li>
+<li>(R)-3-hydroxybutanoate (ChEBI (R)-3-hydroxybutyrate)</li>
+<li>(S)-3-amino-2-methylpropanoate (ChEBI (S)-3-aminoisobutyrate)</li>
+<li>D-sorbitol (ChEBI D-glucitol)</li>
+<li>(R)-carnitinyl-CoA (ChEBI (R)-carnitinyl-CoA betaine)</li>
+<li>UDP-D-galactose (ChEBI UDP-alpha-D-galactose)</li>
+<li>(S)-hyoscyamine (ChEBI (S)-atropine, which the text notes)</li>
+<li><strong>More "L is not S" examples.</strong> Add L-cysteine and L-selenocysteine (both (R)) and L-tartrate
+  ((2R,3R)). The amino-acid examples will matter most to curators.</li>
+</ul>
+<h3 id="24-ambiguous-boundaries">2.4 Ambiguous boundaries</h3>
+<ul>
+<li><strong>Sugar acids vs 2-hydroxy acids, and trioses vs hydroxy aldehydes.</strong> D-glycerate and
+  D-glyceraldehyde take D/L, while (S)-lactate and (S)-lactaldehyde take R/S. That split is ChEBI
+  practice, not an IUPAC rule. 2-Carb-1.1 counts deoxy sugars as monosaccharides, so "L-lactaldehyde"
+  (3-deoxy-L-glyceraldehyde) is a legitimate carbohydrate name. A criterion that reproduces every
+  ChEBI label in the test set, and that chemrof now implements: <em>D/L when every carbon of the C3
+  backbone carries oxygen (glyceraldehyde, glycerate and their phosphates); R/S otherwise.</em></li>
+<li><strong>Substituted amino acids with a second stereocentre.</strong> The row allows "R/S for a second,
+  non-amino-acid stereocentre". ChEBI often uses D/L-style relative prefixes instead:</li>
+<li>threo-3-methyl-L-aspartic acid (CHEBI:47980)</li>
+<li>L-allothreonine (CHEBI:28718)</li>
+<li>L-alloisoleucine (CHEBI:43433)</li>
+<li>trans-4-hydroxy-L-proline (CHEBI:18095)</li>
+<li>meso- and LL-2,6-diaminopimelic acid (CHEBI:16488, 16026)</li>
+</ul>
+<p>The proposal should list allo-, threo/erythro-, cis/trans- and meso/LL/DD for amino acids, and send
+  curators to the ChEBI label.
+- <strong>Beta-amino acids.</strong> R/S, per ChEBI ((3S)-3,6-diaminohexanoic acid). ChEBI keeps "L-beta-lysine" as
+  a related synonym. State that "beta" amino acids are not alpha-amino acids even when the common name
+  says L-beta-.
+- <strong>Peptides.</strong> IUPAC writes every residue's descriptor (L-alanyl-L-alanine). GO examples sometimes
+  leave one out (gamma-glutamyl-L-cysteine). Require all of them.</p>
+<h3 id="25-gaps">2.5 Gaps</h3>
+<p>These classes are not covered and occur in GO labels:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>example (ChEBI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E/Z and cis/trans double bonds</td>
+<td>trans-2-enoyl-CoA (CHEBI:50998), (2E)-…, cis-aconitate</td>
+</tr>
+<tr>
+<td>ring cis/trans</td>
+<td>trans-4-hydroxy-L-proline (CHEBI:18095)</td>
+</tr>
+<tr>
+<td>anomeric alpha/beta</td>
+<td>alpha-D-glucose (CHEBI:17925), UDP-alpha-D-galactose (CHEBI:67119)</td>
+</tr>
+<tr>
+<td>steroid ring alpha/beta</td>
+<td>3beta-hydroxy-Delta(5)-steroid (CHEBI:1722), 5alpha-reductase substrates</td>
+</tr>
+<tr>
+<td>ent-, epi-</td>
+<td>ent-kaurene (CHEBI:15415); 128 ChEBI labels start "ent-"</td>
+</tr>
+<tr>
+<td>eicosanoid style</td>
+<td>12(S)-HPETE (CHEBI:15626): locant outside the parentheses. The proposal puts oxylipins under R/S without saying which format.</td>
+</tr>
+<tr>
+<td>racemates and unspecified</td>
+<td>DL-, rac-, (RS)-, (±)-</td>
+</tr>
+<tr>
+<td>meso, LL, DD</td>
+<td>meso-2,6-diaminopimelate</td>
+</tr>
+<tr>
+<td>non-carbon stereocentres</td>
+<td>sulfoxides (covered by the mixed example), Rp/Sp phosphorothioates</td>
+</tr>
+<tr>
+<td>pseudoasymmetric r/s, axial/planar (Ra/Sa, P/M)</td>
+<td>rare in GO, but should at least be named</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-test-set-and-results">3. Test set and results</h2>
+<p>The 92 rows hold every example in the proposal, including the "drop" forms (they are the same
+entities as the "correct" ones), the exception entities and the "not stereo" S-adenosyl-L-methionine.
+Six controls are added: L-cysteine, plus five gap entities marked <code>gap</code>. The proposal's own examples
+number 86.</p>
+<p>Each row was resolved to a ChEBI ID and structure from ChEBI (semsql build, 2026-12-03). Where the
+named ChEBI entity has no structure (D-glucose, L-fucose, D-glucosamine, D-ribose 5-phosphate,
+D-glucuronate), the open-chain (aldehydo) form was used. For each row, the stereo-free parent was
+seeded into <code>chemrof saturate</code> (stereo generator only) under the parent name. The name chemrof gave the
+row's stereoisomer was then compared with the GO form. openclatura's systematic names are in the TSVs.</p>
+<p>"before" is chemrof main at 543ec2b2. "after" is this PR. "agree" compares the GO form with the
+"after" name, as an exact string.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>section</th>
+<th>entity (GO form)</th>
+<th>ChEBI</th>
+<th>ChEBI label</th>
+<th>chemrof before</th>
+<th>chemrof after</th>
+<th>agree</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>DL:amino-acid</td>
+<td>L-glutamate</td>
+<td>CHEBI:29985</td>
+<td>L-glutamate(1-)</td>
+<td>(S)-glutamate</td>
+<td>L-glutamate</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DL:amino-acid</td>
+<td>D-alanine</td>
+<td>CHEBI:15570</td>
+<td>D-alanine</td>
+<td>(R)-alanine</td>
+<td>D-alanine</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DL:amino-acid</td>
+<td>L-lysyl</td>
+<td>CHEBI:32553</td>
+<td>L-lysyl group</td>
+<td>(S)-lysyl</td>
+<td>L-lysyl</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type (residue)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DL:amino-acid</td>
+<td>L-cysteine</td>
+<td>CHEBI:17561</td>
+<td>L-cysteine</td>
+<td>(R)-cysteine</td>
+<td>L-cysteine</td>
+<td>yes</td>
+<td>control, not in the proposal: L is (R)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>DL:non-proteinogenic</td>
+<td>L-ornithine</td>
+<td>CHEBI:15729</td>
+<td>L-ornithine</td>
+<td>(S)-ornithine</td>
+<td>L-ornithine</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>6</td>
+<td>DL:non-proteinogenic</td>
+<td>L-citrulline</td>
+<td>CHEBI:16349</td>
+<td>L-citrulline</td>
+<td>(S)-citrulline</td>
+<td>L-citrulline</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>7</td>
+<td>DL:non-proteinogenic</td>
+<td>L-homocysteine</td>
+<td>CHEBI:17588</td>
+<td>L-homocysteine</td>
+<td>(S)-homocysteine</td>
+<td>L-homocysteine</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>8</td>
+<td>DL:non-proteinogenic</td>
+<td>L-kynurenine</td>
+<td>CHEBI:16946</td>
+<td>L-kynurenine</td>
+<td>(S)-kynurenine</td>
+<td>L-kynurenine</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>9</td>
+<td>DL:non-proteinogenic</td>
+<td>L-DOPA</td>
+<td>CHEBI:15765</td>
+<td>L-dopa</td>
+<td>(S)-DOPA</td>
+<td>L-DOPA</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>10</td>
+<td>DL:non-proteinogenic</td>
+<td>L-pipecolate</td>
+<td>CHEBI:30633</td>
+<td>L-pipecolate</td>
+<td>(S)-pipecolate</td>
+<td>L-pipecolate</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type (ring N)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>DL:non-proteinogenic</td>
+<td>L-thyroxine</td>
+<td>CHEBI:18332</td>
+<td>L-thyroxine</td>
+<td>(S)-thyroxine</td>
+<td>L-thyroxine</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>12</td>
+<td>DL:non-proteinogenic</td>
+<td>L-selenocysteine</td>
+<td>CHEBI:16633</td>
+<td>L-selenocysteine</td>
+<td>(R)-selenocysteine</td>
+<td>L-selenocysteine</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type; L is (R)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>DL:substituted</td>
+<td>L-saccharopine</td>
+<td>CHEBI:16927</td>
+<td>L-saccharopine</td>
+<td>C11H20N2O6</td>
+<td>C11H20N2O6</td>
+<td>no</td>
+<td>two stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>14</td>
+<td>DL:substituted</td>
+<td>D-octopine</td>
+<td>CHEBI:15805</td>
+<td>D-octopine</td>
+<td>C9H18N4O4</td>
+<td>C9H18N4O4</td>
+<td>no</td>
+<td>two stereocentres: left unnamed (and D is not the alpha carbon, E2)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>DL:substituted</td>
+<td>L-lupinate</td>
+<td>CHEBI:6572</td>
+<td>L-lupinic acid</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td><code>stereo_name()</code> gives L-lupinate. In the pipeline, the parent's C=C is also enumerated as E/Z, so the ChEBI form, whose SMILES leaves the C=C unspecified, is not generated.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>DL:substituted</td>
+<td>N-acetyl-L-glutamate</td>
+<td>CHEBI:44337</td>
+<td>N-acetyl-L-glutamate(2-)</td>
+<td>(S)-N-acetylglutamate</td>
+<td>N-acetyl-L-glutamate</td>
+<td>yes</td>
+<td>D/L placed before the trivial stem</td>
+</tr>
+<tr>
+<td>17</td>
+<td>DL:substituted</td>
+<td>gamma-glutamyl-L-cysteine</td>
+<td>CHEBI:17515</td>
+<td>L-gamma-glutamyl-L-cysteine</td>
+<td>C8H14N2O5S</td>
+<td>C8H14N2O5S</td>
+<td>no</td>
+<td>two stereocentres: left unnamed. The GO form omits the glutamyl L.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>DL:peptide</td>
+<td>D-alanyl-D-alanine</td>
+<td>CHEBI:16576</td>
+<td>D-alanyl-D-alanine</td>
+<td>C6H12N2O3</td>
+<td>C6H12N2O3</td>
+<td>no</td>
+<td>two stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>19</td>
+<td>DL:peptide</td>
+<td>L-cysteinylglycine</td>
+<td>CHEBI:4047</td>
+<td>L-cysteinylglycine</td>
+<td>(R)-cysteinylglycine</td>
+<td>L-cysteinylglycine</td>
+<td>yes</td>
+<td>D/L now chosen by stereocentre type</td>
+</tr>
+<tr>
+<td>20</td>
+<td>DL:peptide</td>
+<td>glycocholate</td>
+<td>CHEBI:29746</td>
+<td>glycocholate</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>11 stereocentres; no D/L in the name at all</td>
+</tr>
+<tr>
+<td>21</td>
+<td>DL:carbohydrate</td>
+<td>D-glucose</td>
+<td>CHEBI:42758</td>
+<td>aldehydo-D-glucose</td>
+<td>C6H12O6</td>
+<td>C6H12O6</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>22</td>
+<td>DL:carbohydrate</td>
+<td>L-fucose</td>
+<td>CHEBI:48204</td>
+<td>aldehydo-L-fucose</td>
+<td>C6H12O5</td>
+<td>C6H12O5</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>23</td>
+<td>DL:carbohydrate</td>
+<td>D-glucosamine</td>
+<td>CHEBI:20993</td>
+<td>aldehydo-D-glucosamine</td>
+<td>C6H13NO5</td>
+<td>C6H13NO5</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>24</td>
+<td>DL:carbohydrate</td>
+<td>D-ribose 5-phosphate</td>
+<td>CHEBI:17797</td>
+<td>aldehydo-D-ribose 5-phosphate</td>
+<td>C5H11O8P</td>
+<td>C5H11O8P</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>25</td>
+<td>DL:carbohydrate</td>
+<td>UDP-D-galactose</td>
+<td>CHEBI:67119</td>
+<td>UDP-alpha-D-galactose</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>9 stereocentres; the anomeric descriptor is missing from the GO form</td>
+</tr>
+<tr>
+<td>26</td>
+<td>DL:triose</td>
+<td>D-glyceraldehyde</td>
+<td>CHEBI:17378</td>
+<td>D-glyceraldehyde</td>
+<td>(R)-glyceraldehyde</td>
+<td>D-glyceraldehyde</td>
+<td>yes</td>
+<td>triose rule</td>
+</tr>
+<tr>
+<td>27</td>
+<td>DL:triose</td>
+<td>D-glyceraldehyde 3-phosphate</td>
+<td>CHEBI:29052</td>
+<td>D-glyceraldehyde 3-phosphate</td>
+<td>(R)-glyceraldehyde 3-phosphate</td>
+<td>D-glyceraldehyde 3-phosphate</td>
+<td>yes</td>
+<td>triose rule</td>
+</tr>
+<tr>
+<td>28</td>
+<td>DL:triose</td>
+<td>L-glyceraldehyde 3-phosphate</td>
+<td>CHEBI:48932</td>
+<td>L-glyceraldehyde 3-phosphate</td>
+<td>(S)-glyceraldehyde 3-phosphate</td>
+<td>L-glyceraldehyde 3-phosphate</td>
+<td>yes</td>
+<td>triose rule</td>
+</tr>
+<tr>
+<td>29</td>
+<td>DL:triose</td>
+<td>D-glycerate</td>
+<td>CHEBI:16659</td>
+<td>D-glycerate</td>
+<td>(R)-glycerate</td>
+<td>D-glycerate</td>
+<td>yes</td>
+<td>triose rule</td>
+</tr>
+<tr>
+<td>30</td>
+<td>DL:triose</td>
+<td>3-phospho-D-glycerate</td>
+<td>CHEBI:58272</td>
+<td>3-phosphonato-D-glycerate(3-)</td>
+<td>(R)-3-phosphoglycerate</td>
+<td>3-phospho-D-glycerate</td>
+<td>yes</td>
+<td>triose rule; D/L placed before the stem</td>
+</tr>
+<tr>
+<td>31</td>
+<td>DL:triose</td>
+<td>2-phospho-D-glycerate</td>
+<td>CHEBI:58289</td>
+<td>2-phosphonato-D-glycerate(3-)</td>
+<td>(R)-2-phosphoglycerate</td>
+<td>2-phospho-D-glycerate</td>
+<td>yes</td>
+<td>triose rule; D/L placed before the stem</td>
+</tr>
+<tr>
+<td>32</td>
+<td>DL:alditol</td>
+<td>D-sorbitol</td>
+<td>CHEBI:17924</td>
+<td>D-glucitol</td>
+<td>C6H14O6</td>
+<td>C6H14O6</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>33</td>
+<td>DL:alditol</td>
+<td>D-mannitol</td>
+<td>CHEBI:16899</td>
+<td>D-mannitol</td>
+<td>C6H14O6</td>
+<td>C6H14O6</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>34</td>
+<td>DL:alditol</td>
+<td>D-arabinitol</td>
+<td>CHEBI:18333</td>
+<td>D-arabinitol</td>
+<td>C5H12O5</td>
+<td>C5H12O5</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>35</td>
+<td>DL:alditol</td>
+<td>ribitol</td>
+<td>CHEBI:15963</td>
+<td>ribitol</td>
+<td>C5H12O5</td>
+<td>C5H12O5</td>
+<td>no</td>
+<td>meso: a Stereoisomer, never named from the parent</td>
+</tr>
+<tr>
+<td>36</td>
+<td>DL:alditol</td>
+<td>erythritol</td>
+<td>CHEBI:17113</td>
+<td>erythritol</td>
+<td>C4H10O4</td>
+<td>C4H10O4</td>
+<td>no</td>
+<td>meso: a Stereoisomer, never named from the parent</td>
+</tr>
+<tr>
+<td>37</td>
+<td>DL:sugar-acid</td>
+<td>D-gluconate</td>
+<td>CHEBI:18391</td>
+<td>D-gluconate</td>
+<td>C6H11O7-</td>
+<td>C6H11O7-</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>38</td>
+<td>DL:sugar-acid</td>
+<td>D-glucuronate</td>
+<td>CHEBI:142686</td>
+<td>aldehydo-D-glucuronate</td>
+<td>C6H9O7-</td>
+<td>C6H9O7-</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>39</td>
+<td>DL:sugar-acid</td>
+<td>L-iduronate</td>
+<td>CHEBI:21338</td>
+<td>aldehydo-L-iduronate</td>
+<td>C6H9O7-</td>
+<td>C6H9O7-</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>40</td>
+<td>DL:sugar-acid</td>
+<td>D-glucarate</td>
+<td>CHEBI:30612</td>
+<td>D-glucarate(2-)</td>
+<td>C6H8O8-2</td>
+<td>C6H8O8-2</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>41</td>
+<td>DL:sugar-acid</td>
+<td>L-tartrate</td>
+<td>CHEBI:30924</td>
+<td>L-tartrate(2-)</td>
+<td>C4H4O6-2</td>
+<td>C4H4O6-2</td>
+<td>no</td>
+<td>two stereocentres: left unnamed (L is (2R,3R))</td>
+</tr>
+<tr>
+<td>42</td>
+<td>DL:sugar-acid</td>
+<td>D-tartrate</td>
+<td>CHEBI:30927</td>
+<td>D-tartrate(2-)</td>
+<td>C4H4O6-2</td>
+<td>C4H4O6-2</td>
+<td>no</td>
+<td>two stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>43</td>
+<td>DL:sugar-acid</td>
+<td>meso-tartrate</td>
+<td>CHEBI:30928</td>
+<td>meso-tartrate(2-)</td>
+<td>C4H4O6-2</td>
+<td>C4H4O6-2</td>
+<td>no</td>
+<td>meso: no meso- naming</td>
+</tr>
+<tr>
+<td>44</td>
+<td>DL:sugar-acid</td>
+<td>D-glucono-1,5-lactone</td>
+<td>CHEBI:16217</td>
+<td>D-glucono-1,5-lactone</td>
+<td>C6H10O6</td>
+<td>C6H10O6</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>45</td>
+<td>DL:ascorbate</td>
+<td>L-ascorbate</td>
+<td>CHEBI:38290</td>
+<td>L-ascorbate</td>
+<td>C6H7O6-</td>
+<td>C6H7O6-</td>
+<td>no</td>
+<td>two stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>46</td>
+<td>DL:ascorbate</td>
+<td>L-dehydroascorbate</td>
+<td>CHEBI:27956</td>
+<td>L-dehydroascorbic acid</td>
+<td>C6H6O6</td>
+<td>C6H6O6</td>
+<td>no</td>
+<td>two stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>47</td>
+<td>DL:ascorbate</td>
+<td>L-gulono-1,4-lactone</td>
+<td>CHEBI:17587</td>
+<td>L-gulono-1,4-lactone</td>
+<td>C6H10O6</td>
+<td>C6H10O6</td>
+<td>no</td>
+<td>several stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>48</td>
+<td>DL:isocitrate</td>
+<td>D-threo-isocitrate</td>
+<td>CHEBI:15562</td>
+<td>D-threo-isocitrate(3-)</td>
+<td>C6H5O7-3</td>
+<td>C6H5O7-3</td>
+<td>no</td>
+<td>two stereocentres: needs threo/erythro</td>
+</tr>
+<tr>
+<td>49</td>
+<td>DL:isocitrate</td>
+<td>D-erythro-isocitrate</td>
+<td>CHEBI:15563</td>
+<td>D-erythro-isocitrate(3-)</td>
+<td>C6H5O7-3</td>
+<td>C6H5O7-3</td>
+<td>no</td>
+<td>two stereocentres: needs threo/erythro</td>
+</tr>
+<tr>
+<td>50</td>
+<td>DL:pterin</td>
+<td>L-erythro-7,8-dihydrobiopterin</td>
+<td>CHEBI:43029</td>
+<td>L-erythro-7,8-dihydrobiopterin</td>
+<td>C9H13N5O3</td>
+<td>C9H13N5O3</td>
+<td>no</td>
+<td>two stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>51</td>
+<td>DL:pterin</td>
+<td>L-sepiapterin</td>
+<td>CHEBI:194527</td>
+<td>L-sepiapterin</td>
+<td>(S)-sepiapterin</td>
+<td>(S)-sepiapterin</td>
+<td>no</td>
+<td>pterin side-chain D/L not implemented; the CIP form is what the "(R)-lactoyl" row would give (2.3)</td>
+</tr>
+<tr>
+<td>52</td>
+<td>DL:pterin</td>
+<td>(6R)-L-erythro-5,6,7,8-tetrahydrobiopterin</td>
+<td>CHEBI:59560</td>
+<td>sapropterin</td>
+<td>C9H15N5O3</td>
+<td>C9H15N5O3</td>
+<td>no</td>
+<td>three stereocentres: left unnamed</td>
+</tr>
+<tr>
+<td>53</td>
+<td>DL:sphingoid</td>
+<td>D-erythro-sphingosine</td>
+<td>CHEBI:16393</td>
+<td>sphingosine</td>
+<td>C18H37NO2</td>
+<td>C18H37NO2</td>
+<td>no</td>
+<td>two stereocentres and a C=C: left unnamed</td>
+</tr>
+<tr>
+<td>54</td>
+<td>DL:cyclitol</td>
+<td>1D-myo-inositol 3-phosphate</td>
+<td>CHEBI:18169</td>
+<td>1D-myo-inositol 3-phosphate</td>
+<td>C6H13O9P</td>
+<td>C6H13O9P</td>
+<td>no</td>
+<td>cyclitol: left unnamed</td>
+</tr>
+<tr>
+<td>55</td>
+<td>DL:cyclitol</td>
+<td>D-pinitol</td>
+<td>CHEBI:28548</td>
+<td>D-pinitol</td>
+<td>C7H14O6</td>
+<td>C7H14O6</td>
+<td>no</td>
+<td>cyclitol: left unnamed</td>
+</tr>
+<tr>
+<td>56</td>
+<td>sn</td>
+<td>sn-glycerol 3-phosphate</td>
+<td>CHEBI:15978</td>
+<td>sn-glycerol 3-phosphate</td>
+<td>(R)-glycerol 3-phosphate</td>
+<td>sn-glycerol 3-phosphate</td>
+<td>yes</td>
+<td>sn rule</td>
+</tr>
+<tr>
+<td>57</td>
+<td>sn</td>
+<td>1,2-diacyl-sn-glycerol 3-phosphate</td>
+<td>CHEBI:29089</td>
+<td>1,2-diacyl-sn-glycerol 3-phosphate</td>
+<td>(R)-1,2-diacylglycerol 3-phosphate</td>
+<td>(R)-1,2-diacylglycerol 3-phosphate</td>
+<td>no</td>
+<td>sn- is derived only for a glycerol substituted at one primary carbon; CIP fallback</td>
+</tr>
+<tr>
+<td>58</td>
+<td>sn</td>
+<td>1-acyl-sn-glycerol 3-phosphate</td>
+<td>CHEBI:16975</td>
+<td>1-acyl-sn-glycerol 3-phosphate</td>
+<td>(R)-1-acylglycerol 3-phosphate</td>
+<td>(R)-1-acylglycerol 3-phosphate</td>
+<td>no</td>
+<td>as row 57</td>
+</tr>
+<tr>
+<td>59</td>
+<td>RS:lactate</td>
+<td>(S)-lactate</td>
+<td>CHEBI:16651</td>
+<td>(S)-lactate</td>
+<td>(S)-lactate</td>
+<td>(S)-lactate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>60</td>
+<td>RS:lactate</td>
+<td>(R)-lactate</td>
+<td>CHEBI:16004</td>
+<td>(R)-lactate</td>
+<td>(R)-lactate</td>
+<td>(R)-lactate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>61</td>
+<td>RS:lactate</td>
+<td>(R)-lactoyl</td>
+<td>CHEBI:149487</td>
+<td>(R)-lactoyl group</td>
+<td>(R)-lactoyl</td>
+<td>(R)-lactoyl</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>62</td>
+<td>RS:malate</td>
+<td>(S)-malate</td>
+<td>CHEBI:15589</td>
+<td>(S)-malate(2-)</td>
+<td>(S)-malate</td>
+<td>(S)-malate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>63</td>
+<td>RS:malate</td>
+<td>(R)-malate</td>
+<td>CHEBI:15588</td>
+<td>(R)-malate(2-)</td>
+<td>(R)-malate</td>
+<td>(R)-malate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>64</td>
+<td>RS:2-hydroxy-acid</td>
+<td>(R)-2-hydroxyglutarate</td>
+<td>CHEBI:15801</td>
+<td>(R)-2-hydroxyglutarate(2-)</td>
+<td>(R)-2-hydroxyglutarate</td>
+<td>(R)-2-hydroxyglutarate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>65</td>
+<td>RS:2-hydroxy-acid</td>
+<td>(S)-mandelate</td>
+<td>CHEBI:17756</td>
+<td>(S)-mandelate</td>
+<td>(S)-mandelate</td>
+<td>(S)-mandelate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>66</td>
+<td>RS:2-hydroxy-acid</td>
+<td>(R)-citramalate</td>
+<td>CHEBI:30934</td>
+<td>D-citramalate(2-)</td>
+<td>(R)-citramalate</td>
+<td>(R)-citramalate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>67</td>
+<td>RS:2-hydroxy-acid</td>
+<td>(2S)-2-hydroxycarboxylate</td>
+<td>CHEBI:58123</td>
+<td>(2S)-2-hydroxy monocarboxylic acid anion</td>
+<td>(S)-2-hydroxycarboxylate</td>
+<td>(S)-2-hydroxycarboxylate</td>
+<td>no</td>
+<td>same configuration; the GO form adds a locant</td>
+</tr>
+<tr>
+<td>68</td>
+<td>RS:2-hydroxy-acid</td>
+<td>(R)-3-sulfolactate</td>
+<td>CHEBI:58738</td>
+<td>(R)-3-sulfolactate</td>
+<td>(R)-3-sulfolactate</td>
+<td>(R)-3-sulfolactate</td>
+<td>yes</td>
+<td>single-centre CIP; spatially "L" (E4)</td>
+</tr>
+<tr>
+<td>69</td>
+<td>RS:3-hydroxy-acid</td>
+<td>(R)-3-hydroxybutanoate</td>
+<td>CHEBI:10983</td>
+<td>(R)-3-hydroxybutyrate</td>
+<td>(R)-3-hydroxybutanoate</td>
+<td>(R)-3-hydroxybutanoate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>70</td>
+<td>RS:3-hydroxy-acid</td>
+<td>(3S)-3-hydroxyacyl-CoA</td>
+<td>CHEBI:15455</td>
+<td>(S)-3-hydroxyacyl-CoA</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>CoA ester (see 4b)</td>
+</tr>
+<tr>
+<td>71</td>
+<td>RS:carnitine</td>
+<td>(R)-carnitine</td>
+<td>CHEBI:16347</td>
+<td>(R)-carnitine</td>
+<td>(R)-carnitine</td>
+<td>(R)-carnitine</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>72</td>
+<td>RS:carnitine</td>
+<td>(S)-carnitine</td>
+<td>CHEBI:11060</td>
+<td>(S)-carnitine</td>
+<td>(S)-carnitine</td>
+<td>(S)-carnitine</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>73</td>
+<td>RS:carnitine</td>
+<td>O-acyl-(R)-carnitine</td>
+<td>CHEBI:75659</td>
+<td>O-acyl-L-carnitine</td>
+<td>(R)-O-acylcarnitine</td>
+<td>(R)-O-acylcarnitine</td>
+<td>no</td>
+<td>same configuration; GO puts the descriptor on the parent "carnitine"</td>
+</tr>
+<tr>
+<td>74</td>
+<td>RS:carnitine</td>
+<td>(R)-carnitinyl-CoA</td>
+<td>CHEBI:41482</td>
+<td>(R)-carnitinyl-CoA betaine</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>CoA ester</td>
+</tr>
+<tr>
+<td>75</td>
+<td>RS:acyl-CoA</td>
+<td>(S)-methylmalonyl-CoA</td>
+<td>CHEBI:15466</td>
+<td>(S)-methylmalonyl-CoA</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>CoA ester</td>
+</tr>
+<tr>
+<td>76</td>
+<td>RS:acyl-CoA</td>
+<td>(R)-methylmalonyl-CoA</td>
+<td>CHEBI:15465</td>
+<td>(R)-methylmalonyl-CoA</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>CoA ester</td>
+</tr>
+<tr>
+<td>77</td>
+<td>RS:hydroxy-carbonyl</td>
+<td>(S)-lactaldehyde</td>
+<td>CHEBI:18041</td>
+<td>(S)-lactaldehyde</td>
+<td>(S)-lactaldehyde</td>
+<td>(S)-lactaldehyde</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>78</td>
+<td>RS:hydroxy-carbonyl</td>
+<td>(R)-acetoin</td>
+<td>CHEBI:15686</td>
+<td>(R)-acetoin</td>
+<td>(R)-acetoin</td>
+<td>(R)-acetoin</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>79</td>
+<td>RS:non-alpha-amino-acid</td>
+<td>(3S)-3,6-diaminohexanoate</td>
+<td>CHEBI:15613</td>
+<td>(3S)-3,6-diaminohexanoic acid</td>
+<td>(S)-3,6-diaminohexanoate</td>
+<td>(S)-3,6-diaminohexanoate</td>
+<td>no</td>
+<td>same configuration; the GO form (and ChEBI) has a locant. Correctly not D/L.</td>
+</tr>
+<tr>
+<td>80</td>
+<td>RS:non-alpha-amino-acid</td>
+<td>(S)-3-amino-2-methylpropanoate</td>
+<td>CHEBI:18188</td>
+<td>(S)-3-aminoisobutyrate</td>
+<td>(S)-3-amino-2-methylpropanoate</td>
+<td>(S)-3-amino-2-methylpropanoate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>81</td>
+<td>RS:terpenoid-alkaloid</td>
+<td>(R)-mevalonate</td>
+<td>CHEBI:36464</td>
+<td>(R)-mevalonate</td>
+<td>(R)-mevalonate</td>
+<td>(R)-mevalonate</td>
+<td>yes</td>
+<td>single-centre CIP</td>
+</tr>
+<tr>
+<td>82</td>
+<td>RS:terpenoid-alkaloid</td>
+<td>(S)-3-hydroxy-3-methylglutaryl-CoA</td>
+<td>CHEBI:15467</td>
+<td>(3S)-3-hydroxy-3-methylglutaryl-CoA</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>CoA ester</td>
+</tr>
+<tr>
+<td>83</td>
+<td>RS:terpenoid-alkaloid</td>
+<td>(S)-hyoscyamine</td>
+<td>CHEBI:17486</td>
+<td>(S)-atropine</td>
+<td>C17H23NO3</td>
+<td>C17H23NO3</td>
+<td>no</td>
+<td>tropane plus tropate centres: left unnamed</td>
+</tr>
+<tr>
+<td>84</td>
+<td>mixed</td>
+<td>L-methionine (S)-S-oxide</td>
+<td>CHEBI:49031</td>
+<td>L-methionine (S)-S-oxide</td>
+<td>C5H11NO3S</td>
+<td>C5H11NO3S</td>
+<td>no</td>
+<td>two stereocentres (C and S): left unnamed</td>
+</tr>
+<tr>
+<td>85</td>
+<td>exception</td>
+<td>O-palmitoyl-(R)-carnitine</td>
+<td>CHEBI:17490</td>
+<td>O-palmitoyl-L-carnitine</td>
+<td>(R)-O-palmitoylcarnitine</td>
+<td>(R)-O-palmitoylcarnitine</td>
+<td>no</td>
+<td>same configuration; descriptor placement as row 73</td>
+</tr>
+<tr>
+<td>86</td>
+<td>exception</td>
+<td>(2R,3S)-3-methylmalyl-CoA</td>
+<td>CHEBI:27855</td>
+<td>L-erythro-3-methylmalyl-CoA</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>CoA ester</td>
+</tr>
+<tr>
+<td>87</td>
+<td>not-stereo</td>
+<td>S-adenosyl-L-methionine</td>
+<td>CHEBI:15414</td>
+<td>S-adenosyl-L-methionine</td>
+<td>(not generated)</td>
+<td>(not generated)</td>
+<td>no</td>
+<td>5 stereocentres: not generated. S- is a locant, as the proposal says.</td>
+</tr>
+<tr>
+<td>88</td>
+<td>gap</td>
+<td>(R)-S-lactoylglutathione</td>
+<td>CHEBI:15694</td>
+<td>(R)-S-lactoylglutathione</td>
+<td>C13H21N3O8S</td>
+<td>C13H21N3O8S</td>
+<td>no</td>
+<td>not in the proposal; GO uses S-D-lactoylglutathione</td>
+</tr>
+<tr>
+<td>89</td>
+<td>gap</td>
+<td>threo-3-methyl-L-aspartate</td>
+<td>CHEBI:47980</td>
+<td>threo-3-methyl-L-aspartic acid</td>
+<td>C5H9NO4</td>
+<td>C5H9NO4</td>
+<td>no</td>
+<td>not in the proposal: threo for an amino acid</td>
+</tr>
+<tr>
+<td>90</td>
+<td>gap</td>
+<td>trans-4-hydroxy-L-proline</td>
+<td>CHEBI:18095</td>
+<td>trans-4-hydroxy-L-proline</td>
+<td>C5H9NO3</td>
+<td>C5H9NO3</td>
+<td>no</td>
+<td>not in the proposal: ring cis/trans</td>
+</tr>
+<tr>
+<td>91</td>
+<td>gap</td>
+<td>meso-2,6-diaminopimelate</td>
+<td>CHEBI:16488</td>
+<td>meso-2,6-diaminopimelic acid</td>
+<td>C7H14N2O4</td>
+<td>C7H14N2O4</td>
+<td>no</td>
+<td>not in the proposal: meso amino acid</td>
+</tr>
+<tr>
+<td>92</td>
+<td>gap</td>
+<td>1D-chiro-inositol</td>
+<td>CHEBI:27372</td>
+<td>1D-chiro-inositol</td>
+<td>C6H12O6</td>
+<td>C6H12O6</td>
+<td>no</td>
+<td>not in the proposal: cyclitol trivial name</td>
+</tr>
+</tbody>
+</table>
+<p>Tally over the proposal's own 86 examples (rows 4 and 88–92 are controls):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agree</td>
+<td>16</td>
+<td>36</td>
+</tr>
+<tr>
+<td>wrong descriptor system, for example (S)-glutamate for L-glutamate</td>
+<td>23</td>
+<td>3 (L-sepiapterin, the two acyl-sn-glycerol 3-phosphate classes)</td>
+</tr>
+<tr>
+<td>right configuration, different locant or placement</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>unnamed or not generated</td>
+<td>43</td>
+<td>43</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-recommendations">4. Recommendations</h2>
+<h3 id="a-for-the-go-proposal-for-pascale-at-the-call">(a) For the GO proposal (for Pascale, at the call)</h3>
+<ol>
+<li><strong>Rotation signs.</strong> Rewrite the "(+)/(−)" bullet (E1). Drop the sign only when D/L or R/S is also
+   present. Otherwise keep the ChEBI label. Move the bullet out of "Not stereodescriptors".</li>
+<li><strong>Locants.</strong> Replace "give the locant when the name needs it" with "copy the descriptor, including
+   any locant, from the ChEBI label". Fix the three examples to match ChEBI: (S)-3-hydroxyacyl-CoA,
+   (3S)-3-hydroxy-3-methylglutaryl-CoA, (2S)-2-hydroxy monocarboxylate. Or adopt "always give the
+   locant" and accept the divergence from ChEBI.</li>
+<li><strong>Tie-break with ChEBI.</strong> Add the E6 rule: use the ChEBI label's descriptors unless ChEBI uses D/L
+   for a class this convention puts under R/S; then compute CIP from the ChEBI structure and report it.</li>
+<li><strong>Synonym scope by meaning.</strong> EXACT when the D/L name denotes the same entity or activity. RELATED
+   or BROAD when it does not (E4, E5), whatever the source (GO, EC or Rhea).</li>
+<li><strong>Check group terms before relabelling.</strong> Before relabelling a group term (L-2-hydroxy acid,
+   L-3-hydroxyacyl-CoA, …) from D/L to R/S, check that its annotated substrates keep their meaning
+   (E4: 3-sulfolactate).</li>
+<li><strong>Fix the examples:</strong></li>
+<li>L-gamma-glutamyl-L-cysteine</li>
+<li>replace "glycocholate-type conjugates"</li>
+<li>D-octopine note (E2)</li>
+<li>cyclitol wording (D-pinitol)</li>
+<li>pterin precedence over the lactoyl rule</li>
+<li>add L-cysteine, L-selenocysteine (R) and L-tartrate (2R,3R) as "L is not S" examples</li>
+<li><strong>Make the C3 boundary explicit.</strong> D/L when every backbone carbon carries O (glyceraldehyde,
+   glycerate and phosphates); R/S otherwise (lactate, lactaldehyde).</li>
+<li><strong>Add short rules for the gaps:</strong></li>
+<li>E/Z and cis/trans</li>
+<li>anomeric alpha/beta (UDP-alpha-D-galactose)</li>
+<li>steroid alpha/beta</li>
+<li>allo, threo/erythro and cis/trans on amino acids</li>
+<li>meso/LL/DD</li>
+<li>racemates (DL-, rac-, (RS)-)</li>
+<li>ent- and epi-</li>
+<li>eicosanoid "12(S)-"</li>
+</ol>
+<p>For most of them the rule is "as in the ChEBI label".
+9. <strong>Tooling.</strong> If GO checks labels against structures, it should use a modern CIP implementation. The
+   legacy RDKit labels are wrong for sulfoxides and cyclitols (2.1).</p>
+<h3 id="b-for-chemrof-this-pr-and-follow-ups">(b) For chemrof (this PR, and follow-ups)</h3>
+<p>Done in this PR:</p>
+<ul>
+<li><strong>New module <code>chemrof.converter.stereonaming</code>.</strong> It chooses the descriptor system by the type of
+  stereocentre:</li>
+<li><strong>D/L at an alpha-amino-acid centre:</strong> a carbon bearing N, H and an acyl carbon C(=O)X, where X is
+    not carbon. This covers free acids, residues, amides and N-substituted derivatives.</li>
+<li><strong>D/L at a triose or C3 sugar-acid centre:</strong> O, H, an acyl C1 and a CH2–O C3.</li>
+<li><strong>sn- for a glycerol C2:</strong> two CH2–O ends. The name is derived for glycerols substituted at one
+    primary carbon, for example "glycerol 3-phosphate" → sn-glycerol 3- or 1-phosphate.</li>
+<li><strong>CIP otherwise.</strong></li>
+</ul>
+<p>D/L and sn- come from the 3D arrangement compared with a reference molecule (L-alanine,
+  D-glyceraldehyde), never from the CIP label. That is why L-cysteine and L-selenocysteine come out
+  right. D/L is placed directly before the trivial-name stem, as ChEBI does: N-acetyl-L-glutamate,
+  3-phospho-D-glycerate.
+- <strong><code>saturate.derive_names</code> uses <code>stereo_name</code>.</strong> Before, it prefixed <code>absolute_configuration</code>.
+- <strong><code>absolute_configuration</code> uses RDKit's new CIP labeler</strong> (<code>rdCIPLabeler</code>) instead of the legacy
+  <code>FindMolChiralCenters</code> labels, in the converter, siblings, autochain and saturate.
+- <strong>Tests (<code>tests/test_stereonaming.py</code>):</strong>
+  - the 92-row ChEBI-derived test set; rows not yet in the GO form are strict xfails with reasons
+  - invariance of every name under random SMILES atom orderings, with implicit or explicit H
+  - scheme classification edge cases: beta-amino acid, ketone vs aldehyde C1, monoacylglycerol
+  - CIP regressions (methionine sulfoxide, chiro-inositol)
+  - saturate integration
+- <strong>Data and script:</strong> <code>tests/data/stereodescriptors/compare_naming.py</code> regenerates the before/after
+  tables.</p>
+<p>Follow-ups, not in this PR:</p>
+<ol>
+<li><strong>Multi-centre naming.</strong> This is most of the remaining gap: sugars, alditols, sugar acids,
+   tartrate, isocitrate, sphingoids, cyclitols.</li>
+<li>The schema already has <code>dl_configuration</code> on <code>Monosaccharide</code>. Fill it with the same
+     reference-handedness method at the highest-numbered stereocentre, numbering from the carbonyl end.</li>
+<li>Add configurational prefixes (D-gluco, D-threo) for open-chain sugars and sugar acids.</li>
+<li>Add erythro/threo for two-centre compounds.</li>
+<li>Add meso- naming for achiral <code>Stereoisomer</code>s from a named parent.</li>
+<li>Add cyclitol 1D/1L locants.</li>
+<li><strong>Partly specified parents.</strong> For CoA esters and other conjugates with fixed stereo in the carrier,
+   the "stereo-free parent" should keep the carrier's centres. Then (R)- and (S)-methylmalonyl-CoA are
+   generated as the two epimers of methylmalonyl-CoA, and named at the free centre only. Today the
+   generator strips every centre, so these are never produced.</li>
+<li><strong>Locants on CIP descriptors.</strong> Take them from openclatura's systematic name when it is installed,
+   or follow the ChEBI-label rule GO settles on (4a.2).</li>
+<li><strong>Placement of CIP descriptors on trivial parents:</strong> O-acyl-(R)-carnitine, the GO form.</li>
+<li><strong>Upstream issues found along the way:</strong></li>
+<li>ChEBI's L-lupinic acid (CHEBI:6572) SMILES does not specify the (E) double bond: it has only one
+     directional bond.</li>
+<li>openclatura names 1D-chiro-inositol without stereodescriptors.</li>
+<li>RDKit's new CIP labeler flips the label at a centre bearing an R-group (<code>*</code>) when H is explicit,
+     because <code>*</code> ranks below H. CIP descriptors on R-group classes, such as ChEBI's
+     (2S)-2-hydroxy monocarboxylic acid, are a convention, not a computed property.</li>
+</ol>
+<h2 id="reproducing">Reproducing</h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># test set (already committed): resolved from a local semsql ChEBI (~/.data/oaklib/chebi.db)</span>
+uv<span class="w"> </span>run<span class="w"> </span>--with<span class="w"> </span>openclatura<span class="w"> </span>python<span class="w"> </span>tests/data/stereodescriptors/compare_naming.py<span class="w"> </span>&gt;<span class="w"> </span>tests/data/stereodescriptors/results_after.tsv
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_stereonaming.py<span class="w"> </span>--doctest-modules<span class="w"> </span>src/chemrof/converter/stereonaming.py
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
