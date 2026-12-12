@@ -796,3 +796,57 @@ def check_groupings(
                f"{counts['known_disagreement']} known disagreements, {counts['FAIL']} fail")
     if counts["FAIL"]:
         raise typer.Exit(code=1)
+
+
+
+@app.command(name="grouping-id")
+def grouping_id(
+    definitions: Path = typer.Option(
+        Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
+    ),
+    config: Optional[Path] = typer.Option(
+        None, "--config", "-c",
+        help="Config file whose 'identifiers:' section sets the identifier policy "
+             "(default: ./config.yaml if present, else built-in defaults).",
+    ),
+    references: Optional[str] = typer.Option(
+        None, "--references", "-r", help="Override grouping.references: 'id' or 'hash' (Merkle).",
+    ),
+    id_mode: Optional[str] = typer.Option(
+        None, "--id-mode", help="Override grouping.id_mode: 'stable_id' or 'hash_as_id'.",
+    ),
+    hash_length: Optional[int] = typer.Option(None, "--hash-length", help="Override grouping.hash.length."),
+    canonical: bool = typer.Option(False, "--canonical", help="Also print the canonical form that is hashed."),
+    only: Optional[list[str]] = typer.Option(None, "--only", help="Restrict output to these class ids."),
+):
+    """Print the definition hash and policy-assigned id of each grouping definition.
+
+    Columns: id, name, definition hash, assigned id (and the canonical form with
+    --canonical). Every identifier choice comes from the identifier policy; see
+    docs/identifiers.md.
+
+    Example:
+
+        chemrof grouping-id --only CHEBI:15889
+    """
+    from chemrof.grouping.evaluate import load_definitions
+    from chemrof.grouping.identifier import assigned_id, canonical_forms, grouping_ids
+    from chemrof.identifier_policy import IdentifierPolicy
+
+    if config is None and Path("config.yaml").exists():
+        config = Path("config.yaml")
+    policy = IdentifierPolicy.load(config, **{
+        "grouping.references": references,
+        "grouping.id_mode": id_mode,
+        "grouping.hash.length": hash_length,
+    })
+    defs = load_definitions(definitions)
+    hashes = grouping_ids(defs, policy)
+    forms = canonical_forms(defs, policy) if canonical else {}
+    for d in defs:
+        if only and d["id"] not in only:
+            continue
+        row = [d["id"], d.get("name", ""), hashes[d["id"]], assigned_id(d["id"], hashes[d["id"]], policy)]
+        if canonical:
+            row.append(json.dumps(forms[d["id"]], sort_keys=True, separators=(",", ":")))
+        typer.echo("\t".join(row))
