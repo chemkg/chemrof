@@ -737,3 +737,62 @@ def _prepare_downloaded_chemont(
     )
     typer.echo(str(labels_parquet))
     typer.echo(str(dictionary_parquet))
+
+
+_DEFINITIONS_HELP = "Directory of grouping definition files named <Metaclass>-<name>.yaml."
+
+
+@app.command(name="classify-groupings")
+def classify_groupings(
+    inputs: list[str] = typer.Argument(help="One or more SMILES strings."),
+    definitions: Path = typer.Option(
+        Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
+    ),
+):
+    """List the grouping classes each molecule is a member of.
+
+    Applies every declarative grouping definition (GroupingBySmarts,
+    GroupingByGenusAndRangeRestriction, AcidAnionGroupingClass, ...) in the
+    definitions directory to each input structure.
+
+    Example:
+
+        chemrof classify-groupings "CCCCCCCCCCCCCCCC(=O)O"
+    """
+    from chemrof.grouping.evaluate import GroupingRegistry
+
+    registry = GroupingRegistry.from_directory(definitions)
+    for smiles in inputs:
+        for class_id in registry.classes():
+            if registry.is_member(class_id, smiles):
+                name = registry.definitions[class_id].get("name", "")
+                typer.echo(f"{smiles}\t{class_id}\t{name}")
+
+
+@app.command(name="check-groupings")
+def check_groupings(
+    definitions: Path = typer.Option(
+        Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
+    ),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Print every example, not only failures."),
+):
+    """Check grouping definitions against their classification examples.
+
+    Each definition's classification_examples lists molecules with the expected
+    membership outcome. Prints a summary and exits non-zero if any example fails
+    (a recorded known_definition_disagreement that holds is not a failure).
+    """
+    from chemrof.grouping.evaluate import GroupingRegistry, check_examples
+
+    rows = check_examples(GroupingRegistry.from_directory(definitions))
+    for r in rows:
+        if verbose or r["status"] == "FAIL":
+            typer.echo(
+                f"{r['status']}\t{r['class_id']}\t{r['class_name']}\t{r['example_entity']}\t"
+                f"{r['example_name']}\texpected={r['expected_member']}\tgot={r['evaluated_member']}"
+            )
+    counts = {s: sum(1 for r in rows if r["status"] == s) for s in ("pass", "known_disagreement", "FAIL")}
+    typer.echo(f"{len(rows)} examples: {counts['pass']} pass, "
+               f"{counts['known_disagreement']} known disagreements, {counts['FAIL']} fail")
+    if counts["FAIL"]:
+        raise typer.Exit(code=1)

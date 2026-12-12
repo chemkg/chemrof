@@ -228,6 +228,7 @@ classes:
       - smarts_string
       - markush_string
       - cxsmiles_string
+      - classification_examples
     slot_usage:
       subtype_of:
         range: ChemicalGroupingClass
@@ -303,6 +304,8 @@ classes:
       - genus
       - smarts_string
     annotations:
+      owl_rendering: subclass_of_genus_only
+      definition_tier: tier1
       owl.template: |-
         SubClassOf({{id}} {{genus}})
     examples:
@@ -325,6 +328,8 @@ classes:
       - min_value
       - max_value
     annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier1
       owl.template: |-
         EquivalentClasses(
           {{id}}
@@ -353,6 +358,8 @@ classes:
       - on_property
       - value
     annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier1
       owl.template: |-
         EquivalentClasses(
           {{id}}
@@ -365,6 +372,158 @@ classes:
       - value: even-numbered fatty acyl-CoA
         description: genus fatty acyl-CoA (CHEBI:37554), on_property carbon_number_parity, value even.
     title: grouping by genus and property value
+  GroupingByGenusAndGroupCount:
+    is_a: MoleculeGroupingClass
+    description: >-
+      A grouping meta-pattern defined as the members of a genus class that have between min_value and
+      max_value occurrences (inclusive; either bound may be omitted) of a counted group. The counted group
+      is a MolecularComponentGroupingClass (e.g. carboxy group, CHEBI:46883) that carries a smarts_string;
+      an occurrence is a distinct atom matching the first atom of that SMARTS. Covers the recurring ChEBI
+      pattern "genus + functional group count" (monocarboxylic, dicarboxylic and tricarboxylic acid; diol,
+      triol; mono-, di- and triglyceride). Renders to an OWL EquivalentClasses axiom with qualified
+      cardinality restrictions on chemrof:has_group; computing the count uses the group's SMARTS.
+    slots:
+      - genus
+      - counted_group
+      - min_value
+      - max_value
+    slot_usage:
+      classifies:
+        range: Molecule
+    defining_slots:
+      - genus
+      - counted_group
+    annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier1
+      owl.template: |-
+        EquivalentClasses(
+          {{id}}
+          ObjectIntersectionOf(
+            {{genus}}{% if min_value is defined and min_value is not none and min_value != '' %}
+            ObjectMinCardinality({{min_value}} chemrof:has_group {{counted_group}}){% endif %}{% if max_value is defined and max_value is not none and max_value != '' %}
+            ObjectMaxCardinality({{max_value}} chemrof:has_group {{counted_group}}){% endif %}
+          )
+        )
+    examples:
+      - value: dicarboxylic acid
+        description: genus carboxylic acid (CHEBI:33575), counted group carboxy group (CHEBI:46883), exactly 2.
+    title: grouping by genus and group count
+  GroupingByIntersection:
+    is_a: MoleculeGroupingClass
+    description: >-
+      A grouping meta-pattern whose members are exactly the entities that are members of every one of
+      two or more named grouping classes (e.g. aromatic amino acid = amino acid and aromatic compound).
+      Renders to an OWL EquivalentClasses axiom over an ObjectIntersectionOf.
+    slots:
+      - intersection_of_classes
+    slot_usage:
+      classifies:
+        range: Molecule
+    defining_slots:
+      - intersection_of_classes
+    annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier2
+      owl.template: |-
+        EquivalentClasses(
+          {{id}}
+          ObjectIntersectionOf({% for c in intersection_of_classes %} {{c}}{% endfor %})
+        )
+    examples:
+      - value: aromatic amino acid
+    title: grouping by intersection
+  GroupingByUnion:
+    is_a: MoleculeGroupingClass
+    description: >-
+      A grouping meta-pattern whose members are the members of any one of two or more named grouping
+      classes (e.g. unsaturated fatty acid = fatty acid with a C=C double bond, or with a C#C triple bond).
+      Renders to an OWL EquivalentClasses axiom over an ObjectUnionOf.
+    slots:
+      - union_of_classes
+    slot_usage:
+      classifies:
+        range: Molecule
+    defining_slots:
+      - union_of_classes
+    annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier2
+      owl.template: |-
+        EquivalentClasses(
+          {{id}}
+          ObjectUnionOf({% for c in union_of_classes %} {{c}}{% endfor %})
+        )
+    examples:
+      - value: unsaturated fatty acid
+    title: grouping by union
+  GroupingByGenusAndDifferentiae:
+    is_a: MoleculeGroupingClass
+    description: >-
+      A genus-differentia grouping meta-pattern whose definition is the conjunction of a genus and one or
+      more differentiae, each a GroupingDifferentia restricting a named ChEMROF property (exact value or
+      integer range) or the count of a named group. This is the general composition form ("tier 2") of
+      which GroupingByGenusAndRangeRestriction, GroupingByGenusAndPropertyValue and
+      GroupingByGenusAndGroupCount are the single-differentia special cases. Renders to an OWL
+      EquivalentClasses axiom; class definitions carry no code, only property names and values.
+    slots:
+      - genus
+      - differentiae
+    slot_usage:
+      classifies:
+        range: Molecule
+    defining_slots:
+      - genus
+      - differentiae
+    annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier2
+      owl.template: |-
+        EquivalentClasses(
+          {{id}}
+          ObjectIntersectionOf(
+            {{genus}}{% for d in differentiae %}{% if d.counted_group is defined and d.counted_group %}{% if d.min_value is defined and d.min_value is not none and d.min_value != '' %}
+            ObjectMinCardinality({{d.min_value}} chemrof:has_group {{d.counted_group}}){% endif %}{% if d.max_value is defined and d.max_value is not none and d.max_value != '' %}
+            ObjectMaxCardinality({{d.max_value}} chemrof:has_group {{d.counted_group}}){% endif %}{% elif d.value is defined and d.value is not none and d.value != '' %}
+            DataHasValue({{d.on_property}} "{{d.value}}"^^{% if d.value_datatype is defined and d.value_datatype %}{{d.value_datatype}}{% else %}xsd:string{% endif %}){% else %}
+            DataSomeValuesFrom({{d.on_property}} DatatypeRestriction(xsd:integer{% if d.min_value is defined and d.min_value is not none and d.min_value != '' %} xsd:minInclusive "{{d.min_value}}"^^xsd:integer{% endif %}{% if d.max_value is defined and d.max_value is not none and d.max_value != '' %} xsd:maxInclusive "{{d.max_value}}"^^xsd:integer{% endif %})){% endif %}{% endfor %}
+          )
+        )
+    examples:
+      - value: hydroxy fatty acid
+        description: genus fatty acid (CHEBI:35366), differentia at least one alcoholic hydroxy group.
+    title: grouping by genus and differentiae
+  GroupingDifferentia:
+    description: >-
+      One differentia of a GroupingByGenusAndDifferentiae definition. Exactly one form is used - counted_group
+      with min_value/max_value (a group count); on_property with value (an exact property value); or
+      on_property with min_value/max_value (an integer range).
+    slots:
+      - on_property
+      - value
+      - value_datatype
+      - min_value
+      - max_value
+      - counted_group
+    title: grouping differentia
+  ClassificationExample:
+    description: >-
+      A molecule used to exercise a grouping class definition, together with the membership outcome
+      expected for it. Positive and negative classification examples make a grouping definition testable -
+      an evaluator applies the definition to the structure and compares its verdict with expected_member.
+    slots:
+      - example_entity
+      - name
+      - smiles_string
+      - expected_member
+      - known_definition_disagreement
+      - description
+    slot_usage:
+      smiles_string:
+        required: true
+      expected_member:
+        required: true
+    title: classification example
   MolecularComponentGroupingClass:
     is_a: ChemicalGroupingClass
     description: 'A grouping class that classifies molecular components. Example: inorganic anion group'
@@ -483,22 +642,86 @@ classes:
   GroupingClassForAcidsOrBases:
     abstract: true
     is_a: MoleculeGroupingClass
+    description: >-
+      Abstract parent of the grouping classes defined by protonation state relative to another grouping.
+      These definitions are charge-agnostic about the referenced grouping - ChEBI keeps acids, their anions,
+      cations and zwitterions as separate classes, so a member is tested by neutralising it to its parent
+      acid/base and testing that parent against the referenced grouping, then comparing net charges.
     slots:
       - conjugate_base_of
       - conjugate_acid_of
+      - zwitterion_of
+    slot_usage:
+      conjugate_base_of:
+        range: MoleculeGroupingClass
+      conjugate_acid_of:
+        range: MoleculeGroupingClass
+      zwitterion_of:
+        range: MoleculeGroupingClass
+        multivalued: false
     title: grouping class for acids or bases
   AcidAnionGroupingClass:
     is_a: GroupingClassForAcidsOrBases
-    description: A molecule grouping class that groups the different ion forms of the base of an acid
-    slot_usage:
-      name:
-        pattern: ate$
+    description: >-
+      A molecule grouping class that groups the conjugate bases (any deprotonated, net negatively charged
+      form) of the members of another grouping, e.g. carboxylic acid anion is the conjugate base of
+      carboxylic acid. Membership is evaluated on the neutralised parent, so the definition does not depend
+      on which protonation state ChEBI chose for a given entry. A specific charge (e.g. acyl-CoA(4-)) is added
+      as a further differentia on elemental_charge.
     defining_slots:
       - conjugate_base_of
+    annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier1
+      owl.template: |-
+        EquivalentClasses(
+          {{id}}
+          ObjectSomeValuesFrom(chemrof:conjugate_base_of {{conjugate_base_of}})
+        )
     examples:
       - value: citrate
       - value: pimelate
+      - value: carboxylic acid anion
+        description: conjugate base of carboxylic acid (CHEBI:33575)
     title: acid anion grouping class
+  BaseCationGroupingClass:
+    is_a: GroupingClassForAcidsOrBases
+    description: >-
+      A molecule grouping class that groups the conjugate acids (any protonated, net positively charged
+      form) of the members of another grouping, e.g. amino-acid cation is the conjugate acid of amino acid.
+      The mirror image of AcidAnionGroupingClass; evaluated on the neutralised parent.
+    defining_slots:
+      - conjugate_acid_of
+    annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier1
+      owl.template: |-
+        EquivalentClasses(
+          {{id}}
+          ObjectSomeValuesFrom(chemrof:conjugate_acid_of {{conjugate_acid_of}})
+        )
+    examples:
+      - value: amino-acid cation
+    title: base cation grouping class
+  ZwitterionGroupingClass:
+    is_a: GroupingClassForAcidsOrBases
+    description: >-
+      A molecule grouping class that groups the zwitterionic tautomers (net charge zero, with both a positive
+      and a negative formal charge) of the members of another grouping, e.g. amino-acid zwitterion.
+      Evaluated on the neutralised parent.
+    defining_slots:
+      - zwitterion_of
+    annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier1
+      owl.template: |-
+        EquivalentClasses(
+          {{id}}
+          ObjectSomeValuesFrom(chemrof:zwitterion_of {{zwitterion_of}})
+        )
+    examples:
+      - value: amino-acid zwitterion
+    title: zwitterion grouping class
   GeneralAcidBaseGroupingClass:
     is_a: GroupingClassForAcidsOrBases
     description: A molecule grouping class that can groups an acid together with all its conjugate bases. physiological
@@ -2416,6 +2639,8 @@ slots:
     range: integer
     minimum_value: 1
     description: The number of carbon atoms in the characteristic (e.g. fatty acyl) chain of a molecule. This is the member-level property over which chain-length grouping classes assert defining range restrictions.
+    comments:
+      - The characteristic chain is the set of carbon atoms joined by carbon-carbon bonds to the carbonyl carbon of a carboxylic acid, carboxylate, carboxylic ester or thioester group (so the carboxy carbon is counted, as in C16 for palmitic acid, and the CoA part of an acyl-CoA is not). It is undefined when a molecule has two or more such chains (e.g. a diacylglycerol), and the chain properties carbon_number, carbon_number_parity, carbon_carbon_double_bond_number, carbon_carbon_triple_bond_number and is_branched are then undefined too.
     title: carbon number
   carbon_carbon_double_bond_number:
     range: integer
@@ -2450,6 +2675,91 @@ slots:
     range: uriorcurie
     description: The XSD datatype CURIE (e.g. xsd:boolean) applied to the literal in value; defaults to xsd:string when omitted.
     title: value datatype
+  zwitterion_of:
+    is_a: tautomer_of
+    multivalued: false
+    description: Connects a zwitterionic tautomer (net charge zero, carrying both positive and negative formal charges) to the uncharged form it is a tautomer of. Example - glycine zwitterion (CHEBI:57305) is a zwitterion of glycine (CHEBI:15428).
+    title: zwitterion of
+  counted_group:
+    range: MolecularComponentGroupingClass
+    description: The group (a MolecularComponentGroupingClass carrying a smarts_string, e.g. carboxy group CHEBI:46883) whose occurrences a group-count grouping or differentia counts.
+    title: counted group
+  intersection_of_classes:
+    range: MoleculeGroupingClass
+    multivalued: true
+    minimum_cardinality: 2
+    description: The grouping classes whose common members form a GroupingByIntersection.
+    title: intersection of classes
+  union_of_classes:
+    range: MoleculeGroupingClass
+    multivalued: true
+    minimum_cardinality: 2
+    description: The grouping classes whose combined members form a GroupingByUnion.
+    title: union of classes
+  differentiae:
+    annotations:
+      owl.ignore: true
+    range: GroupingDifferentia
+    multivalued: true
+    inlined_as_list: true
+    minimum_cardinality: 1
+    description: The differentiae that, conjoined with the genus, define a GroupingByGenusAndDifferentiae.
+    title: differentiae
+  classification_examples:
+    annotations:
+      owl.ignore: true
+    range: ClassificationExample
+    multivalued: true
+    inlined_as_list: true
+    description: Positive and negative example molecules for a grouping class, each with the membership outcome its definition is expected to produce.
+    title: classification examples
+  example_entity:
+    range: uriorcurie
+    description: The identifier (e.g. a ChEBI ID) of the molecule used as a classification example.
+    title: example entity
+  expected_member:
+    range: boolean
+    description: Whether the example molecule is a member of the grouping class (true for a positive example, false for a negative one). For ChEBI classes this is ChEBI's own asserted classification.
+    title: expected member
+  known_definition_disagreement:
+    range: boolean
+    description: True when the grouping definition is known to give the opposite verdict to expected_member for this example. Such examples document a limit of the definition rather than a test failure.
+    title: known definition disagreement
+  carbon_atom_count:
+    range: integer
+    minimum_value: 0
+    description: The total number of carbon atoms in a molecule (compare carbon_number, which counts only the characteristic chain).
+    title: carbon atom count
+  heteroatom_count:
+    range: integer
+    minimum_value: 0
+    description: The number of atoms in a molecule other than carbon and hydrogen. Zero for a hydrocarbon.
+    title: heteroatom count
+  ring_count:
+    range: integer
+    minimum_value: 0
+    description: The number of rings in the smallest set of smallest rings of a molecule.
+    title: ring count
+  aromatic_ring_count:
+    range: integer
+    minimum_value: 0
+    description: The number of aromatic rings in a molecule.
+    title: aromatic ring count
+  carbon_carbon_double_bond_count:
+    range: integer
+    minimum_value: 0
+    description: The number of non-aromatic carbon-carbon double bonds anywhere in a molecule (compare carbon_carbon_double_bond_number, which counts only the characteristic chain).
+    title: carbon-carbon double bond count
+  carbon_carbon_triple_bond_count:
+    range: integer
+    minimum_value: 0
+    description: The number of carbon-carbon triple bonds anywhere in a molecule.
+    title: carbon-carbon triple bond count
+  carbon_carbon_triple_bond_number:
+    range: integer
+    minimum_value: 0
+    description: The number of carbon-carbon triple bonds in the characteristic (e.g. fatty acyl) chain of a molecule.
+    title: carbon-carbon triple bond number
   polymer_architecture_type:
     description: morphological structure of a polymer
     see_also:

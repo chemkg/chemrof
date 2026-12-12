@@ -416,6 +416,21 @@ seeds into chunks saturated in parallel and merged; `--max-entities` then
 applies per chunk. The run summary goes to stderr. `--enrichers` works as for
 `convert` and runs on the whole graph.
 
+### `chemrof classify-groupings` and `chemrof check-groupings`
+
+Evaluate declarative grouping class definitions (see [Grouping definitions](grouping-definitions.md)).
+Both read every `<Metaclass>-<name>.yaml` definition file in `--definitions`
+(default `src/data/examples/valid`).
+
+```bash
+# Which grouping classes is palmitic acid a member of?
+chemrof classify-groupings "CCCCCCCCCCCCCCCC(=O)O"
+
+# Evaluate every definition against its classification examples; exits 1 on a failure
+chemrof check-groupings
+chemrof check-groupings --verbose   # print every example
+```
+
 ### `chemrof from-smiles` (deprecated)
 
 Hidden alias for `chemrof convert`. Still works for backwards compatibility
