@@ -1,5 +1,10 @@
 # URI Encoding of InChIs
 
+!!! note
+    InChIKey IRIs (`chemrof.inchikey:<key>`) are now the default for molecules not in
+    ChEBI; see [Identifier policy](identifiers.md). The InChI-based IRIs described here
+    are kept as the fallback when two structures share an InChIKey.
+
 CHEMROF uses [InChI](https://www.iupac.org/inchi) strings as the identifier for
 individual chemical entities, so a valid entity IRI is the w3id.org base plus the
 percent-encoded form of the InChI:
