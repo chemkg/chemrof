@@ -22,8 +22,8 @@ compute the major microspecies changed, from release 144 onward:
 
 About 16% of the release 143 rows map to a ChEBI ID used in Rhea, so the
 live file is expected to lose most of its rows. The cached copy keeps the
-full mapping available to the ETL (`database/chebi_pH7_3_mapping.tsv` in
-`etl.mk`) and as a reference for `src/chemrof/converter/protonation.py`.
+full mapping available to the DuckDB views (`database/chebi_pH7_3_mapping.tsv` in
+the `Makefile`) and as a reference for `src/chemrof/converter/protonation.py`.
 
 Up to release 143 the file changed very little between releases: from
 release 130 to 143 only 12 of about 96,000 shared ChEBI IDs changed their
