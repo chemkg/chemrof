@@ -7,6 +7,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The source is here: `src/chemrof/schema/chemrof.yaml`
 
 DO NOT edit other files in src/chemrof/schema, these are all auto-generated from the yaml, as is standard for LinkML repos.
+The one exception is `src/chemrof/schema/findings.yaml`, a separate hand-maintained schema for upstream findings
+(see `src/docs/upstream-findings.md`).
+
+## Upstream findings
+
+Errors found in ChEBI, Wikidata, PubChem etc. are recorded as rows in `src/data/findings/<resource>.tsv`,
+not in PR descriptions. Run `make findings` after editing them; `src/data/change_requests/**.kgcl` files
+marked GENERATED are rendered from findings and must not be edited by hand.
 
 ## Build & Development Commands
 - `make gen` - Generate all project files from schema (equivalent to `make project`)
@@ -90,3 +98,5 @@ The default branch is `main`. Always target PRs to `main`.
 ## Handling GitHub issues and requests
 - Use `gh` to read and write issues/PRs
 - Sign all commits and PRs as `@dragon-ai-agent`
+- Requests to change the chemrof schema use the "Schema change request" issue form. Errors or missing terms in external resources (ChEBI, Rhea, ...) use the "Upstream change request" form.
+- Write upstream changes that KGCL can express as a `.kgcl` file under `src/data/change_requests/<resource>/` (see its README), and run `tests/test_change_requests.py` after editing one

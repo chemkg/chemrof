@@ -72,6 +72,11 @@ judged each from the structure:
 | the definition is wrong | 25 | 20% |
 | convention ambiguity (phenolic vs alcoholic OH, which charge states a class includes, "deoxy" position) | 24 | 19% |
 
+The per-item judgements of this audit were not kept, only these totals. The ChEBI errors it
+names are recorded as findings in `src/data/findings/chebi.tsv` (topic `grouping-audit`), each
+re-checked from the structure. `chemrof findings detect-groupings` turns the remaining
+disagreements into SUSPECTED findings (see `src/docs/upstream-findings.md`).
+
 Most definition errors were in monoterpenoid (6/6), hexose (uronic acids), sterol
 and bile acid. The hexose and sterol definitions were then fixed: excluding carboxy
 groups from monosaccharide, and dropping a heteroatom limit from sterol. Sterol

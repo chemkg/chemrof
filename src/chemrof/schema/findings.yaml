@@ -1,0 +1,228 @@
+id: https://w3id.org/chemrof/findings
+name: chemrof_findings
+title: ChEMROF upstream findings
+description: >-
+  Errors found in upstream chemistry resources (ChEBI, Wikidata, PubChem, ...) while
+  building ChEMROF, recorded precisely enough that they can be counted, re-checked and
+  reported to the resource that holds them.
+
+  Adapted from the SourceDefect class of ai-gene-review
+  (https://github.com/ai4curation/ai-gene-review) and, for the separation of the
+  upstream request from local adoption and the verification date, from the ontology
+  change proposals of DisMech (https://github.com/monarch-initiative/dismech).
+
+  Slots are flat (no nested objects) so that findings are kept as TSV, one file per
+  resource, under src/data/findings/. Multivalued slots are joined with a separator in
+  TSV (see src/data/findings/policy.yaml).
+
+  The lists of resources, defect types and causes are not part of this schema. They
+  are policy, kept in src/data/findings/policy.yaml, so that a new resource or defect
+  type needs no schema or code change. The `chemrof findings validate` command checks
+  findings against both this schema and the policy.
+
+  This schema is maintained by hand and is separate from chemrof.yaml; nothing in
+  src/chemrof/schema is generated from it.
+license: https://creativecommons.org/publicdomain/zero/1.0/
+version: 0.1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  chemrof: https://w3id.org/chemrof/
+  chemrof.finding: https://w3id.org/chemrof/finding/
+  kgcl: http://w3id.org/kgcl/
+  dcterms: http://purl.org/dc/terms/
+default_prefix: chemrof
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  FindingCollection:
+    tree_root: true
+    description: All findings recorded for one resource (one TSV file).
+    attributes:
+      findings:
+        range: UpstreamFinding
+        multivalued: true
+        inlined_as_list: true
+
+  UpstreamFinding:
+    description: >-
+      A defect in a record of an external resource, stated so that a report to that
+      resource can be generated from it. It says what the resource asserts, what it
+      should assert where that is known, why, how sure we are, how the defect was found,
+      and where the upstream report stands. It does not say what ChEMROF itself does
+      about the defect; that is local_adoption.
+    slots:
+      - finding_id
+      - resource
+      - record
+      - record_label
+      - slot
+      - defect_type
+      - asserted_value
+      - corrected_value
+      - corrected_label
+      - requested_change
+      - cause
+      - confidence
+      - explanation
+      - supported_by
+      - affected_records
+      - detected_by
+      - verified
+      - report_status
+      - report_url
+      - local_adoption
+      - topic
+      - kgcl
+
+slots:
+  finding_id:
+    identifier: true
+    range: uriorcurie
+    pattern: "^chemrof\\.finding:[a-z2-7]+$"
+    description: >-
+      Deterministic identifier: a short hash of resource, record, defect_type and
+      asserted_value (corrected_value when nothing is asserted, as for a missing link).
+      Re-running a check therefore updates a finding instead of duplicating it. Compute
+      it with `chemrof findings ids`; the algorithm and length are in the policy.
+  resource:
+    required: true
+    description: >-
+      The resource that holds the defective record and would have to fix it, as a key of
+      the policy's `resources` list (e.g. chebi, wikidata, pubchem).
+  record:
+    required: true
+    description: >-
+      Identifier of the defective record as a CURIE (CHEBI:83281, wd:Q27098078). For a
+      defect in a release or API rather than one record, the record that shows it.
+  record_label:
+    description: The resource's own label for the record, for readability.
+  slot:
+    description: >-
+      The field of the record that holds asserted_value, in the resource's own terms
+      where they exist (rdfs:subClassOf, chemrof:smiles_string, P683, label).
+  defect_type:
+    required: true
+    description: What is wrong, as a key of the policy's `defect_types` list.
+  asserted_value:
+    description: >-
+      What the resource currently says, as a CURIE where possible. Empty when the defect
+      is an absence (a missing is_a link or term).
+  corrected_value:
+    description: >-
+      What the resource should say instead, or what should be added, when it can be
+      established. Empty when the value is wrong but the right one is unknown.
+  corrected_label:
+    description: Label of corrected_value when it is a CURIE.
+  requested_change:
+    range: RequestedChangeEnum
+    required: true
+    description: What the resource is asked to do.
+  cause:
+    description: Most likely way the error arose, as a key of the policy's `causes` list.
+  confidence:
+    range: ConfidenceEnum
+    required: true
+    description: How firmly the defect is established.
+  explanation:
+    required: true
+    description: >-
+      Self-contained explanation that can be pasted into a report to the resource's
+      curators: what is asserted, why it is wrong, and what was checked.
+  supported_by:
+    multivalued: true
+    description: >-
+      Evidence for the defect: URLs or CURIEs of the records, releases, issues or pull
+      requests that show it.
+  affected_records:
+    multivalued: true
+    description: >-
+      Other records whose classification or values are affected, e.g. the members of a
+      class whose is_a link is wrong. Used to link classification examples to findings.
+  detected_by:
+    required: true
+    description: >-
+      How the finding was made: the check and its version (`detector@version`), followed,
+      when a grouping rule found it, by the definition and a hash of its logical content
+      (`definition=CHEBI:33575#<hash>`); `manual` for a finding made by hand.
+  verified:
+    range: date
+    required: true
+    description: >-
+      Date the source record was last checked and still showed the defect (not the date
+      the finding was first recorded).
+  report_status:
+    range: ReportStatusEnum
+    required: true
+    description: Where the upstream report stands.
+  report_url:
+    range: uri
+    description: Link to the upstream ticket or thread, once one is filed.
+  local_adoption:
+    range: LocalAdoptionEnum
+    description: >-
+      What ChEMROF does about the defect, independent of the upstream report: a defect
+      can be fixed upstream and still not handled locally, or worked around locally and
+      never reported.
+  topic:
+    description: >-
+      Short slug that groups findings into one change-request file, e.g. `heme` renders
+      to src/data/change_requests/<resource>/heme.kgcl.
+  kgcl:
+    multivalued: true
+    description: >-
+      KGCL commands that make the requested change, when it can be expressed in KGCL.
+      New terms use placeholder IDs of the form CHEBI:NEW_<slug>.
+
+enums:
+  RequestedChangeEnum:
+    description: The change a finding asks the resource to make (from ai-gene-review).
+    permissible_values:
+      REPOINT:
+        description: Replace asserted_value with corrected_value in the same slot.
+      DELETE_VALUE:
+        description: Remove asserted_value from the slot and keep the rest of the record.
+      DELETE_ROW:
+        description: Delete or obsolete the whole record.
+      ADD:
+        description: Add something the record lacks; corrected_value names it.
+      CHECK:
+        description: >-
+          The value is wrong or doubtful, but the right change needs the curators'
+          judgement. The explanation gives the alternatives.
+  ConfidenceEnum:
+    description: How firmly a finding is established (from ai-gene-review).
+    permissible_values:
+      CONFIRMED:
+        description: >-
+          Checked against the live resource and independent data (structure, other
+          resources); the report can be filed as a correction.
+      PROBABLE:
+        description: >-
+          Strong evidence, checked by a person, but some judgement is involved; file as a
+          query to the curators.
+      SUSPECTED:
+        description: >-
+          Raised by an automated check or a plausible concern, not yet checked by a
+          person. Do not report without review.
+  ReportStatusEnum:
+    description: Progress of the upstream report (from ai-gene-review).
+    permissible_values:
+      NOT_REPORTED: {}
+      REPORTED: {}
+      ACKNOWLEDGED: {}
+      FIXED:
+        description: The resource has corrected the record; re-fetch to confirm.
+      DECLINED:
+        description: The resource reviewed the report and kept the record.
+  LocalAdoptionEnum:
+    description: What ChEMROF does about a finding (after DisMech's adoption status).
+    permissible_values:
+      NOT_STARTED: {}
+      WORKAROUND:
+        description: ChEMROF corrects or bypasses the defect locally.
+      COMPLETE:
+        description: Nothing more to do locally (e.g. the upstream fix has been taken in).
+      NOT_APPLICABLE:
+        description: The defect does not affect ChEMROF.
