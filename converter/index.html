@@ -432,6 +432,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#choosing-and-chaining-local-iupac-namers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Choosing and chaining local IUPAC namers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chemont-classification-examples" class="md-nav__link">
     <span class="md-ellipsis">
       ChemOnt classification examples
@@ -863,6 +872,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#choosing-and-chaining-local-iupac-namers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Choosing and chaining local IUPAC namers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chemont-classification-examples" class="md-nav__link">
     <span class="md-ellipsis">
       ChemOnt classification examples
@@ -1184,7 +1202,8 @@ any database. Install the optional dependency first:</p>
 <p>Then request it like any other enricher:</p>
 <div class="highlight"><pre><span></span><code>chemrof<span class="w"> </span>convert<span class="w"> </span><span class="s2">&quot;CC(=O)Nc1ccccc1&quot;</span><span class="w"> </span>--enrichers<span class="w"> </span>openclatura
 </code></pre></div>
-<p>It fills <code>IUPAC_name</code> (here, <code>N-phenylacetamide</code>) and also sets <code>name</code> when
+<p>It fills <code>IUPAC_name</code> (here, <code>N-phenylacetamide</code>) unless an earlier enricher
+already set it, and also sets <code>name</code> when
 that slot still holds a placeholder such as the empirical formula. Running it
 alongside <code>pubchem</code> gives a database-preferred name where one exists and a
 locally-derived name everywhere else:</p>
@@ -1197,6 +1216,54 @@ the enrichment flows straight through to OWL output — no extra wiring needed:<
 <div class="highlight"><pre><span></span><code>AnnotationAssertion(rdfs:label &lt;.../FZERHIULMFGESH-UHFFFAOYSA-N&gt; &quot;N-phenylacetamide&quot;)
 AnnotationAssertion(chemrof:IUPAC_name &lt;.../FZERHIULMFGESH-UHFFFAOYSA-N&gt; &quot;N-phenylacetamide&quot;)
 </code></pre></div>
+<h3 id="choosing-and-chaining-local-iupac-namers">Choosing and chaining local IUPAC namers</h3>
+<p>chemrof wraps three open-source SMILES-to-IUPAC generators, each as its own
+enricher. Noel O'Boyle's
+<a href="https://baoilleach.blogspot.com/2026/10/assessing-open-source-iupac-name.html">2026 comparison</a>
+(about 342k structures from PubMed, round-tripped through OPSIN) found
+different trade-offs:</p>
+<table>
+<thead>
+<tr>
+<th>Enricher</th>
+<th>Coverage</th>
+<th>Name quality</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orthonym</code></td>
+<td>Narrowest (organic compounds)</td>
+<td>Shortest names with fewest locants; most often matches the literature name</td>
+<td>Returns only verified Preferred IUPAC Names; needs Java</td>
+</tr>
+<tr>
+<td><code>openclatura</code></td>
+<td>Broad</td>
+<td>Close behind Orthonym on matching literature names</td>
+<td>Pure Python; needs Python &gt;= 3.11</td>
+</tr>
+<tr>
+<td><code>nispo</code></td>
+<td>Widest</td>
+<td>Longest names; least often matches literature names</td>
+<td>Pure Python</td>
+</tr>
+</tbody>
+</table>
+<p>The local namers only fill <code>IUPAC_name</code> when it is still empty, so listing
+several gives a fallback chain where the first name produced wins. A good
+default is to put the higher-quality namers first and the widest-coverage one
+last:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;chemrof[orthonym,openclatura,nispo]&#39;</span>
+chemrof<span class="w"> </span>convert<span class="w"> </span><span class="s2">&quot;[Cu+2]&quot;</span><span class="w"> </span>--enrichers<span class="w"> </span>pubchem,orthonym,openclatura,nispo
+</code></pre></div>
+<p>All three tools were early in development at the time of that comparison and
+were changing quickly, so treat the comparison as a guide, not a ranking.
+Orthonym's coverage in particular reflects its default PIN-only tier (which is
+what the <code>orthonym</code> enricher uses); its developers point out that a wider
+"best effort" tier also returns non-preferred names.</p>
 <h3 id="chemont-classification-examples">ChemOnt classification examples</h3>
 <p>Prepare a local DuckDB lookup store directly from the Zenodo release:</p>
 <div class="highlight"><pre><span></span><code>chemrof<span class="w"> </span>prepare-chemont-from-zenodo<span class="w"> </span>chemont.duckdb
