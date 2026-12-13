@@ -1002,6 +1002,19 @@ name: polyunsaturated fatty acid anion
 ## GroupingBySmarts-heme_a
 ### Input
 ```yaml
+classification_examples:
+- example_entity: CHEBI:36163
+  expected_member: true
+  name: ferroheme a
+  smiles_string: '[H]C(=O)C1=C(CCC(=O)O)C2=[N]3C1=Cc1c(C)c([C@@H](O)CC/C=C(\C)CC/C=C(\C)CCC=C(C)C)c4[n]1[Fe]31[N]3=C(C=c5c(C)c(CCC(=O)O)c([n]51)=C2)C(C=C)=C(C)C3=C4'
+- example_entity: CHEBI:17627
+  expected_member: false
+  name: ferroheme b
+  smiles_string: C=CC1=C(C)C2=Cc3c(C=C)c(C)c4[n]3[Fe-2]35[n]6c(c(C)c(CCC(=O)O)c6=CC6=[N+]3C(=C4)C(C)=C6CCC(=O)O)=CC1=[N+]25
+- example_entity: CHEBI:36301
+  expected_member: false
+  name: ferroheme o
+  smiles_string: C=CC1=C(C)C2=Cc3c([C@@H](O)CC/C=C(\C)CC/C=C(\C)CCC=C(C)C)c(C)c4[n]3[Fe]35[N]2=C1C=c1c(C)c(CCC(=O)O)c([n]13)=CC1=[N]5C(=C4)C(C)=C1CCC(=O)O
 description: A heme whose porphyrin carries a formyl group at position 17 and a (1S,4E,8E)-1-hydroxy-5,9,13-trimethyltetradeca-4,8,12-trien-1-yl
   (hydroxyethylfarnesyl) chain at position 12; the heme of cytochrome c oxidase (cytochromes
   a and a3). The oxidation-state-neutral parent of ferroheme a and ferriheme a. The
@@ -1254,6 +1267,32 @@ description: The zwitterionic tautomer of an alpha-amino acid.
 id: CHEBI:78608
 name: alpha-amino-acid zwitterion
 zwitterion_of: CHEBI:33704
+
+```
+## GroupingBySmarts-iron_coordination_entity
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:17627
+  expected_member: true
+  name: ferroheme b
+  smiles_string: C=CC1=C(C)C2=Cc3c(C=C)c(C)c4[n]3[Fe-2]35[n]6c(c(C)c(CCC(=O)O)c6=CC6=[N+]3C(=C4)C(C)=C6CCC(=O)O)=CC1=[N+]25
+- example_entity: CHEBI:15430
+  expected_member: false
+  name: protoporphyrin IX
+  smiles_string: CC1=C(C2=CC3=C(C(=C(N3)C=C4C(=C(C(=N4)C=C5C(=C(C(=N5)C=C1N2)C)C=C)C)C=C)C)CCC(=O)O)CCC(=O)O
+- example_entity: CHEBI:15428
+  expected_member: false
+  name: glycine
+  smiles_string: NCC(=O)O
+description: 'A coordination entity containing iron. Genus of the heme classes. The
+  SMARTS only requires an iron atom bonded to a nitrogen, oxygen, sulfur or carbon
+  atom, so it is an approximation: it accepts any iron compound with a bond to iron,
+  and rejects iron-free porphyrins and isolated iron ions.'
+genus: CHEBI:23367
+id: CHEBI:33892
+name: iron coordination entity
+smarts_string: '[Fe]~[#6,#7,#8,#16]'
 
 ```
 ## GroupingBySmarts-aldose_unit
@@ -4432,6 +4471,27 @@ smarts_string: '[CX3;$(C[#6]),$([CH1])](=O)[OX2][#6]'
 ## GroupingBySmarts-heme
 ### Input
 ```yaml
+classification_examples:
+- example_entity: CHEBI:17627
+  expected_member: true
+  name: ferroheme b
+  smiles_string: C=CC1=C(C)C2=Cc3c(C=C)c(C)c4[n]3[Fe-2]35[n]6c(c(C)c(CCC(=O)O)c6=CC6=[N+]3C(=C4)C(C)=C6CCC(=O)O)=CC1=[N+]25
+- example_entity: CHEBI:36144
+  expected_member: true
+  name: ferriheme b
+  smiles_string: C=CC1=C(C)C2=Cc3c(C=C)c(C)c4[n]3[Fe+]35[N]2=C1C=c1c(C)c(CCC(=O)O)c([n]13)=CC1=[N]5C(=C4)C(C)=C1CCC(=O)O
+- example_entity: CHEBI:36163
+  expected_member: true
+  name: ferroheme a
+  smiles_string: '[H]C(=O)C1=C(CCC(=O)O)C2=[N]3C1=Cc1c(C)c([C@@H](O)CC/C=C(\C)CC/C=C(\C)CCC=C(C)C)c4[n]1[Fe]31[N]3=C(C=c5c(C)c(CCC(=O)O)c([n]51)=C2)C(C=C)=C(C)C3=C4'
+- example_entity: CHEBI:60562
+  expected_member: true
+  name: ferroheme c
+  smiles_string: CC1=C(CCC(=O)O)C2=[N+]3C1=Cc1c(C)c(C(C)S)c4[n]1[Fe-2]31[n]3c(c(C)c(CCC(=O)O)c3=C2)=CC2=[N+]1C(=C4)C(C)=C2C(C)S
+- example_entity: CHEBI:15430
+  expected_member: false
+  name: protoporphyrin IX
+  smiles_string: CC1=C(C2=CC3=C(C(=C(N3)C=C4C(=C(C(=N4)C=C5C(=C(C(=N5)C=C1N2)C)C=C)C)C=C)C)CCC(=O)O)CCC(=O)O
 description: 'A heme is any tetrapyrrolic chelate of iron. Membership is recognised
   structurally: an iron atom bonded to four five-membered-ring nitrogens. The SMARTS
   does not constrain the oxidation state, formal charges or axial ligands of the iron,
@@ -5082,6 +5142,19 @@ type: chemrof:AtomCation
 ## GroupingBySmarts-heme_o
 ### Input
 ```yaml
+classification_examples:
+- example_entity: CHEBI:36301
+  expected_member: true
+  name: ferroheme o
+  smiles_string: C=CC1=C(C)C2=Cc3c([C@@H](O)CC/C=C(\C)CC/C=C(\C)CCC=C(C)C)c(C)c4[n]3[Fe]35[N]2=C1C=c1c(C)c(CCC(=O)O)c([n]13)=CC1=[N]5C(=C4)C(C)=C1CCC(=O)O
+- example_entity: CHEBI:36163
+  expected_member: false
+  name: ferroheme a
+  smiles_string: '[H]C(=O)C1=C(CCC(=O)O)C2=[N]3C1=Cc1c(C)c([C@@H](O)CC/C=C(\C)CC/C=C(\C)CCC=C(C)C)c4[n]1[Fe]31[N]3=C(C=c5c(C)c(CCC(=O)O)c([n]51)=C2)C(C=C)=C(C)C3=C4'
+- example_entity: CHEBI:17627
+  expected_member: false
+  name: ferroheme b
+  smiles_string: C=CC1=C(C)C2=Cc3c(C=C)c(C)c4[n]3[Fe-2]35[n]6c(c(C)c(CCC(=O)O)c6=CC6=[N+]3C(=C4)C(C)=C6CCC(=O)O)=CC1=[N+]25
 description: A heme that is heme a with a methyl group in place of the 17-formyl group;
   the biosynthetic precursor of heme a and the heme of cytochrome bo3 ubiquinol oxidase.
   The SMARTS pins every heavy atom of the iron-porphyrin skeleton and its substituents
@@ -5831,6 +5904,23 @@ smarts_string: '[OX2H1][CX4H0]([#6])([#6])[#6]'
 ## GroupingBySmarts-heme_b
 ### Input
 ```yaml
+classification_examples:
+- example_entity: CHEBI:17627
+  expected_member: true
+  name: ferroheme b
+  smiles_string: C=CC1=C(C)C2=Cc3c(C=C)c(C)c4[n]3[Fe-2]35[n]6c(c(C)c(CCC(=O)O)c6=CC6=[N+]3C(=C4)C(C)=C6CCC(=O)O)=CC1=[N+]25
+- example_entity: CHEBI:36144
+  expected_member: true
+  name: ferriheme b
+  smiles_string: C=CC1=C(C)C2=Cc3c(C=C)c(C)c4[n]3[Fe+]35[N]2=C1C=c1c(C)c(CCC(=O)O)c([n]13)=CC1=[N]5C(=C4)C(C)=C1CCC(=O)O
+- example_entity: CHEBI:36163
+  expected_member: false
+  name: ferroheme a
+  smiles_string: '[H]C(=O)C1=C(CCC(=O)O)C2=[N]3C1=Cc1c(C)c([C@@H](O)CC/C=C(\C)CC/C=C(\C)CCC=C(C)C)c4[n]1[Fe]31[N]3=C(C=c5c(C)c(CCC(=O)O)c([n]51)=C2)C(C=C)=C(C)C3=C4'
+- example_entity: CHEBI:60562
+  expected_member: false
+  name: ferroheme c
+  smiles_string: CC1=C(CCC(=O)O)C2=[N+]3C1=Cc1c(C)c(C(C)S)c4[n]1[Fe-2]31[n]3c(c(C)c(CCC(=O)O)c3=C2)=CC2=[N+]1C(=C4)C(C)=C2C(C)S
 description: A heme in which iron is chelated by protoporphyrin IX (3,8,13,17-tetramethyl-7,12-divinylporphyrin-2,18-dipropanoate);
   the most abundant heme and the oxidation-state-neutral parent of ferroheme b and
   ferriheme b. The SMARTS pins every heavy atom of the iron-porphyrin skeleton and
