@@ -418,6 +418,22 @@ seeds into chunks saturated in parallel and merged; `--max-entities` then
 applies per chunk. The run summary goes to stderr. `--enrichers` works as for
 `convert` and runs on the whole graph.
 
+### `chemrof grouping-id`
+
+Prints, tab-separated, each grouping definition's id, name, content-based
+definition hash and the ID the identifier policy assigns to it. The hash covers
+the metaclass and logical slots only, so renaming or re-describing a definition
+does not change it. Every choice (reference mode, ID mode, hash algorithm,
+encoding, length, version tag, slot roles, prefixes) comes from the
+`identifiers:` section of `config.yaml`. See [Identifier policy](identifiers.md).
+
+```bash
+chemrof grouping-id                                   # policy from ./config.yaml (or built-in defaults)
+chemrof grouping-id --config my-config.yaml           # another policy
+chemrof grouping-id --id-mode hash_as_id -r hash      # override single settings
+chemrof grouping-id --only CHEBI:15889 --canonical    # also print the hashed canonical form
+```
+
 ### `chemrof classify-groupings` and `chemrof check-groupings`
 
 Evaluate declarative grouping class definitions (see [Grouping definitions](grouping-definitions.md)).

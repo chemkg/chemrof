@@ -814,6 +814,22 @@ def check_groupings(
 findings_app = typer.Typer(help="Record, check and render errors found in upstream resources.", no_args_is_help=True)
 app.add_typer(findings_app, name="findings")
 
+_IDENTIFIER_CONFIG_OPT = typer.Option(
+    None, "--config", "-c",
+    help="Config file whose 'identifiers:' section sets the identifier policy "
+         "(default: ./config.yaml if present, else built-in defaults).",
+)
+
+
+def _identifier_policy(config: Optional[Path], **overrides):
+    """The identifier policy from *config*, or ./config.yaml if present, else the defaults."""
+    from chemrof.identifier_policy import IdentifierPolicy
+
+    if config is None and Path("config.yaml").exists():
+        config = Path("config.yaml")
+    return IdentifierPolicy.load(config, **overrides)
+
+
 _FINDINGS_DIR_OPT = typer.Option(Path("src/data/findings"), "--findings-dir", help="Directory of <resource>.tsv findings files.")
 _POLICY_OPT = typer.Option(Path("src/data/findings/policy.yaml"), "--policy", help="Findings policy file.")
 
@@ -895,6 +911,7 @@ def findings_detect_groupings(
     findings_dir: Path = _FINDINGS_DIR_OPT,
     policy_path: Path = _POLICY_OPT,
     link: bool = typer.Option(True, "--link/--no-link", help="Write upstream_finding into the definition files."),
+    config: Optional[Path] = _IDENTIFIER_CONFIG_OPT,
 ):
     """Turn grouping-definition disagreements into SUSPECTED MISSING_IS_A findings.
 
@@ -903,7 +920,8 @@ def findings_detect_groupings(
     re-checked against that ChEBI build (and verified is today). Classes the policy excludes are
     skipped. Findings are merged into the resource's TSV by ID, keeping report status and
     other fields people set. With --link, each known_definition_disagreement is linked to
-    the finding that explains it.
+    the finding that explains it. Each finding's detected_by names the definition and its
+    content hash under the identifier policy (see grouping-id).
     """
     from datetime import date
 
@@ -916,7 +934,8 @@ def findings_detect_groupings(
     policy = FindingsPolicy.load(policy_path)
     is_a = semsql_is_a_checker(chebi_db) if chebi_db else None
     checked = date.fromisoformat(verified) if verified else date.today()
-    new = grouping_missing_is_a(GroupingRegistry.from_directory(definitions), policy, checked, is_a)
+    new = grouping_missing_is_a(GroupingRegistry.from_directory(definitions), policy, checked, is_a,
+                                _identifier_policy(config))
     path = findings_dir / f"{policy.detectors.grouping_missing_is_a.resource}.tsv"
     existing = read_findings(path, policy) if path.exists() else []
     merged, added, updated = merge(existing, new, policy)
@@ -924,3 +943,49 @@ def findings_detect_groupings(
     typer.echo(f"{len(new)} findings detected: {added} new, {updated} updated, in {path}")
     if link:
         typer.echo(f"{link_examples(definitions, load_all(findings_dir, policy))} classification examples linked")
+
+
+@app.command(name="grouping-id")
+def grouping_id(
+    definitions: Path = typer.Option(
+        Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
+    ),
+    config: Optional[Path] = _IDENTIFIER_CONFIG_OPT,
+    references: Optional[str] = typer.Option(
+        None, "--references", "-r", help="Override grouping.references: 'id' or 'hash' (Merkle).",
+    ),
+    id_mode: Optional[str] = typer.Option(
+        None, "--id-mode", help="Override grouping.id_mode: 'stable_id' or 'hash_as_id'.",
+    ),
+    hash_length: Optional[int] = typer.Option(None, "--hash-length", help="Override grouping.hash.length."),
+    canonical: bool = typer.Option(False, "--canonical", help="Also print the canonical form that is hashed."),
+    only: Optional[list[str]] = typer.Option(None, "--only", help="Restrict output to these class ids."),
+):
+    """Print the definition hash and policy-assigned id of each grouping definition.
+
+    Columns: id, name, definition hash, assigned id (and the canonical form with
+    --canonical). Every identifier choice comes from the identifier policy; see
+    docs/identifiers.md.
+
+    Example:
+
+        chemrof grouping-id --only CHEBI:15889
+    """
+    from chemrof.grouping.evaluate import load_definitions
+    from chemrof.grouping.identifier import assigned_id, canonical_forms, grouping_ids
+
+    policy = _identifier_policy(config, **{
+        "grouping.references": references,
+        "grouping.id_mode": id_mode,
+        "grouping.hash.length": hash_length,
+    })
+    defs = load_definitions(definitions)
+    hashes = grouping_ids(defs, policy)
+    forms = canonical_forms(defs, policy) if canonical else {}
+    for d in defs:
+        if only and d["id"] not in only:
+            continue
+        row = [d["id"], d.get("name", ""), hashes[d["id"]], assigned_id(d["id"], hashes[d["id"]], policy)]
+        if canonical:
+            row.append(json.dumps(forms[d["id"]], sort_keys=True, separators=(",", ":")))
+        typer.echo("\t".join(row))

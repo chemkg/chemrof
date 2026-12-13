@@ -7,42 +7,35 @@ it as a member, ChEBI may lack an is_a link the definition entails. Such cases b
 SUSPECTED MISSING_IS_A findings: a person must still decide whether ChEBI is incomplete
 or the definition is too broad.
 
-The detector records which definition found the finding and a hash of the definition's
-logical content, so a finding can be traced to the exact rule that produced it:
+The detector records which definition found the finding and that definition's content
+hash (:func:`chemrof.grouping.identifier.grouping_ids`, under the identifier policy in
+``config.yaml``), so a finding can be traced to the exact rule that produced it. The hash
+covers only the definition's logic: renaming or redescribing a class, or editing its
+examples, leaves it unchanged.
 
->>> definition_hash({"id": "CHEBI:35692", "type": "GroupingByGenusAndGroupCount",
-...                  "genus": "CHEBI:33575", "min_value": 2, "max_value": 2})
-'42dccv5q7cz5'
-
-Names, descriptions and examples are not part of the logic and do not change the hash:
-
->>> definition_hash({"id": "CHEBI:35692", "type": "GroupingByGenusAndGroupCount", "name": "dicarboxylic acid",
-...                  "genus": "CHEBI:33575", "min_value": 2, "max_value": 2, "classification_examples": []})
-'42dccv5q7cz5'
+>>> defs = [{"id": "CHEBI:33575", "type": "GroupingBySmarts", "genus": "CHEBI:23367",
+...          "smarts_string": "[CX3](=O)[OX2H1]"}]
+>>> detected_by("CHEBI:33575", grouping_ids(defs), "1")
+'grouping_missing_is_a@1; definition=CHEBI:33575#g1cjihfge7njxie7vrfo7g'
 """
 
 from __future__ import annotations
 
-import base64
-import hashlib
-import json
 import sqlite3
 from datetime import date
 from pathlib import Path
 from typing import Callable, Optional
 
 from chemrof.findings.model import FindingsPolicy, finding_id
+from chemrof.grouping.identifier import DEFAULT_POLICY, grouping_ids
+from chemrof.identifier_policy import IdentifierPolicy
 
 DETECTOR = "grouping_missing_is_a"
-#: Definition keys that document a class rather than define it.
-NON_LOGICAL_KEYS = frozenset({"name", "description", "classification_examples", "title", "comments", "see_also"})
 
 
-def definition_hash(definition: dict, length: int = 12) -> str:
-    """Short hash of the logical content of a grouping definition (all keys except documentation)."""
-    logical = {k: v for k, v in definition.items() if k not in NON_LOGICAL_KEYS}
-    digest = hashlib.sha256(json.dumps(logical, sort_keys=True).encode()).digest()
-    return base64.b32encode(digest).decode().lower()[:length]
+def detected_by(class_id: str, hashes: dict[str, str], version: str) -> str:
+    """The ``detected_by`` value for a finding produced by the definition of *class_id*."""
+    return f"{DETECTOR}@{version}; definition={class_id}#{hashes[class_id]}"
 
 
 def semsql_is_a_checker(db_path: Path) -> Callable[[str, str], bool]:
@@ -64,16 +57,19 @@ def grouping_missing_is_a(
     policy: FindingsPolicy,
     verified: date,
     is_a: Optional[Callable[[str, str], bool]] = None,
+    id_policy: IdentifierPolicy = DEFAULT_POLICY,
 ) -> list[dict]:
     """SUSPECTED MISSING_IS_A findings from classification examples.
 
     *registry* is a :class:`chemrof.grouping.evaluate.GroupingRegistry`. When *is_a* is
     given (see :func:`semsql_is_a_checker`), an example ChEBI now classifies under the
-    class is dropped, and *verified* is the date of that check.
+    class is dropped, and *verified* is the date of that check. *id_policy* sets how the
+    definition hash in ``detected_by`` is computed.
     """
     from chemrof.grouping.evaluate import check_examples
 
     config = policy.detectors.grouping_missing_is_a
+    hashes = grouping_ids(registry.definitions.values(), id_policy)
     findings = []
     for row in check_examples(registry):
         class_id, entity = row["class_id"], row["example_entity"]
@@ -83,7 +79,6 @@ def grouping_missing_is_a(
             continue
         if is_a is not None and is_a(entity, class_id):
             continue
-        definition = registry.definitions[class_id]
         finding = {
             "resource": config.resource,
             "record": entity,
@@ -100,7 +95,7 @@ def grouping_missing_is_a(
                 f"{row['class_name']} (a {row['metaclass']}) classifies its structure as a member. "
                 f"Automated and not yet reviewed: either ChEBI's classification is incomplete or "
                 f"the definition is too broad."),
-            "detected_by": f"{DETECTOR}@{config.version}; definition={class_id}#{definition_hash(definition)}",
+            "detected_by": detected_by(class_id, hashes, config.version),
             "verified": verified.isoformat(),
             "report_status": "NOT_REPORTED",
             "kgcl": [f"create edge {entity} rdfs:subClassOf {class_id}"],

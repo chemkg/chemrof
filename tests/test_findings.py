@@ -23,7 +23,9 @@ from chemrof.findings.model import (
     validate_finding,
     write_findings,
 )
-from chemrof.grouping.evaluate import GroupingRegistry
+from chemrof.grouping.evaluate import GroupingRegistry, load_definitions
+from chemrof.grouping.identifier import grouping_ids
+from chemrof.identifier_policy import IdentifierPolicy
 
 ROOT = Path(__file__).resolve().parent.parent
 FINDINGS_DIR = ROOT / "src" / "data" / "findings"
@@ -192,6 +194,26 @@ def test_detector_finds_suspected_missing_is_a(detected, policy):
     assert {f["defect_type"] for f in detected} == {"MISSING_IS_A"}
     assert all(validate_finding(f, policy) == [] for f in detected)
     assert all("#" in f["detected_by"] for f in detected)
+
+
+def test_detector_records_the_grouping_hash(detected):
+    """detected_by carries the definition's content hash from the identifier policy (#110)."""
+    hashes = grouping_ids(load_definitions(DEFINITIONS))
+    for f in detected:
+        assert f["detected_by"].endswith(f"; definition={f['corrected_value']}#{hashes[f['corrected_value']]}")
+
+
+def test_detector_hash_follows_the_identifier_policy(policy):
+    short = IdentifierPolicy.load(**{"grouping.hash.length": 8})
+    found = grouping_missing_is_a(GroupingRegistry.from_directory(DEFINITIONS), policy, date(2026, 12, 12),
+                                  id_policy=short)
+    assert found and all(len(f["detected_by"].rsplit("#", 1)[1]) == len("g1") + 8 for f in found)
+
+
+def test_recorded_detector_findings_are_current(detected, findings):
+    """The committed findings carry the current definition hashes; rerun detect-groupings if not."""
+    recorded = {f["finding_id"]: f["detected_by"] for f in findings}
+    assert {f["finding_id"]: f["detected_by"] for f in detected}.items() <= recorded.items()
 
 
 def test_detector_skips_excluded_classes(detected, policy):

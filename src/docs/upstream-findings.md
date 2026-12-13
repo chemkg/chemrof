@@ -45,7 +45,7 @@ local status that is separate from the upstream request.
 | `explanation` | self-contained text that can be pasted into a report |
 | `supported_by` | URLs or CURIEs of the evidence |
 | `affected_records` | other records the defect affects, e.g. members of a misplaced class |
-| `detected_by` | the check and version (`grouping_missing_is_a@1; definition=CHEBI:33575#<hash>`), or `manual` |
+| `detected_by` | the check and version (`grouping_missing_is_a@1; definition=CHEBI:33575#g1…`), or `manual` |
 | `verified` | date the source record was last checked and still showed the defect |
 | `report_status` | `NOT_REPORTED`, `REPORTED`, `ACKNOWLEDGED`, `FIXED`, `DECLINED` |
 | `report_url` | the upstream ticket, once filed |
@@ -135,8 +135,9 @@ classification examples of the 121 ChEBI grouping definitions (see
 molecule ChEBI does not place under the class, directly or by inference. If the definition
 classifies it as a member anyway, ChEBI may lack an is_a link that the definition entails. Each
 such case becomes a `SUSPECTED` `MISSING_IS_A` finding. Its `detected_by` names the definition and
-a hash of the definition's logical content, so a finding can be traced to the exact rule
-version. With `--chebi-db`, each candidate is first re-checked against a semsql ChEBI build, and
+its content-based grouping hash, the same hash `chemrof grouping-id` prints (see
+[Identifier policy](identifiers.md)), so a finding can be traced to the exact rule version. The
+hash follows the `identifiers:` section of `config.yaml`; `--config` selects another file. With `--chebi-db`, each candidate is first re-checked against a semsql ChEBI build, and
 any link ChEBI has since added is dropped.
 
 Classes whose definitions are known not to match ChEBI's intent are excluded in the policy:
