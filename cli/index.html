@@ -452,6 +452,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#chemrof-classify-groupings-and-chemrof-check-groupings" class="md-nav__link">
+    <span class="md-ellipsis">
+      chemrof classify-groupings and chemrof check-groupings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chemrof-from-smiles-deprecated" class="md-nav__link">
     <span class="md-ellipsis">
       chemrof from-smiles (deprecated)
@@ -620,6 +629,28 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../grouping-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Grouping Definitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -629,10 +660,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
             
   
   
@@ -645,8 +676,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
             <span class="md-nav__icon md-icon"></span>
             Explanations
           </label>
@@ -923,6 +954,15 @@
   <a href="#chemrof-saturate" class="md-nav__link">
     <span class="md-ellipsis">
       chemrof saturate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chemrof-classify-groupings-and-chemrof-check-groupings" class="md-nav__link">
+    <span class="md-ellipsis">
+      chemrof classify-groupings and chemrof check-groupings
     </span>
   </a>
   
@@ -1468,6 +1508,17 @@ seeds; <code>--max-entities</code> stops expanding past a size. <code>--workers 
 seeds into chunks saturated in parallel and merged; <code>--max-entities</code> then
 applies per chunk. The run summary goes to stderr. <code>--enrichers</code> works as for
 <code>convert</code> and runs on the whole graph.</p>
+<h3 id="chemrof-classify-groupings-and-chemrof-check-groupings"><code>chemrof classify-groupings</code> and <code>chemrof check-groupings</code></h3>
+<p>Evaluate declarative grouping class definitions (see <a href="../grouping-definitions/">Grouping definitions</a>).
+Both read every <code>&lt;Metaclass&gt;-&lt;name&gt;.yaml</code> definition file in <code>--definitions</code>
+(default <code>src/data/examples/valid</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Which grouping classes is palmitic acid a member of?</span>
+chemrof<span class="w"> </span>classify-groupings<span class="w"> </span><span class="s2">&quot;CCCCCCCCCCCCCCCC(=O)O&quot;</span>
+
+<span class="c1"># Evaluate every definition against its classification examples; exits 1 on a failure</span>
+chemrof<span class="w"> </span>check-groupings
+chemrof<span class="w"> </span>check-groupings<span class="w"> </span>--verbose<span class="w">   </span><span class="c1"># print every example</span>
+</code></pre></div>
 <h3 id="chemrof-from-smiles-deprecated"><code>chemrof from-smiles</code> (deprecated)</h3>
 <p>Hidden alias for <code>chemrof convert</code>. Still works for backwards compatibility
 but does not support <code>--classes</code> or <code>--autochain</code>.</p>

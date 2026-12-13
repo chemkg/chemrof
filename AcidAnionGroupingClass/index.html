@@ -189,17 +189,25 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../grouping-definitions/">
+<span class="md-ellipsis">
+    Grouping Definitions
+    
+  </span>
+</a>
+</li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_10" type="checkbox"/>
-<label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
 <span class="md-ellipsis">
     Explanations
     
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_10_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_10">
+<nav aria-expanded="false" aria-labelledby="__nav_11_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_11">
 <span class="md-nav__icon md-icon"></span>
             Explanations
           </label>
@@ -291,6 +299,13 @@
 <nav aria-label="Identifier and Mapping Information" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#annotations">
+<span class="md-ellipsis">
+      Annotations
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#schema-source">
 <span class="md-ellipsis">
       Schema Source
@@ -340,7 +355,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-acid-anion-grouping-class-acidaniongroupingclass">Class: acid anion grouping class (AcidAnionGroupingClass)</h1>
-<p><em>A molecule grouping class that groups the different ion forms of the base of an acid</em></p>
+<p><em>A molecule grouping class that groups the conjugate bases (any deprotonated, net negatively charged form) of the members of another grouping, e.g. carboxylic acid anion is the conjugate base of carboxylic acid. Membership is evaluated on the neutralised parent, so the definition does not depend on which protonation state ChEBI chose for a given entry. A specific charge (e.g. acyl-CoA(4-)) is added as a further differentia on elemental_charge.</em></p>
 <p>URI: <a href="https://w3id.org/chemrof/AcidAnionGroupingClass">chemrof:AcidAnionGroupingClass</a></p>
 <pre class="mermaid"><code> classDiagram
     class AcidAnionGroupingClass
@@ -348,14 +363,25 @@
       GroupingClassForAcidsOrBases &lt;|-- AcidAnionGroupingClass
         click GroupingClassForAcidsOrBases href "../GroupingClassForAcidsOrBases/"
 
+      AcidAnionGroupingClass : classification_examples
+
+
+
+
+
+        AcidAnionGroupingClass --&gt; "*" ClassificationExample : classification_examples
+        click ClassificationExample href "../ClassificationExample/"
+
+
+
       AcidAnionGroupingClass : conjugate_acid_of
 
 
 
 
 
-        AcidAnionGroupingClass --&gt; "0..1" DomainEntity : conjugate_acid_of
-        click DomainEntity href "../DomainEntity/"
+        AcidAnionGroupingClass --&gt; "0..1" MoleculeGroupingClass : conjugate_acid_of
+        click MoleculeGroupingClass href "../MoleculeGroupingClass/"
 
 
 
@@ -365,8 +391,8 @@
 
 
 
-        AcidAnionGroupingClass --&gt; "0..1" DomainEntity : conjugate_base_of
-        click DomainEntity href "../DomainEntity/"
+        AcidAnionGroupingClass --&gt; "0..1" MoleculeGroupingClass : conjugate_base_of
+        click MoleculeGroupingClass href "../MoleculeGroupingClass/"
 
 
 
@@ -404,6 +430,17 @@
 
 
 
+      AcidAnionGroupingClass : zwitterion_of
+
+
+
+
+
+        AcidAnionGroupingClass --&gt; "0..1" MoleculeGroupingClass : zwitterion_of
+        click MoleculeGroupingClass href "../MoleculeGroupingClass/"
+
+
+
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
 <ul>
@@ -437,21 +474,27 @@
 <tbody>
 <tr>
 <td><a href="../conjugate_base_of/">conjugate_base_of</a></td>
-<td>0..1 <br/> <a href="../DomainEntity/">DomainEntity</a></td>
+<td>0..1 <br/> <a href="../MoleculeGroupingClass/">MoleculeGroupingClass</a></td>
 <td>connects the base form of an acid to an acid</td>
 <td><a href="../GroupingClassForAcidsOrBases/">GroupingClassForAcidsOrBases</a></td>
 </tr>
 <tr>
 <td><a href="../conjugate_acid_of/">conjugate_acid_of</a></td>
-<td>0..1 <br/> <a href="../DomainEntity/">DomainEntity</a></td>
+<td>0..1 <br/> <a href="../MoleculeGroupingClass/">MoleculeGroupingClass</a></td>
 <td></td>
+<td><a href="../GroupingClassForAcidsOrBases/">GroupingClassForAcidsOrBases</a></td>
+</tr>
+<tr>
+<td><a href="../zwitterion_of/">zwitterion_of</a></td>
+<td>0..1 <br/> <a href="../MoleculeGroupingClass/">MoleculeGroupingClass</a></td>
+<td>Connects a zwitterionic tautomer (net charge zero, carrying both positive and...</td>
 <td><a href="../GroupingClassForAcidsOrBases/">GroupingClassForAcidsOrBases</a></td>
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
 <td>1 <br/> <a href="../String/">String</a></td>
 <td></td>
-<td><a href="../ChemicalGroupingClass/">ChemicalGroupingClass</a>, <a href="../GroupingClass/">GroupingClass</a></td>
+<td><a href="../GroupingClass/">GroupingClass</a>, <a href="../ChemicalGroupingClass/">ChemicalGroupingClass</a></td>
 </tr>
 <tr>
 <td><a href="../smarts_string/">smarts_string</a></td>
@@ -469,6 +512,12 @@
 <td><a href="../cxsmiles_string/">cxsmiles_string</a></td>
 <td>0..1 <br/> <a href="../ChemicalEncoding/">ChemicalEncoding</a></td>
 <td>A ChemAxon Extended SMILES string that appends a feature block to a SMILES st...</td>
+<td><a href="../ChemicalGroupingClass/">ChemicalGroupingClass</a></td>
+</tr>
+<tr>
+<td><a href="../classification_examples/">classification_examples</a></td>
+<td>* <br/> <a href="../ClassificationExample/">ClassificationExample</a></td>
+<td>Positive and negative example molecules for a grouping class, each with the m...</td>
 <td><a href="../ChemicalGroupingClass/">ChemicalGroupingClass</a></td>
 </tr>
 <tr>
@@ -511,9 +560,47 @@
 <tr>
 <td>pimelate</td>
 </tr>
+<tr>
+<td>carboxylic acid anion</td>
+</tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="annotations">Annotations</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>owl_rendering</td>
+<td>equivalent_class</td>
+</tr>
+<tr>
+<td>definition_tier</td>
+<td>tier1</td>
+</tr>
+<tr>
+<td>owl.template</td>
+<td>EquivalentClasses(</td>
+</tr>
+<tr>
+<td>{{id}}</td>
+<td></td>
+</tr>
+<tr>
+<td>ObjectSomeValuesFrom(chemrof:conjugate_base_of {{conjugate_base_of}})</td>
+<td></td>
+</tr>
+<tr>
+<td>)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
 <li>from schema: https://w3id.org/chemrof</li>
@@ -542,18 +629,31 @@
 <h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AcidAnionGroupingClass</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A molecule grouping class that groups the different ion forms of the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">base of an acid</span>
+<span class="nt">annotations</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">owl_rendering</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">owl_rendering</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equivalent_class</span>
+<span class="w">  </span><span class="nt">definition_tier</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">definition_tier</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier1</span>
+<span class="w">  </span><span class="nt">owl.template</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">owl.template</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"EquivalentClasses(\n</span><span class="nv">  </span><span class="s">{{id}}\n</span><span class="nv">  </span><span class="s">ObjectSomeValuesFrom(chemrof:conjugate_base_of\</span>
+<span class="w">      </span><span class="s">\ {{conjugate_base_of}})\n)"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A molecule grouping class that groups the conjugate bases (any deprotonated,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">net negatively charged form) of the members of another grouping, e.g. carboxylic</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">acid anion is the conjugate base of carboxylic acid. Membership is evaluated on</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the neutralised parent, so the definition does not depend on which protonation state</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ChEBI chose for a given entry. A specific charge (e.g. acyl-CoA(4-)) is added as</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a further differentia on elemental_charge.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acid anion grouping class</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">citrate</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pimelate</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">carboxylic acid anion</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conjugate base of carboxylic acid (CHEBI:33575)</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/chemrof</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GroupingClassForAcidsOrBases</span>
-<span class="nt">slot_usage</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
-<span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ate$</span>
 <span class="nt">defining_slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conjugate_base_of</span>
 </code></pre></div>
@@ -561,18 +661,31 @@
 <h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AcidAnionGroupingClass</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A molecule grouping class that groups the different ion forms of the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">base of an acid</span>
+<span class="nt">annotations</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">owl_rendering</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">owl_rendering</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equivalent_class</span>
+<span class="w">  </span><span class="nt">definition_tier</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">definition_tier</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier1</span>
+<span class="w">  </span><span class="nt">owl.template</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">owl.template</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"EquivalentClasses(\n</span><span class="nv">  </span><span class="s">{{id}}\n</span><span class="nv">  </span><span class="s">ObjectSomeValuesFrom(chemrof:conjugate_base_of\</span>
+<span class="w">      </span><span class="s">\ {{conjugate_base_of}})\n)"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A molecule grouping class that groups the conjugate bases (any deprotonated,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">net negatively charged form) of the members of another grouping, e.g. carboxylic</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">acid anion is the conjugate base of carboxylic acid. Membership is evaluated on</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the neutralised parent, so the definition does not depend on which protonation state</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ChEBI chose for a given entry. A specific charge (e.g. acyl-CoA(4-)) is added as</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a further differentia on elemental_charge.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acid anion grouping class</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">citrate</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pimelate</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">carboxylic acid anion</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conjugate base of carboxylic acid (CHEBI:33575)</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/chemrof</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GroupingClassForAcidsOrBases</span>
-<span class="nt">slot_usage</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
-<span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ate$</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">conjugate_base_of</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conjugate_base_of</span>
@@ -604,7 +717,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalEntity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GroupingClassForAcidsOrBases</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PolyatomicIon</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DomainEntity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MoleculeGroupingClass</span>
 <span class="w">  </span><span class="nt">conjugate_acid_of</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conjugate_acid_of</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
@@ -634,7 +747,23 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GroupingClassForAcidsOrBases</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PolyatomicIon</span>
 <span class="w">    </span><span class="nt">inverse</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conjugate_base_of</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DomainEntity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MoleculeGroupingClass</span>
+<span class="w">  </span><span class="nt">zwitterion_of</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zwitterion_of</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Connects a zwitterionic tautomer (net charge zero, carrying both</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">positive and negative formal charges) to the uncharged form it is a tautomer</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of. Example - glycine zwitterion (CHEBI:57305) is a zwitterion of glycine (CHEBI:15428).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zwitterion of</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/chemrof</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tautomer_of</span>
+<span class="w">    </span><span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Molecule</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zwitterion_of</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AcidAnionGroupingClass</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GroupingClassForAcidsOrBases</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MoleculeGroupingClass</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
@@ -707,6 +836,25 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalEntity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalGroupingClass</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalEncoding</span>
+<span class="w">  </span><span class="nt">classification_examples</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classification_examples</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">owl.ignore</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">owl.ignore</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Positive and negative example molecules for a grouping class, each</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">with the membership outcome its definition is expected to produce.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classification examples</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/chemrof</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classification_examples</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AcidAnionGroupingClass</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalGroupingClass</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClassificationExample</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">owl_subclass_of</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">owl_subclass_of</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
@@ -756,10 +904,10 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DomainEntity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GroupingClass</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClassificationExample</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Atom</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AtomOccurrence</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ate$</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A human-readable textual description of an entity.</span>
@@ -771,6 +919,7 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AcidAnionGroupingClass</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GroupingClass</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClassificationExample</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">subtype_of</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subtype_of</span>
