@@ -16,6 +16,8 @@ dependencies = [
     "linkml-transformer>=0.2.2",
     "linkml>=1.6.7",
     "linkml-owl>=0.5.0",
+    # linkml-owl 0.5.1 (the latest) imports PyIndexedOntology, which py-horned-owl 3.0 removed
+    "py-horned-owl>=1.1.0,<3",
     "duckdb>=1.3.1",
     "duckdb-engine >=0.11.2",
     "toml>=0.10.2",
@@ -42,6 +44,14 @@ thermo = [
 
 [tool.uv]
 package = true
+# linkml/linkml-runtime >= 1.10 (through 1.12.1, the latest) cannot generate
+# SQL DDL for this schema, so `make test` (gen-project) fails: the relational
+# transformer gives the abstract ChemicalRelationship an injected `id` that
+# AtomOccurrence inherits next to its own `name` identifier, and the AtomicBond
+# foreign key then targets the missing AtomOccurrence.id. Without foreign keys
+# it still fails (has_repeat_unit is assigned twice to the Mineral table).
+# Lift this cap once linkml handles both.
+constraint-dependencies = ["linkml<1.10", "linkml-runtime<1.10"]
 
 [project.scripts]
 chemrof = "chemrof.cli.main:app"

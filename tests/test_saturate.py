@@ -10,7 +10,7 @@ from chemrof.cli.main import app
 from chemrof.converter import saturate as saturate_module
 from chemrof.converter.saturate import SaturationStats, saturate
 
-runner = CliRunner(mix_stderr=False)  # the run summary goes to stderr
+runner = CliRunner()  # typer's CliRunner keeps stderr (the run summary) apart in result.stderr
 
 
 def by_name(entities: list[dict]) -> dict[str, dict]:
