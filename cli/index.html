@@ -452,6 +452,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#chemrof-grouping-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      chemrof grouping-id
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chemrof-classify-groupings-and-chemrof-check-groupings" class="md-nav__link">
     <span class="md-ellipsis">
       chemrof classify-groupings and chemrof check-groupings
@@ -504,6 +513,28 @@
   
   <span class="md-ellipsis">
     SMILES Converter
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Identifier Policy
     
   </span>
   
@@ -660,10 +691,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
         
           
-          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
             
   
   
@@ -676,8 +707,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
             <span class="md-nav__icon md-icon"></span>
             Explanations
           </label>
@@ -954,6 +985,15 @@
   <a href="#chemrof-saturate" class="md-nav__link">
     <span class="md-ellipsis">
       chemrof saturate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chemrof-grouping-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      chemrof grouping-id
     </span>
   </a>
   
@@ -1508,6 +1548,18 @@ seeds; <code>--max-entities</code> stops expanding past a size. <code>--workers 
 seeds into chunks saturated in parallel and merged; <code>--max-entities</code> then
 applies per chunk. The run summary goes to stderr. <code>--enrichers</code> works as for
 <code>convert</code> and runs on the whole graph.</p>
+<h3 id="chemrof-grouping-id"><code>chemrof grouping-id</code></h3>
+<p>Prints, tab-separated, each grouping definition's id, name, content-based
+definition hash and the ID the identifier policy assigns to it. The hash covers
+the metaclass and logical slots only, so renaming or re-describing a definition
+does not change it. Every choice (reference mode, ID mode, hash algorithm,
+encoding, length, version tag, slot roles, prefixes) comes from the
+<code>identifiers:</code> section of <code>config.yaml</code>. See <a href="../identifiers/">Identifier policy</a>.</p>
+<div class="highlight"><pre><span></span><code>chemrof<span class="w"> </span>grouping-id<span class="w">                                   </span><span class="c1"># policy from ./config.yaml (or built-in defaults)</span>
+chemrof<span class="w"> </span>grouping-id<span class="w"> </span>--config<span class="w"> </span>my-config.yaml<span class="w">           </span><span class="c1"># another policy</span>
+chemrof<span class="w"> </span>grouping-id<span class="w"> </span>--id-mode<span class="w"> </span>hash_as_id<span class="w"> </span>-r<span class="w"> </span><span class="nb">hash</span><span class="w">      </span><span class="c1"># override single settings</span>
+chemrof<span class="w"> </span>grouping-id<span class="w"> </span>--only<span class="w"> </span>CHEBI:15889<span class="w"> </span>--canonical<span class="w">    </span><span class="c1"># also print the hashed canonical form</span>
+</code></pre></div>
 <h3 id="chemrof-classify-groupings-and-chemrof-check-groupings"><code>chemrof classify-groupings</code> and <code>chemrof check-groupings</code></h3>
 <p>Evaluate declarative grouping class definitions (see <a href="../grouping-definitions/">Grouping definitions</a>).
 Both read every <code>&lt;Metaclass&gt;-&lt;name&gt;.yaml</code> definition file in <code>--definitions</code>
