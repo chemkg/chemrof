@@ -49,6 +49,12 @@ echo:
 #test: all
 test: gen test-examples
 
+# Upstream findings: validate, then regenerate the KGCL change requests (src/docs/upstream-findings.md)
+findings:
+	$(RUN) chemrof findings validate
+	$(RUN) chemrof findings kgcl
+.PHONY: findings
+
 install:
 	. environment.sh
 	pip install -r requirements.txt

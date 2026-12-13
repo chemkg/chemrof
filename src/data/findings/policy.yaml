@@ -1,0 +1,98 @@
+# Policy for upstream findings (see src/docs/upstream-findings.md).
+#
+# The schema (src/chemrof/schema/findings.yaml) fixes the shape of a finding and its
+# lifecycle. Everything that is a choice lives here: which resources and defect types
+# exist, how finding IDs are computed, what is rendered to KGCL, and how detectors run.
+# `chemrof findings validate` checks findings against this file. Add a resource or a
+# defect type here; no code change is needed.
+---
+# One TSV file per resource: src/data/findings/<key>.tsv
+resources:
+  chebi:
+    name: ChEBI
+    tracker: https://github.com/ebi-chebi/ChEBI/issues
+    record_prefixes: [CHEBI]
+  wikidata:
+    name: Wikidata
+    tracker: https://www.wikidata.org/wiki/Wikidata:WikiProject_Chemistry
+    record_prefixes: [wd]
+  pubchem:
+    name: PubChem
+    tracker: https://pubchem.ncbi.nlm.nih.gov/docs/contact
+    record_prefixes: [pubchem.compound, pubchem.substance]
+  rhea:
+    name: Rhea
+    tracker: https://www.rhea-db.org/help/contact
+    record_prefixes: [RHEA]
+
+defect_types:
+  NAME_STRUCTURE_MISMATCH: The label or name contradicts the structure (e.g. cis/trans, charge, oxidation state).
+  MISSING_IS_A: An is_a link that the definitions of both classes entail is absent.
+  WRONG_IS_A: An asserted is_a link contradicts the parent's definition.
+  WRONG_STRUCTURE: The structure (SMILES, InChI, formula) is not that of the named entity.
+  GROUPING_HAS_STRUCTURE: A grouping class carries the structure of one of its members.
+  STALE_OR_WRONG_MAPPING: A cross-reference points at the wrong record.
+  SERIALISATION_LOSS: An export, release or API loses information present in the source.
+  MISSING_LINK: A conjugate acid/base, enantiomer, tautomer or similar link is absent.
+  MISSING_TERM: A class or entity the resource's own hierarchy implies is absent.
+  DUPLICATE: Two records describe the same entity.
+  OTHER: Anything else; say what in the explanation.
+
+causes:
+  IDENTIFIER_TRANSPOSITION: A digit transposition or typo in an identifier.
+  LABEL_DRIVEN: The record was classified or mapped from its name, not its structure.
+  STRUCTURE_COPIED: A structure was copied from a related record.
+  INCOMPLETE_CLASSIFICATION: The record was never classified under all the classes its structure entails.
+  DEFINITION_CONFLICT: A class's definition admits members its own parent excludes.
+  EXPORT_PIPELINE: Introduced by a release, export or API, not by curation of the record.
+  OTHER: Anything else.
+  UNKNOWN: Not known.
+
+identifiers:
+  prefix: chemrof.finding
+  algorithm: sha256
+  # base32 characters kept (lowercase); 10 characters = 50 bits.
+  length: 10
+  # Fields hashed, in order. When a field in `fallback` is empty the value of the
+  # field it maps to is used instead (a missing link asserts nothing).
+  fields: [resource, record, defect_type, asserted_value]
+  fallback:
+    asserted_value: corrected_value
+
+tsv:
+  # Separator for multivalued slots (supported_by, affected_records, kgcl).
+  multivalue_separator: " | "
+
+kgcl:
+  # Rendered by `chemrof findings kgcl` to <output_dir>/<resource>/<topic>.kgcl.
+  output_dir: src/data/change_requests
+  # Findings below this confidence are not rendered.
+  min_confidence: PROBABLE
+  # Findings with these report statuses are no longer requested.
+  closed_statuses: [FIXED, DECLINED]
+
+detectors:
+  # `chemrof findings detect-groupings`: a definition's classification example that
+  # ChEBI does not place in the class but the definition does becomes a SUSPECTED
+  # MISSING_IS_A finding.
+  grouping_missing_is_a:
+    version: 1
+    resource: chebi
+    defect_type: MISSING_IS_A
+    confidence: SUSPECTED
+    cause: INCOMPLETE_CLASSIFICATION
+    topic: grouping-missing-is-a
+    # Classes whose definitions are known not to match ChEBI's intent (verdicts from
+    # chebi-scratch/groupings/coverage.md). Their disagreements say nothing about ChEBI.
+    exclude_classes:
+      CHEBI:25409: monoterpenoid; ChEBI's definition is biogenetic (did not fit)
+      CHEBI:26935: tetraterpenoid; ChEBI's definition is biogenetic (did not fit)
+      CHEBI:35187: monoterpene; C10 hydrocarbon proxy (approximate)
+      CHEBI:35189: sesquiterpene; C15 hydrocarbon proxy (approximate)
+      CHEBI:3098: bile acid; needs a positional differentia (approximate)
+      CHEBI:23636: deoxyribonucleoside; ChEBI uses deoxy for any position (convention)
+      CHEBI:23824: diol; ChEBI counts phenolic OH inconsistently (convention)
+      CHEBI:27136: triol; as diol (convention)
+      CHEBI:59554: medium-chain fatty acid; chain-length counting differs (convention)
+      CHEBI:26666: short-chain fatty acid; chain-length counting differs (convention)
+      CHEBI:27283: very long-chain fatty acid; chain-length counting differs (convention)

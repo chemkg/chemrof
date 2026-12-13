@@ -28,6 +28,7 @@ classification_examples:
   known_definition_disagreement: true
   name: tetrahedrane
   smiles_string: C12C3C1C23
+  upstream_finding: chemrof.finding:7abjsqgujj
 description: A saturated cyclic hydrocarbon.
 differentiae:
 - min_value: 1
@@ -136,6 +137,7 @@ classification_examples:
   known_definition_disagreement: true
   name: trans-3-Octenedioic acid
   smiles_string: O=C(O)C/C=C/CCCC(=O)O
+  upstream_finding: chemrof.finding:s7ka45mf72
 counted_group: CHEBI:46883
 description: A carboxylic acid with exactly two carboxy groups.
 genus: CHEBI:33575
@@ -176,6 +178,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-hydroxyhexacosanoyl-CoA
   smiles_string: CCCCCCCCCCCCCCCCCCCCCCCC(O)CC(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+  upstream_finding: chemrof.finding:xuemkreqbk
 description: A linear fatty acyl-CoA in which the fatty acyl group has a chain length
   greater than C22.
 genus: CHEBI:37554
@@ -217,6 +220,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 1,3-decanediol
   smiles_string: CCCCCCCC(O)CCO
+  upstream_finding: chemrof.finding:f4xbgesa7j
 counted_group: CHEBI:43176
 description: A compound with two or more hydroxy groups.
 genus: CHEBI:33822
@@ -255,6 +259,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-hydroxyproline
   smiles_string: O=C(O)C1NCCC1O
+  upstream_finding: chemrof.finding:yujqs7yasr
 counted_group: CHEBI:43176
 description: A monocarboxylic acid that also carries at least one hydroxy group.
 genus: CHEBI:25384
@@ -288,11 +293,13 @@ classification_examples:
   known_definition_disagreement: true
   name: 2'-deoxyadenosine 3'-monophosphate
   smiles_string: Nc1ncnc2c1ncn2[C@H]1C[C@H](OP(=O)(O)O)[C@@H](CO)O1
+  upstream_finding: chemrof.finding:tu37syi4by
 - example_entity: CHEBI:27488
   expected_member: false
   known_definition_disagreement: true
   name: 3'-amino-3'-deoxy-AMP
   smiles_string: Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)O)[C@@H](N)[C@H]1O
+  upstream_finding: chemrof.finding:rtozpwosll
 description: A nucleotide with a single phosphate (free acid form) on the 5' oxygen.
 genus: CHEBI:36976
 id: CHEBI:17188
@@ -330,6 +337,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 9-nitrooleate
   smiles_string: CCCCCCCCC=C(CCCCCCCC(=O)[O-])[N+](=O)[O-]
+  upstream_finding: chemrof.finding:oyvnx4yvcu
 conjugate_base_of: CHEBI:15904
 description: The conjugate base of a long-chain fatty acid.
 id: CHEBI:57560
@@ -366,6 +374,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3',5'-cyclic dAMP
   smiles_string: Nc1ncnc2c1ncn2[C@H]1C[C@@H]2OP(=O)(O)OC[C@H]2O1
+  upstream_finding: chemrof.finding:bqjpi7gagh
 description: A nucleotide whose sugar is 2'-deoxy.
 genus: CHEBI:36976
 id: CHEBI:4431
@@ -403,6 +412,7 @@ classification_examples:
   known_definition_disagreement: true
   name: N-phenylserine
   smiles_string: O=C(O)C(CO)Nc1ccccc1
+  upstream_finding: chemrof.finding:zerk6y7olk
 description: An amino acid that is also an aromatic compound.
 id: CHEBI:33856
 intersection_of_classes:
@@ -441,6 +451,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2-oxo-tetradecanoic acid
   smiles_string: CCCCCCCCCCCCC(=O)C(=O)O
+  upstream_finding: chemrof.finding:iujeyuwogz
 description: A monocarboxylic acid with an oxo group on the carbon alpha to the carboxy
   group.
 genus: CHEBI:25384
@@ -479,6 +490,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3,7-dimethyldecanedioic acid
   smiles_string: CC(CCCC(C)CC(=O)[O-])CCC(=O)[O-]
+  upstream_finding: chemrof.finding:d3ynodjcaj
 counted_group: chemrof:CarboxylateGroup
 description: A dicarboxylic acid anion in which both carboxy groups are deprotonated.
 genus: chemrof:DicarboxylicAcidAnion
@@ -518,6 +530,7 @@ classification_examples:
   known_definition_disagreement: true
   name: CDP-DG(i-14:0/18:2(10E,12Z)+=O(9))
   smiles_string: CCCCC/C=CC=CC(=O)CCCCCCCC(=O)O[C@H](COC(=O)CCCCCCCCCCC(C)C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2ccc(N)nc2=O)[C@H](O)[C@@H]1O
+  upstream_finding: chemrof.finding:rnhfeiqvtq
 counted_group: chemrof:PhosphoGroup
 description: A nucleobase pentofuranoside carrying one or more phosphate groups.
 genus: chemrof:NucleobasePentofuranoside
@@ -556,6 +569,7 @@ classification_examples:
   known_definition_disagreement: true
   name: nizaracianine
   smiles_string: CC1(C)C(=CC=C2CCCC(C=CC3=[N+](CCC[N+](C)(C)C)c4ccc(S(=O)(=O)[O-])cc4C3(C)C)=C2Oc2ccc(CCC(=O)O)cc2)N(CCC[N+](C)(C)C)c2ccc(S(=O)(=O)[O-])cc21
+  upstream_finding: chemrof.finding:meya55f6u3
 conjugate_base_of: CHEBI:33575
 description: The conjugate base of a carboxylic acid (any deprotonated form).
 id: CHEBI:29067
@@ -587,11 +601,13 @@ classification_examples:
   known_definition_disagreement: true
   name: N-Methylanthranilamide
   smiles_string: CNC(=O)c1ccccc1N
+  upstream_finding: chemrof.finding:nnqhl6m7pv
 - example_entity: CHEBI:194633
   expected_member: false
   known_definition_disagreement: true
   name: 2-(5-Chlorobenzo[b]thiophen-3-yl)acetic acid
   smiles_string: O=C(O)Cc1csc2ccc(Cl)cc12
+  upstream_finding: chemrof.finding:gvaykwpmka
 description: A carbon oxoacid acid carrying at least one -C(=O)OH group.
 genus: CHEBI:50860
 id: CHEBI:33575
@@ -712,6 +728,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 9,1,13-TriHOME(1-)
   smiles_string: CCCCCC(O)/C=C/C(O)C(O)CCCCCCCC(=O)[O-]
+  upstream_finding: chemrof.finding:laernomohx
 conjugate_base_of: CHEBI:24654
 description: The conjugate base of a hydroxy fatty acid.
 id: CHEBI:59835
@@ -748,6 +765,7 @@ classification_examples:
   known_definition_disagreement: true
   name: L-2-aminopentanoic acid
   smiles_string: CCC[C@H](N)C(=O)O
+  upstream_finding: chemrof.finding:gsjl4iw5e5
 description: An alpha-amino acid with L configuration at the alpha carbon (written
   geometrically, so L-cysteine is included despite being R).
 genus: CHEBI:33704
@@ -786,6 +804,7 @@ classification_examples:
   known_definition_disagreement: true
   name: thioglycolic acid
   smiles_string: O=C(O)CS
+  upstream_finding: chemrof.finding:uqqdztimz2
 counted_group: CHEBI:46883
 description: A carboxylic acid with exactly one carboxy group.
 genus: CHEBI:33575
@@ -865,6 +884,7 @@ classification_examples:
   known_definition_disagreement: true
   name: poly(ethylene glycol)
   smiles_string: '[H]OCCO'
+  upstream_finding: chemrof.finding:y7ibtl3xnu
 description: An alcohol whose hydroxy group is on a carbon bonded to at most one other
   carbon (CH2OH or CH3OH).
 genus: CHEBI:30879
@@ -904,6 +924,7 @@ classification_examples:
   known_definition_disagreement: true
   name: acetyl-CoA
   smiles_string: CC(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+  upstream_finding: chemrof.finding:36yex7u372
 description: A fatty acyl-CoA results from the formal condensation of the thiol group
   of coenzyme A with the carboxy group of a fatty acid. It is the genus for the fatty
   acid beta-oxidation substrate classification; membership is recognised structurally
@@ -944,6 +965,7 @@ classification_examples:
   known_definition_disagreement: true
   name: glycolaldehyde
   smiles_string: '[H]C(=O)CO'
+  upstream_finding: chemrof.finding:drq2i4gj6y
 counted_group: CHEBI:43176
 description: An organic compound with at least one hydroxy group on carbon.
 genus: CHEBI:50860
@@ -1013,6 +1035,7 @@ classification_examples:
   known_definition_disagreement: true
   name: CDP-DG(20:4(5Z,8Z,11Z,14Z)/PGF2alpha)
   smiles_string: CCCCC/C=CC/C=CC/C=CC/C=CCCCC(=O)OC[C@@H]1COP(=O)(O)OP(=O)(O)OC[C@H]2O[C@@H](n3ccc(N)nc3=O)[C@@H](CC=CCCCC(=O)O1)[C@@H](O)C[C@@H](O)[C@H](/C=C[C@@H](O)CCCCC)[C@H](O)[C@@H]2O
+  upstream_finding: chemrof.finding:ulfynjni57
 description: A glycerol phosphate in which at least one other glycerol hydroxy group
   is acylated or alkylated.
 genus: CHEBI:50860
@@ -1060,6 +1083,7 @@ classification_examples:
   known_definition_disagreement: true
   name: N(pros)-methyl-L-histidine zwitterion
   smiles_string: Cn1cncc1C[C@H]([NH3+])C(=O)[O-]
+  upstream_finding: chemrof.finding:vwzcfp4kv7
 description: The zwitterionic tautomer of an L-alpha-amino acid.
 id: CHEBI:59869
 name: L-alpha-amino acid zwitterion
@@ -1096,6 +1120,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2-hydroxycyclopenta-2,4-dien-1-one
   smiles_string: O=C1C=CC=C1O
+  upstream_finding: chemrof.finding:3hymlqedxs
 description: A ketone whose carbonyl carbon is a ring atom.
 genus: CHEBI:17087
 id: CHEBI:3992
@@ -1133,6 +1158,7 @@ classification_examples:
   known_definition_disagreement: true
   name: (3R)-3-methyl-L-arginine zwitterion
   smiles_string: C[C@H](CCNC(N)=[NH2+])[C@H]([NH3+])C(=O)[O-]
+  upstream_finding: chemrof.finding:yocw434w67
 conjugate_acid_of: CHEBI:33709
 description: The conjugate acid of an amino acid.
 id: CHEBI:33703
@@ -1214,6 +1240,7 @@ classification_examples:
   known_definition_disagreement: true
   name: N(delta)-hydroxy-N(omega)-methyl-L-citrulline zwitterion
   smiles_string: CNC(=O)N(O)CCC[C@H]([NH3+])C(=O)[O-]
+  upstream_finding: chemrof.finding:up2ruejf33
 description: The zwitterionic tautomer of an alpha-amino acid.
 id: CHEBI:78608
 name: alpha-amino-acid zwitterion
@@ -1275,6 +1302,7 @@ classification_examples:
   name: 4-({[({[5-(6-amino-9H-purin-9-yl)-4-hydroxy-3-(phosphonooxy)oxolan-2-yl]methoxy}(hydroxy)phosphoryl)oxy](hydroxy)phosphoryl}oxy)-2-hydroxy-N-[2-({2-[(3-hydroxytetradec-8-enoyl)sulfanyl]ethyl}-C-hydroxycarbonimidoyl)ethyl]-3,3-dimethylbutanimidic
     acid
   smiles_string: CCCCCC=CCCCCC(O)CC(=O)SCCNC(=O)CCNC(=O)C(O)C(C)(C)COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O
+  upstream_finding: chemrof.finding:jxn75z4efu
 description: A fatty acyl-CoA in which the fatty acyl chain contains one or more carbon-carbon
   double bonds.
 genus: CHEBI:37554
@@ -1326,6 +1354,7 @@ classification_examples:
   known_definition_disagreement: true
   name: D-erythritol 4-phosphate(2-)
   smiles_string: O=P([O-])([O-])OC[C@@H](O)[C@@H](O)CO
+  upstream_finding: chemrof.finding:5ajwvdz2w3
 description: An organic compound containing a phosphoric ester (P bonded to O-C).
 genus: CHEBI:50860
 id: CHEBI:25703
@@ -1373,6 +1402,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Methyl 4,4,4-trifluoro-3-hydroxy-3-methoxybutanoate
   smiles_string: COC(=O)CC(O)(OC)C(F)(F)F
+  upstream_finding: chemrof.finding:xr3dw3o5zj
 description: An organic compound with a hydroxy group on a saturated carbon.
 genus: CHEBI:50860
 id: CHEBI:30879
@@ -1562,6 +1592,7 @@ classification_examples:
   known_definition_disagreement: true
   name: phytane
   smiles_string: CCC(C)CCCC(C)CCCC(C)CCCC(C)C
+  upstream_finding: chemrof.finding:m2lp73ghin
 description: An acyclic saturated hydrocarbon (CnH2n+2).
 differentiae:
 - max_value: 0
@@ -1648,6 +1679,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 17-ethynyl-13-methyl-7,8,9,11,12,14,15,16-octahydro-6H-cyclopenta[a]phenanthrene-3,17-diol
   smiles_string: C#CC1(O)CCC2C3CCc4cc(O)ccc4C3CCC21C
+  upstream_finding: chemrof.finding:uespgcvjr2
 description: A steroid with a hydroxy group at position 3.
 genus: CHEBI:35341
 id: CHEBI:36834
@@ -1685,6 +1717,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-o-methyl-l-xylose
   smiles_string: CO[C@@H]([C@H](O)C=O)[C@@H](O)CO
+  upstream_finding: chemrof.finding:fc4gvut5ri
 description: A monosaccharide with six carbon atoms.
 genus: CHEBI:35381
 id: CHEBI:18133
@@ -1786,6 +1819,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 1-(1,2-Dithiolan-3-yl)ethan-1-one
   smiles_string: CC(=O)C1CCSS1
+  upstream_finding: chemrof.finding:cs3ejupdjp
 description: A compound with a carbonyl group bonded to two carbon atoms.
 genus: CHEBI:50860
 id: CHEBI:17087
@@ -1823,6 +1857,7 @@ classification_examples:
   known_definition_disagreement: true
   name: N(delta)-hydroxy-N(omega)-methyl-L-argininium
   smiles_string: CNC(=[NH2+])N(O)CCC[C@H]([NH3+])C(=O)[O-]
+  upstream_finding: chemrof.finding:kh35zevwbg
 conjugate_acid_of: CHEBI:33704
 description: The conjugate acid of an alpha-amino acid.
 id: CHEBI:33719
@@ -1870,6 +1905,7 @@ classification_examples:
   known_definition_disagreement: true
   name: butenyne
   smiles_string: C#CC=C
+  upstream_finding: chemrof.finding:56vhy5m6uo
 description: An acyclic hydrocarbon with at least one C#C triple bond.
 differentiae:
 - max_value: 0
@@ -1912,6 +1948,7 @@ classification_examples:
   known_definition_disagreement: true
   name: cyclopentanol
   smiles_string: OC1CCCC1
+  upstream_finding: chemrof.finding:cnvii6e4zn
 description: An alcohol whose hydroxy group is on a carbon bonded to two carbons.
 genus: CHEBI:30879
 id: CHEBI:35681
@@ -1949,6 +1986,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Adenosine 2',3'-cyclic phosphate
   smiles_string: Nc1ncnc2c1ncn2C1OC(CO)C2OP(=O)(O)OC21
+  upstream_finding: chemrof.finding:sqgn5gllkg
 description: A nucleotide whose sugar carries a 2'-oxygen (ribose).
 genus: CHEBI:36976
 id: CHEBI:26561
@@ -2029,6 +2067,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Glucoemodin
   smiles_string: Cc1cc(O)c2c(c1)C(=O)c1cc(OC3OC(CO)C(O)C(O)C3O)cc(O)c1C2=O
+  upstream_finding: chemrof.finding:it5q7cwthl
 description: A compound in which a sugar ring's anomeric carbon is bonded through
   O, N or S to another group.
 genus: CHEBI:50860
@@ -2075,6 +2114,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3',5'-Dihydroxyacetophenone
   smiles_string: CC(=O)c1cc(O)cc(O)c1
+  upstream_finding: chemrof.finding:xoqxzeumuw
 description: An organic compound with a hydroxy group attached directly to an aromatic
   ring carbon.
 genus: CHEBI:50860
@@ -2113,6 +2153,7 @@ classification_examples:
   known_definition_disagreement: true
   name: delta-hydroxy enanthoic acid
   smiles_string: CCC(O)CCCC(=O)O
+  upstream_finding: chemrof.finding:q3nctvsznv
 counted_group: CHEBI:43176
 description: A fatty acid carrying at least one hydroxy group.
 genus: CHEBI:35366
@@ -2223,6 +2264,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 4-hydroxy-2-methylbutanoic acid
   smiles_string: CC(CCO)C(=O)O
+  upstream_finding: chemrof.finding:quqopidv7o
 description: A fatty acid whose chain carries one or more alkyl branches.
 genus: CHEBI:35366
 id: CHEBI:35819
@@ -2347,6 +2389,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 5alpha-Pregnane-3beta,20beta-diol
   smiles_string: CC(O)C1CCC2C3CCC4CC(O)CCC4(C)C3CCC12C
+  upstream_finding: chemrof.finding:5pcsylnbfm
 description: A steroid with 21 carbon atoms.
 genus: CHEBI:35341
 id: CHEBI:61313
@@ -2398,6 +2441,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 4-methylpentanoyl-CoA
   smiles_string: CC(C)CCC(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+  upstream_finding: chemrof.finding:y4ibjouorg
 description: A linear fatty acyl-CoA in which the fatty acyl group has a medium-length
   (C6 to C12) carbon chain.
 genus: CHEBI:37554
@@ -2436,6 +2480,7 @@ classification_examples:
   known_definition_disagreement: true
   name: butyryl-CoA
   smiles_string: CCCC(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+  upstream_finding: chemrof.finding:7v2o2afpy7
 description: A fatty acyl-CoA in which the fatty acyl chain contains no carbon-carbon
   double bonds.
 genus: CHEBI:37554
@@ -2478,6 +2523,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2-methylbut-3-enoic acid
   smiles_string: C=CC(C)C(=O)O
+  upstream_finding: chemrof.finding:3shlrov6ot
 description: A fatty acid whose chain has exactly one C=C double bond.
 genus: CHEBI:35366
 id: CHEBI:25413
@@ -2517,6 +2563,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2-(beta-D-glucopyranosyloxy)benzoic acid
   smiles_string: O=C(O)c1ccccc1O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O
+  upstream_finding: chemrof.finding:y7ogbijw77
 description: A glucoside with a beta-D-glucopyranosyl group.
 genus: CHEBI:24278
 id: CHEBI:22798
@@ -2554,6 +2601,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2-ethylhydracrylyl-Coenzyme A
   smiles_string: CCC(CO)C(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)([O-])OP(=O)([O-])OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)([O-])[O-]
+  upstream_finding: chemrof.finding:wcmsit2odi
 conjugate_base_of: CHEBI:17984
 description: The conjugate base of an acyl-CoA (any deprotonated form).
 id: CHEBI:58946
@@ -2647,6 +2695,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 4-Methyl-1-pentene
   smiles_string: C=CCC(C)C
+  upstream_finding: chemrof.finding:fkrqwicwjt
 description: An acyclic hydrocarbon with exactly one C=C double bond (CnH2n).
 differentiae:
 - max_value: 0
@@ -2693,6 +2742,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 6-aminohexanoic acid
   smiles_string: NCCCCCC(=O)O
+  upstream_finding: chemrof.finding:4pjgzb2qz5
 description: A fatty acid whose chain has no C=C double bond.
 genus: CHEBI:35366
 id: CHEBI:26607
@@ -2732,6 +2782,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Lahorenoic acid B
   smiles_string: COC(=O)CCCCCc1ccccc1/C=C/C(C)=O
+  upstream_finding: chemrof.finding:rzdxbuiu5o
 description: A compound containing a carboxylic ester linkage, R-C(=O)O-R'.
 genus: CHEBI:50860
 id: CHEBI:33308
@@ -2764,6 +2815,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 1-hexadecanoyl-sn-glycero-3-phosphocholine
   smiles_string: CCCCCCCCCCCCCCCC(=O)OC[C@@H](O)COP(=O)([O-])OCC[N+](C)(C)C
+  upstream_finding: chemrof.finding:s7fknd33ak
 description: An ester of glycerol with one or more carboxylic acids.
 genus: CHEBI:50860
 id: CHEBI:47778
@@ -2801,6 +2853,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-Chloro-2-hydroxymuconic semialdehyde
   smiles_string: O=C/C=CC(Cl)=C(O)C(=O)O
+  upstream_finding: chemrof.finding:oefj5n4qif
 description: A compound with a -CH=O group bonded to carbon, or formaldehyde.
 genus: CHEBI:50860
 id: CHEBI:17478
@@ -2838,6 +2891,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 10,13-Dimethyl-17-(6-methylheptan-2-yl)-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one
   smiles_string: CC(C)CCCC(C)C1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C
+  upstream_finding: chemrof.finding:ypu3b3emzs
 description: A steroid with 27 carbon atoms.
 genus: CHEBI:35341
 id: CHEBI:131619
@@ -2877,6 +2931,7 @@ classification_examples:
   known_definition_disagreement: true
   name: chloroacetic acid
   smiles_string: O=C(O)CCl
+  upstream_finding: chemrof.finding:g2ahg3sxbj
 description: 'An aliphatic monocarboxylic acid: a monocarboxylic acid with no aromatic
   ring that is not an alpha-amino acid.'
 differentiae:
@@ -2961,6 +3016,7 @@ classification_examples:
   known_definition_disagreement: true
   name: cis-hex-4-enoic acid
   smiles_string: C/C=CCCC(=O)O
+  upstream_finding: chemrof.finding:wxjsny3wmz
 description: A fatty acid whose chain is unbranched.
 genus: CHEBI:35366
 id: CHEBI:59202
@@ -3199,6 +3255,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 1-palmityl-2-acetyl-3-lauroyl-sn-glycerol
   smiles_string: CCCCCCCCCCCCCCCCOC[C@H](COC(=O)CCCCCCCCCCC)OC(C)=O
+  upstream_finding: chemrof.finding:kfqep7xbhi
 counted_group: chemrof:CarboxylicEsterGroup
 description: A glyceride with exactly two acyl esters.
 genus: CHEBI:47778
@@ -3320,6 +3377,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-hydroxy-2-methylpropanoyl-CoA
   smiles_string: CC(CO)C(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+  upstream_finding: chemrof.finding:4uikq7ilzv
 description: A fatty acyl-CoA whose fatty acyl chain carries one or more alkyl substituents.
   Processed by peroxisomal (partial) beta-oxidation.
 genus: CHEBI:37554
@@ -3502,6 +3560,7 @@ classification_examples:
   known_definition_disagreement: true
   name: oganesson atom
   smiles_string: '[C]'
+  upstream_finding: chemrof.finding:iwzho6yzpp
 description: A molecular entity that contains at least one carbon atom.
 genus: CHEBI:23367
 id: CHEBI:50860
@@ -3544,6 +3603,7 @@ classification_examples:
   known_definition_disagreement: true
   name: carbamate
   smiles_string: NC(=O)[O-]
+  upstream_finding: chemrof.finding:eqpfbvirrm
 conjugate_base_of: CHEBI:33709
 description: The conjugate base of an amino acid.
 id: CHEBI:37022
@@ -3581,6 +3641,7 @@ classification_examples:
   known_definition_disagreement: true
   name: acryloyl-CoA
   smiles_string: C=CC(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+  upstream_finding: chemrof.finding:alquxylb6t
 description: A linear fatty acyl-CoA in which the fatty acyl group has a short (up
   to C5) carbon chain.
 genus: CHEBI:37554
@@ -3672,6 +3733,7 @@ classification_examples:
   known_definition_disagreement: true
   name: azetidine-2-carboxylic acid
   smiles_string: O=C(O)C1CCN1
+  upstream_finding: chemrof.finding:eyigi2qipb
 description: An amino acid with an amino group on the carbon alpha to a carboxy group.
 genus: CHEBI:33709
 id: CHEBI:33704
@@ -3709,6 +3771,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2'-deoxyadenosine 5'-monophosphate(2-)
   smiles_string: Nc1ncnc2c1ncn2[C@H]1C[C@H](O)[C@@H](COP(=O)([O-])[O-])O1
+  upstream_finding: chemrof.finding:lsuezlc4zq
 counted_group: chemrof:PhosphoGroup
 description: A nucleobase pentofuranoside with no phosphate.
 genus: chemrof:NucleobasePentofuranoside
@@ -3780,11 +3843,13 @@ classification_examples:
   known_definition_disagreement: true
   name: 2-methoxycyclohexa-1,3-dien-5-yne
   smiles_string: COc1cc#ccc1
+  upstream_finding: chemrof.finding:siocnunhs3
 - example_entity: CHEBI:175002
   expected_member: false
   known_definition_disagreement: true
   name: 1,2,3,4-Tetrahydro-1-phenyl-4-(2-phenylethyl)naphthalene
   smiles_string: c1ccc(CCC2CCC(c3ccccc3)c3ccccc32)cc1
+  upstream_finding: chemrof.finding:y6jdajs5ox
 description: A compound consisting of carbon and hydrogen only.
 genus: CHEBI:50860
 id: CHEBI:24632
@@ -3891,6 +3956,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Lyxulose
   smiles_string: OCC1(O)OC[C@H](O)[C@H]1O
+  upstream_finding: chemrof.finding:m5vdblrf36
 description: A monosaccharide that is a polyhydroxy ketone or its cyclic hemiketal.
 id: CHEBI:24978
 intersection_of_classes:
@@ -3957,6 +4023,7 @@ classification_examples:
   known_definition_disagreement: true
   name: (2R)-2-ammonio-2-carboxylatoethyl-disulfanyl-oxopropanoate
   smiles_string: '[NH3+][C@@H](CSSCC(=O)C(=O)[O-])C(=O)[O-]'
+  upstream_finding: chemrof.finding:e6qcila6gj
 conjugate_base_of: CHEBI:33704
 description: The conjugate base of an alpha-amino acid.
 id: CHEBI:33558
@@ -3988,6 +4055,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 4-propionyl butyric acid
   smiles_string: CCC(=O)CCCC(=O)O
+  upstream_finding: chemrof.finding:bf67fnwppr
 counted_group: chemrof:OxoGroup
 description: A fatty acid carrying at least one aldehydic or ketonic oxo group.
 genus: CHEBI:35366
@@ -4093,6 +4161,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-o-acetyl-16alpha-hydroxydehydrotrametenolic acid
   smiles_string: CC(=O)O[C@H]1CC[C@]2(C)C3=CC[C@]4(C)[C@@H](C(CCC=C(C)C)C(=O)O)[C@H](O)C[C@@]4(C)C3=CC[C@H]2C1(C)C
+  upstream_finding: chemrof.finding:hiseodqawc
 description: A compound with a cyclopenta[a]phenanthrene (gonane) carbon skeleton,
   at any level of saturation.
 genus: CHEBI:50860
@@ -4131,6 +4200,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2-Amino-5-hydroxybenzoic acid
   smiles_string: Nc1ccc(O)cc1C(=O)O
+  upstream_finding: chemrof.finding:2bbz5n7ub4
 counted_group: chemrof:AminoGroup
 description: A carboxylic acid that contains at least one amino group.
 genus: CHEBI:33575
@@ -4213,6 +4283,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Mer-NF8054A
   smiles_string: CC(C)C(C)C(O)C1CC23CCC4(O)C(=C2CCC3C1C)C=CC1(O)CC(O)CCC14C
+  upstream_finding: chemrof.finding:m3uq3vcy3p
 description: A 3-hydroxy steroid with a cholestane-like C27 to C30 skeleton (oxysterols
   and sterol acids included).
 differentiae:
@@ -4311,6 +4382,7 @@ classification_examples:
   known_definition_disagreement: true
   name: N-hydroxynaphthalen-1-amine
   smiles_string: ONc1cccc2ccccc12
+  upstream_finding: chemrof.finding:foy23pqogm
 description: An organic compound with at least one aromatic ring.
 genus: CHEBI:50860
 id: CHEBI:33655
@@ -4383,6 +4455,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 4-hydroxycrotonic acid
   smiles_string: O=C(O)C=CCO
+  upstream_finding: chemrof.finding:q5nzrc4atg
 description: A fatty acid whose chain has at least one C=C double bond.
 genus: CHEBI:35366
 id: CHEBI:27208
@@ -4421,6 +4494,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2-(6-aminopurin-9-yl)-5-(hydroxymethyl)oxolane-3,4-diol
   smiles_string: Nc1ncnc2c1ncn2C1OC(CO)C(O)C1O
+  upstream_finding: chemrof.finding:v2mhcunmf6
 description: A purine nucleoside that is a ribonucleoside.
 id: CHEBI:26399
 intersection_of_classes:
@@ -4454,6 +4528,7 @@ classification_examples:
   known_definition_disagreement: true
   name: citrulline malate
   smiles_string: NC(=O)NCCC[C@H](N)C(=O)O.O=C(O)CC(O)C(=O)O
+  upstream_finding: chemrof.finding:qid74liqsi
 counted_group: CHEBI:46883
 description: A carboxylic acid with exactly three carboxy groups.
 genus: CHEBI:33575
@@ -4493,6 +4568,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 5'-triphosphoadenylyl-(2'->5')-adenosine
   smiles_string: Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)O[C@@H]2[C@H](O)[C@@H](COP(=O)(O)OP(=O)(O)OP(=O)(O)O)O[C@H]2n2cnc3c(N)ncnc32)[C@@H](O)[C@H]1O
+  upstream_finding: chemrof.finding:4f3oztgigc
 description: A ribonucleotide carrying a triphosphate (free acid form) on the 5' oxygen.
 genus: CHEBI:36976
 id: CHEBI:37076
@@ -4623,6 +4699,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 17-hydroxy-10,13,17-trimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1H-cyclopenta[a]phenanthren-3-one
   smiles_string: CC12CCC(=O)C=C1CCC1C2CCC2(C)C1CCC2(C)O
+  upstream_finding: chemrof.finding:lakdsiuhcr
 description: A steroid with an oxo group at position 3.
 genus: CHEBI:35341
 id: CHEBI:47788
@@ -4696,6 +4773,7 @@ classification_examples:
   known_definition_disagreement: true
   name: pentofuranose
   smiles_string: OCC1OC(O)C(O)C1O
+  upstream_finding: chemrof.finding:muzxszwky7
 description: A monosaccharide that is a polyhydroxy aldehyde or its cyclic hemiacetal.
 id: CHEBI:15693
 intersection_of_classes:
@@ -4763,6 +4841,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 5-(6-aminopurin-9-yl)-2-methyl-3-oxolanol
   smiles_string: CC1OC(n2cnc3c(N)ncnc32)CC1O
+  upstream_finding: chemrof.finding:k4xz4mv5qu
 description: A nucleoside whose base is a purine attached at N9.
 genus: CHEBI:33838
 id: CHEBI:26394
@@ -4813,6 +4892,7 @@ classification_examples:
   known_definition_disagreement: true
   name: (E)-4-((5-amino-2-hydroxyphenyl)diazenyl)benzenesulfonic acid
   smiles_string: Nc1ccc(O)c(/N=N/c2ccc(S(=O)(=O)O)cc2)c1
+  upstream_finding: chemrof.finding:y47po4jihg
 description: A compound with a -S(=O)(=O)OH group attached to carbon.
 genus: CHEBI:50860
 id: CHEBI:33551
@@ -4850,6 +4930,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 4-[2-hydroxy-3-[(Z)-octadec-9-enoyl]oxypropoxy]-2-(trimethylazaniumyl)butanoate
   smiles_string: CCCCCCCC/C=CCCCCCCCC(=O)OCC(O)COCCC(C(=O)[O-])[N+](C)(C)C
+  upstream_finding: chemrof.finding:lnc3e2h2ee
 counted_group: chemrof:CarboxylicEsterGroup
 description: A glyceride with exactly one acyl ester.
 genus: CHEBI:47778
@@ -4923,6 +5004,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 1-o-hexadecyl-2-o-butanoyl-sn-glyceryl-3-phosphocholine
   smiles_string: CCCCCCCCCCCCCCCCOCC(COP(=O)([O-])OCC[N+](C)(C)C)OC(=O)CCC
+  upstream_finding: chemrof.finding:r67tw4wsbl
 counted_group: chemrof:CarboxylicEsterGroup
 description: A glycerophosphocholine with exactly one acyl ester.
 genus: chemrof:GlycerophosphocholineLipid
@@ -5001,6 +5083,7 @@ classification_examples:
   known_definition_disagreement: true
   name: N-Mononitrosopiperazine
   smiles_string: O=NN1CCNCC1
+  upstream_finding: chemrof.finding:sbpa3uskz7
 description: A thioester of coenzyme A with a carboxylic acid, in the uncharged (fully
   protonated) form.
 genus: CHEBI:50860
@@ -5048,6 +5131,7 @@ classification_examples:
   known_definition_disagreement: true
   name: methacrylyl-CoA(4-)
   smiles_string: C=C(C)C(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)([O-])OP(=O)([O-])OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)([O-])[O-]
+  upstream_finding: chemrof.finding:jlp2ipc5js
 description: An acyl-CoA oxoanion with net charge -4 (phosphate and diphosphate OH
   groups deprotonated); the major species at pH 7.3.
 genus: CHEBI:58946
@@ -5088,6 +5172,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Ethiin
   smiles_string: CCS(=O)CC(N)C(=O)O
+  upstream_finding: chemrof.finding:vtqlap6yhc
 description: A compound with an -NH2 group on a carbon that is not an acyl or imidoyl
   carbon.
 genus: CHEBI:50860
@@ -5121,6 +5206,7 @@ classification_examples:
   known_definition_disagreement: true
   name: b-Mercaptolactic acid
   smiles_string: O=C(O)C(O)CS
+  upstream_finding: chemrof.finding:ndtgrt7ael
 description: 'A single aldose or ketose unit: at most one ring, 3 to 9 carbons, only
   the heteroatoms of one sugar, and no carboxy or carboxylate group (uronic and aldonic
   acids are excluded).'
@@ -5175,6 +5261,7 @@ classification_examples:
   known_definition_disagreement: true
   name: N(pros)-methyl-L-histidine zwitterion
   smiles_string: Cn1cncc1C[C@H]([NH3+])C(=O)[O-]
+  upstream_finding: chemrof.finding:vzzpwsoki3
 description: The zwitterionic tautomer of an amino acid.
 id: CHEBI:35238
 name: amino-acid zwitterion
@@ -5211,6 +5298,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-methyl lauric acid
   smiles_string: CCCCCCCCCC(C)CC(=O)O
+  upstream_finding: chemrof.finding:oumkbvqjp6
 description: A fatty acid with a chain of 13 to 22 carbons.
 genus: CHEBI:35366
 id: CHEBI:15904
@@ -5250,6 +5338,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 4-Amino-1-[(2R,5R)-5-(aminomethyl)-3,4-dihydroxyoxolan-2-yl]pyrimidin-2-one
   smiles_string: NCC1OC(n2ccc(N)nc2=O)C(O)C1O
+  upstream_finding: chemrof.finding:oqmcfeo5lk
 description: A nucleoside whose sugar carries a 2'-oxygen (ribose).
 genus: CHEBI:33838
 id: CHEBI:18254
@@ -5362,6 +5451,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Androsta-4,9(11)-diene-3,17-dione
   smiles_string: '[H][C@@]12CCC(=O)[C@@]1(C)CC=C1[C@@]3(C)CCC(=O)C=C3CC[C@]12[H]'
+  upstream_finding: chemrof.finding:c66747lej3
 description: A steroid with 19 carbon atoms.
 genus: CHEBI:35341
 id: CHEBI:131621
@@ -5401,6 +5491,7 @@ classification_examples:
   known_definition_disagreement: true
   name: D-apiose
   smiles_string: O=C[C@H](O)C(O)(CO)CO
+  upstream_finding: chemrof.finding:inp5sgm33g
 description: A monosaccharide with five carbon atoms.
 genus: CHEBI:35381
 id: CHEBI:25901
@@ -5440,6 +5531,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Enniatin O2
   smiles_string: CCC(C)[C@H]1OC(=O)[C@H](C(C)C)N(C)C(=O)[C@@H](C(C)C)OC(=O)[C@H](CC(C)C)N(C)C(O)[C@@H](C(C)C)OC(=O)[C@H](C(C)C)N(C)C1=O
+  upstream_finding: chemrof.finding:5ttnfhjsui
 description: A carboxylic ester of an alpha-amino acid.
 genus: CHEBI:33308
 id: CHEBI:46874
@@ -5506,6 +5598,7 @@ classification_examples:
   known_definition_disagreement: true
   name: Aspergone K
   smiles_string: C=C/C=CC=C[C@@](O)(CO)CCC
+  upstream_finding: chemrof.finding:wgelxfhcjc
 description: An alcohol whose hydroxy group is on a carbon bonded to three carbons.
 genus: CHEBI:30879
 id: CHEBI:26878
@@ -5544,6 +5637,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-methyldodecanoyl-CoA
   smiles_string: CCCCCCCCCC(C)CC(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+  upstream_finding: chemrof.finding:5y6bwd4khy
 description: A linear fatty acyl-CoA in which the fatty acyl group has a long (C13
   to C22) carbon chain.
 genus: CHEBI:37554
@@ -5683,6 +5777,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 3-Furanmethanol glucoside
   smiles_string: OCC1OC(OCc2ccoc2)C(O)C(O)C1O
+  upstream_finding: chemrof.finding:e3dcatmn4z
 description: A glycoside in which the glycosyl group is a glucopyranosyl group (any
   stereo).
 genus: CHEBI:24400
@@ -5721,6 +5816,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 2,4-Nonadienic acid
   smiles_string: CCCCC=CC=CC(=O)O
+  upstream_finding: chemrof.finding:qxcwzskj7j
 description: A fatty acid whose chain has two or more C=C double bonds.
 genus: CHEBI:35366
 id: CHEBI:26208
@@ -5795,6 +5891,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 4-Amino-1-[(2R,5R)-5-(aminomethyl)-3,4-dihydroxyoxolan-2-yl]pyrimidin-2-one
   smiles_string: NCC1OC(n2ccc(N)nc2=O)C(O)C1O
+  upstream_finding: chemrof.finding:hjnmfo4fmd
 description: A nucleoside whose base is a pyrimidine attached at N1.
 genus: CHEBI:33838
 id: CHEBI:26440
@@ -5832,6 +5929,7 @@ classification_examples:
   known_definition_disagreement: true
   name: 5-Hydroxymethyl-2-furanoate
   smiles_string: O=C([O-])c1ccc(CO)o1
+  upstream_finding: chemrof.finding:d24varplnf
 conjugate_base_of: CHEBI:25384
 description: The conjugate base of a monocarboxylic acid.
 id: CHEBI:35757
@@ -5902,6 +6000,7 @@ classification_examples:
   known_definition_disagreement: true
   name: PS(O-18:0/18:3(6Z,9Z,12Z))
   smiles_string: CCCCC/C=CC/C=CC/C=CCCCCC(=O)O[C@H](COCCCCCCCCCCCCCCCCCC)COP(=O)(O)OC[C@H](N)C(=O)O
+  upstream_finding: chemrof.finding:6hxop7hrgs
 description: A 1,2-diacylglycerol 3-phospho-L-serine.
 genus: CHEBI:37739
 id: CHEBI:18303

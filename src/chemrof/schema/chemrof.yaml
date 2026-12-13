@@ -38,6 +38,7 @@ prefixes:
   cml: http://www.xml-cml.org/schema/
   bo: http://www.blueobelisk.org/dict/terminology
   gc: http://purl.org/gc/
+  chemrof.finding: https://w3id.org/chemrof/finding/
   damlpt: http://www.daml.org/2003/01/periodictable/PeriodicTable#
   OntoRxn: http://www.semanticweb.com/OntoRxn#
   MetaCyc: http://identifiers.org/MetaCyc/
@@ -517,6 +518,7 @@ classes:
       - smiles_string
       - expected_member
       - known_definition_disagreement
+      - upstream_finding
       - description
     slot_usage:
       smiles_string:
@@ -2725,6 +2727,14 @@ slots:
     range: boolean
     description: True when the grouping definition is known to give the opposite verdict to expected_member for this example. Such examples document a limit of the definition rather than a test failure.
     title: known definition disagreement
+  upstream_finding:
+    range: uriorcurie
+    pattern: "^chemrof\\.finding:[a-z2-7]+$"
+    description: >-
+      The finding (in src/data/findings/) that records the upstream error behind a known
+      definition disagreement, when the disagreement is due to the source rather than the
+      definition. Set by `chemrof findings detect-groupings`.
+    title: upstream finding
   carbon_atom_count:
     range: integer
     minimum_value: 0

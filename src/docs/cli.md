@@ -431,6 +431,21 @@ chemrof check-groupings
 chemrof check-groupings --verbose   # print every example
 ```
 
+### `chemrof findings`
+
+Record, check and render errors found in upstream resources (see
+[Upstream findings](upstream-findings.md)). Findings are TSV files in
+`src/data/findings/`, checked against `src/chemrof/schema/findings.yaml` and the
+policy in `src/data/findings/policy.yaml`.
+
+```bash
+chemrof findings validate     # schema, policy, IDs and KGCL syntax; exits 1 on problems
+chemrof findings ids          # compute or refresh finding IDs
+chemrof findings kgcl         # render KGCL change requests to src/data/change_requests/
+chemrof findings summary      # counts by resource x defect type x report status
+chemrof findings detect-groupings --chebi-db ~/.data/oaklib/chebi.db   # SUSPECTED MISSING_IS_A findings
+```
+
 ### `chemrof from-smiles` (deprecated)
 
 Hidden alias for `chemrof convert`. Still works for backwards compatibility
