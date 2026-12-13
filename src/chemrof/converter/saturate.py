@@ -47,7 +47,7 @@ from chemrof.converter.classify import _is_salt, classify_entity
 from chemrof.converter.convert import ChemConverter
 from chemrof.converter.enrichers.base import rewrite_references
 from chemrof.converter.parse import parse_input
-from chemrof.converter.protonation import predict_major_microspecies
+from chemrof.converter.protonation import major_microspecies
 from chemrof.converter.siblings import DEFAULT_MAX_SIBLINGS, _mirror, siblings
 from chemrof.converter.stereonaming import absolute_configuration, stereo_name
 
@@ -294,7 +294,7 @@ def _gen_protonation(entity: dict, mol: Chem.Mol, graph: _Graph) -> list[dict]:
     converter = ChemConverter()
     parent = converter.convert(Chem.MolToSmiles(parent_mol))
     _assign_id(parent, parent_mol)  # the uncharger keeps some zwitterions
-    ms_smiles = predict_major_microspecies(parent["smiles_string"])
+    ms_smiles = major_microspecies(parent["smiles_string"])
     if ms_smiles is None:
         return []
     microspecies = converter.convert(ms_smiles)

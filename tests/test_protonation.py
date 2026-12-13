@@ -59,3 +59,17 @@ def test_rule_smarts_parse():
 
 def test_doctests():
     assert doctest.testmod(protonation).failed == 0
+
+
+def test_major_microspecies_falls_back_to_these_rules(monkeypatch):
+    monkeypatch.setattr(protonation, "HAS_PH73_PREDICT", False)
+    # the in-tree rules protonate the imino acid N; the ph73-predict default does not
+    assert protonation.major_microspecies("OC(=O)C1=NCCC1") == predict_major_microspecies("OC(=O)C1=NCCC1")
+
+
+def test_major_microspecies_uses_ph73_predict_when_installed():
+    ph73 = pytest.importorskip("ph73_predict")
+    assert protonation.HAS_PH73_PREDICT
+    assert protonation.major_microspecies("OC(=O)C1=NCCC1") == ph73.predict_major_microspecies("OC(=O)C1=NCCC1")
+    assert protonation.major_microspecies("OC(=O)C1=NCCC1") == can("[O-]C(=O)C1=NCCC1")
+

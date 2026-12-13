@@ -41,6 +41,10 @@ orthonym = ["orthonym>=1.0.7"]
 thermo = [
     "equilibrator-api>=0.6.0",
 ]
+# pH 7.3 major-microspecies rules maintained in chemkg/ph73-predict; used by
+# the `protonation` generator of `chemrof saturate` when installed. Not on PyPI
+# yet: uv takes it from GitHub (tool.uv.sources). Needs Python >= 3.11.
+ph73 = ["ph73-predict>=0.1.0; python_version >= '3.11'"]
 
 [tool.uv]
 package = true
@@ -52,6 +56,9 @@ package = true
 # it still fails (has_repeat_unit is assigned twice to the Mineral table).
 # Lift this cap once linkml handles both.
 constraint-dependencies = ["linkml<1.10", "linkml-runtime<1.10"]
+
+[tool.uv.sources]
+ph73-predict = { git = "https://github.com/chemkg/ph73-predict", tag = "v0.1.0" }
 
 [project.scripts]
 chemrof = "chemrof.cli.main:app"

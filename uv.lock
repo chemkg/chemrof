@@ -861,6 +861,9 @@ openclatura = [
 orthonym = [
     { name = "orthonym" },
 ]
+ph73 = [
+    { name = "ph73-predict", marker = "python_full_version >= '3.11'" },
+]
 thermo = [
     { name = "equilibrator-api", version = "0.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "equilibrator-api", version = "0.8.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -892,12 +895,13 @@ requires-dist = [
     { name = "oaklib", specifier = ">=0.5.20" },
     { name = "openclatura", marker = "python_full_version >= '3.11' and extra == 'openclatura'", specifier = ">=0.1.0" },
     { name = "orthonym", marker = "extra == 'orthonym'", specifier = ">=1.0.7" },
+    { name = "ph73-predict", marker = "python_full_version >= '3.11' and extra == 'ph73'", git = "https://github.com/chemkg/ph73-predict?tag=v0.1.0" },
     { name = "py-horned-owl", specifier = ">=1.1.0,<3" },
     { name = "rdkit", specifier = ">=2024.3.5" },
     { name = "toml", specifier = ">=0.10.2" },
     { name = "typer", specifier = ">=0.9.0" },
 ]
-provides-extras = ["nispo", "openclatura", "orthonym", "thermo"]
+provides-extras = ["nispo", "openclatura", "orthonym", "ph73", "thermo"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -4631,6 +4635,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9e/c3/059298687310d527a58bb01f3b1965787ee3b40dce76752eda8b44e9a2c5/pexpect-4.9.0-py2.py3-none-any.whl", hash = "sha256:7236d1e080e4936be2dc3e326cec0af72acf9212a7e1d060210e70a47e253523", size = 63772, upload-time = "2023-11-25T06:56:14.81Z" },
+]
+
+[[package]]
+name = "ph73-predict"
+version = "0.1.0"
+source = { git = "https://github.com/chemkg/ph73-predict?tag=v0.1.0#39cd132d297b933b9e9c689b794e3eca45d526e0" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pandas", version = "3.1.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "pyyaml" },
+    { name = "rdkit" },
+    { name = "typer", version = "0.29.3", source = { registry = "https://pypi.org/simple" } },
 ]
 
 [[package]]

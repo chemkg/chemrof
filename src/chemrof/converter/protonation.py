@@ -2,8 +2,12 @@
 
 An open replacement for the ChemAxon-computed rows of Rhea's
 ``chebi_pH7_3_mapping.tsv``. The rules are SMARTS patterns plus a few
-interaction heuristics. Each rule was checked against the Rhea mapping;
-see ``chebi-scratch/ph73/README.md`` for the benchmark and scores.
+interaction heuristics. Each rule was checked against the Rhea mapping.
+
+These rules are now maintained, benchmarked and extended in
+`ph73-predict <https://github.com/chemkg/ph73-predict>`_. Install it with
+``pip install 'chemrof[ph73]'`` and :func:`major_microspecies` uses it;
+otherwise it falls back to the rules in this module.
 
 The input is neutralised first, then acidic groups are deprotonated and
 basic groups protonated according to Rhea's conventions at pH 7.3.
@@ -20,6 +24,7 @@ basic groups protonated according to Rhea's conventions at pH 7.3.
 'C1C[NH2+]CCN1'
 """
 
+import importlib.util
 from functools import lru_cache
 from typing import Optional
 
@@ -197,3 +202,20 @@ def predict_major_microspecies(smiles: str) -> Optional[str]:
     if mol.GetNumHeavyAtoms() == 1 or any(a.GetAtomicNum() not in NONMETALS for a in mol.GetAtoms()):
         return Chem.MolToSmiles(mol)
     return Chem.MolToSmiles(ionize(_uncharger.uncharge(mol)))
+
+
+#: True when the optional ph73-predict package is installed (``chemrof[ph73]``)
+HAS_PH73_PREDICT = importlib.util.find_spec("ph73_predict") is not None
+
+
+def major_microspecies(smiles: str) -> Optional[str]:
+    """The pH 7.3 major microspecies from ph73-predict if installed, else this module's rules.
+
+    >>> major_microspecies("NCC(O)=O")
+    '[NH3+]CC(=O)[O-]'
+    """
+    if HAS_PH73_PREDICT:
+        from ph73_predict import predict_major_microspecies as predict
+
+        return predict(smiles)
+    return predict_major_microspecies(smiles)
