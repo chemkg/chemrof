@@ -807,17 +807,150 @@ def check_groupings(
         raise typer.Exit(code=1)
 
 
+# ---------------------------------------------------------------------------
+# Upstream findings (src/docs/upstream-findings.md)
+# ---------------------------------------------------------------------------
+
+findings_app = typer.Typer(help="Record, check and render errors found in upstream resources.", no_args_is_help=True)
+app.add_typer(findings_app, name="findings")
+
+_IDENTIFIER_CONFIG_OPT = typer.Option(
+    None, "--config", "-c",
+    help="Config file whose 'identifiers:' section sets the identifier policy "
+         "(default: ./config.yaml if present, else built-in defaults).",
+)
+
+
+def _identifier_policy(config: Optional[Path], **overrides):
+    """The identifier policy from *config*, or ./config.yaml if present, else the defaults."""
+    from chemrof.identifier_policy import IdentifierPolicy
+
+    if config is None and Path("config.yaml").exists():
+        config = Path("config.yaml")
+    return IdentifierPolicy.load(config, **overrides)
+
+
+_FINDINGS_DIR_OPT = typer.Option(Path("src/data/findings"), "--findings-dir", help="Directory of <resource>.tsv findings files.")
+_POLICY_OPT = typer.Option(Path("src/data/findings/policy.yaml"), "--policy", help="Findings policy file.")
+
+
+@findings_app.command("validate")
+def findings_validate(findings_dir: Path = _FINDINGS_DIR_OPT, policy_path: Path = _POLICY_OPT):
+    """Check every findings file against the schema and the policy (IDs, enums, KGCL).
+
+    Exits non-zero if any finding has a problem.
+    """
+    from chemrof.findings.model import FindingsPolicy, load_all, validate_directory
+
+    policy = FindingsPolicy.load(policy_path)
+    problems = validate_directory(findings_dir, policy)
+    for p in problems:
+        typer.echo(p, err=True)
+    typer.echo(f"{len(load_all(findings_dir, policy))} findings, {len(problems)} problems")
+    if problems:
+        raise typer.Exit(code=1)
+
+
+@findings_app.command("ids")
+def findings_ids(findings_dir: Path = _FINDINGS_DIR_OPT, policy_path: Path = _POLICY_OPT):
+    """Compute or refresh finding_id for every finding, and rewrite the files sorted."""
+    from chemrof.findings.model import FindingsPolicy, findings_files, read_findings, refresh_ids, write_findings
+
+    policy = FindingsPolicy.load(policy_path)
+    for resource, path in findings_files(findings_dir, policy).items():
+        findings = read_findings(path, policy)
+        changed = refresh_ids(findings, policy)
+        write_findings(path, findings, policy)
+        typer.echo(f"{path}: {len(findings)} findings, {changed} IDs set")
+
+
+@findings_app.command("kgcl")
+def findings_kgcl(
+    findings_dir: Path = _FINDINGS_DIR_OPT,
+    policy_path: Path = _POLICY_OPT,
+    output_dir: Optional[Path] = typer.Option(None, "--output-dir", "-o", help="Default: the policy's kgcl.output_dir."),
+):
+    """Render open findings to KGCL change-request files, one per resource and topic."""
+    from chemrof.findings.kgcl import render_all
+    from chemrof.findings.model import FindingsPolicy, load_all
+
+    policy = FindingsPolicy.load(policy_path)
+    written, removed = render_all(load_all(findings_dir, policy), policy,
+                                  output_dir or Path(policy.kgcl.output_dir), findings_dir)
+    for path in written:
+        typer.echo(f"wrote {path}")
+    for path in removed:
+        typer.echo(f"removed {path}")
+
+
+@findings_app.command("summary")
+def findings_summary(
+    findings_dir: Path = _FINDINGS_DIR_OPT,
+    policy_path: Path = _POLICY_OPT,
+    by: str = typer.Option("resource,defect_type,report_status", "--by", help="Comma-separated fields to count by."),
+):
+    """Count findings by resource x defect type x report status (or other fields)."""
+    from chemrof.findings.model import FindingsPolicy, load_all, summarize
+
+    policy = FindingsPolicy.load(policy_path)
+    fields = tuple(by.split(","))
+    counts = summarize(load_all(findings_dir, policy), fields)
+    typer.echo("\t".join([*fields, "count"]))
+    for key, n in sorted(counts.items()):
+        typer.echo("\t".join([*key, str(n)]))
+    typer.echo("\t".join(["total", *[""] * (len(fields) - 1), str(sum(counts.values()))]))
+
+
+@findings_app.command("detect-groupings")
+def findings_detect_groupings(
+    definitions: Path = typer.Option(Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP),
+    chebi_db: Optional[Path] = typer.Option(
+        None, "--chebi-db", help="semsql ChEBI database; re-checks that each is_a is still missing."),
+    verified: Optional[str] = typer.Option(
+        None, "--verified", help="Date (YYYY-MM-DD) ChEBI was last checked; required without --chebi-db."),
+    findings_dir: Path = _FINDINGS_DIR_OPT,
+    policy_path: Path = _POLICY_OPT,
+    link: bool = typer.Option(True, "--link/--no-link", help="Write upstream_finding into the definition files."),
+    config: Optional[Path] = _IDENTIFIER_CONFIG_OPT,
+):
+    """Turn grouping-definition disagreements into SUSPECTED MISSING_IS_A findings.
+
+    A classification example that ChEBI does not place in a class, but whose structure
+    the class's definition accepts, becomes a finding. With --chebi-db each one is
+    re-checked against that ChEBI build (and verified is today). Classes the policy excludes are
+    skipped. Findings are merged into the resource's TSV by ID, keeping report status and
+    other fields people set. With --link, each known_definition_disagreement is linked to
+    the finding that explains it. Each finding's detected_by names the definition and its
+    content hash under the identifier policy (see grouping-id).
+    """
+    from datetime import date
+
+    from chemrof.findings.detect import grouping_missing_is_a, link_examples, semsql_is_a_checker
+    from chemrof.findings.model import FindingsPolicy, load_all, merge, read_findings, write_findings
+    from chemrof.grouping.evaluate import GroupingRegistry
+
+    if chebi_db is None and verified is None:
+        raise typer.BadParameter("give --chebi-db to re-check ChEBI, or --verified with the date it was checked")
+    policy = FindingsPolicy.load(policy_path)
+    is_a = semsql_is_a_checker(chebi_db) if chebi_db else None
+    checked = date.fromisoformat(verified) if verified else date.today()
+    new = grouping_missing_is_a(GroupingRegistry.from_directory(definitions), policy, checked, is_a,
+                                _identifier_policy(config))
+    path = findings_dir / f"{policy.detectors.grouping_missing_is_a.resource}.tsv"
+    existing = read_findings(path, policy) if path.exists() else []
+    merged, added, updated = merge(existing, new, policy)
+    write_findings(path, merged, policy)
+    typer.echo(f"{len(new)} findings detected: {added} new, {updated} updated, in {path}")
+    if link:
+        typer.echo(f"{link_examples(definitions, load_all(findings_dir, policy))} classification examples linked")
+
 
 @app.command(name="grouping-id")
 def grouping_id(
     definitions: Path = typer.Option(
         Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
     ),
-    config: Optional[Path] = typer.Option(
-        None, "--config", "-c",
-        help="Config file whose 'identifiers:' section sets the identifier policy "
-             "(default: ./config.yaml if present, else built-in defaults).",
-    ),
+    config: Optional[Path] = _IDENTIFIER_CONFIG_OPT,
     references: Optional[str] = typer.Option(
         None, "--references", "-r", help="Override grouping.references: 'id' or 'hash' (Merkle).",
     ),
@@ -840,11 +973,8 @@ def grouping_id(
     """
     from chemrof.grouping.evaluate import load_definitions
     from chemrof.grouping.identifier import assigned_id, canonical_forms, grouping_ids
-    from chemrof.identifier_policy import IdentifierPolicy
 
-    if config is None and Path("config.yaml").exists():
-        config = Path("config.yaml")
-    policy = IdentifierPolicy.load(config, **{
+    policy = _identifier_policy(config, **{
         "grouping.references": references,
         "grouping.id_mode": id_mode,
         "grouping.hash.length": hash_length,
