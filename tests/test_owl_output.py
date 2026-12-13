@@ -187,6 +187,58 @@ class TestGenericGroupingEquivalentClasses:
         assert "smarts_string" in owl
 
 
+    def test_group_count(self):
+        owl = dicts_to_owl([
+            {"id": "CHEBI:35692", "type": "chemrof:GroupingByGenusAndGroupCount",
+             "genus": "CHEBI:33575", "counted_group": "CHEBI:46883", "min_value": 2, "max_value": 2},
+        ])
+        ax = self._axiom_for(owl, "CHEBI:35692")
+        assert "ObjectMinCardinality(2 chemrof:has_group CHEBI:46883)" in ax
+        assert "ObjectMaxCardinality(2 chemrof:has_group CHEBI:46883)" in ax
+
+    def test_group_count_min_only(self):
+        owl = dicts_to_owl([
+            {"id": "CHEBI:33709", "type": "chemrof:GroupingByGenusAndGroupCount",
+             "genus": "CHEBI:33575", "counted_group": "chemrof:AminoGroup", "min_value": 1},
+        ])
+        ax = self._axiom_for(owl, "CHEBI:33709")
+        assert "ObjectMinCardinality(1" in ax
+        assert "ObjectMaxCardinality" not in ax
+
+    def test_intersection_and_union(self):
+        owl = dicts_to_owl([
+            {"id": "CHEBI:33856", "type": "chemrof:GroupingByIntersection",
+             "intersection_of_classes": ["CHEBI:33709", "CHEBI:33655"]},
+            {"id": "chemrof:AldoseOrKetose", "type": "chemrof:GroupingByUnion",
+             "union_of_classes": ["CHEBI:15693", "CHEBI:24978"]},
+        ])
+        assert "ObjectIntersectionOf(CHEBI:33709 CHEBI:33655)" in self._axiom_for(owl, "CHEBI:33856")
+        assert "ObjectUnionOf(CHEBI:15693 CHEBI:24978)" in self._axiom_for(owl, "chemrof:AldoseOrKetose")
+
+    def test_genus_and_differentiae(self):
+        owl = dicts_to_owl([
+            {"id": "CHEBI:18310", "type": "chemrof:GroupingByGenusAndDifferentiae", "genus": "CHEBI:24632",
+             "differentiae": [
+                 {"on_property": "chemrof:ring_count", "min_value": 0, "max_value": 0},
+                 {"counted_group": "CHEBI:46883", "min_value": 1},
+                 {"on_property": "chemrof:is_branched", "value": "true", "value_datatype": "xsd:boolean"},
+             ]},
+        ])
+        ax = self._axiom_for(owl, "CHEBI:18310")
+        assert "ring_count" in ax and 'maxInclusive> "0"' in ax
+        assert "ObjectMinCardinality(1 chemrof:has_group CHEBI:46883)" in ax
+        assert "DataHasValue(chemrof:is_branched" in ax
+
+    @pytest.mark.parametrize("metaclass,slot,prop", [
+        ("AcidAnionGroupingClass", "conjugate_base_of", "chemrof:conjugate_base_of"),
+        ("BaseCationGroupingClass", "conjugate_acid_of", "chemrof:conjugate_acid_of"),
+        ("ZwitterionGroupingClass", "zwitterion_of", "chemrof:zwitterion_of"),
+    ])
+    def test_acid_base_groupings(self, metaclass, slot, prop):
+        owl = dicts_to_owl([{"id": "CHEBI:1", "type": f"chemrof:{metaclass}", slot: "CHEBI:33709"}])
+        assert f"ObjectSomeValuesFrom({prop} CHEBI:33709)" in self._axiom_for(owl, "CHEBI:1")
+
+
 class TestCliOwlFormat:
     def test_cli_owl_output(self):
         from typer.testing import CliRunner
