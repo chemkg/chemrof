@@ -823,21 +823,26 @@
 <h1 id="database">Database</h1>
 <p>This project is primarily intended to provide a standardized
 <a href="../schema/">schema</a> for rigorous data modeling of chemical entities.</p>
-<p>However, we also include a partial (currently <em>very</em> partial) set of
+<p>However, we also include a partial (<em>very</em> partial) set of exemplar
 entries in the database, ETL-ed from different sources.</p>
 <p>The database can be found in the
 <a href="https://github.com/chemkg/chemrof/tree/main/database">database</a>
 directory of the GitHub repo.</p>
 <h2 id="etl">ETL</h2>
-<p>The ETL is largely driven by SPARQL CONSTRUCT queries. See the
-<a href="https://github.com/cmungall/chem-schema/tree/master/sparql">sparql</a>
-folder and the Makefile.</p>
-<p>Note so far we have only ETL'd a very small set of datatypes for proof of principles:</p>
+<p>The files in <code>database/</code> were produced between 2021 and 2024 by a
+pipeline of SPARQL CONSTRUCT queries against Wikidata and CHEBI. That
+pipeline was retired in September 2026 (it lives on in git history as
+<code>etl.mk</code> and <code>sparql/</code>), so the files are a frozen snapshot.</p>
+<p>Only a very small set of types was ETL'd, as a proof of principle:</p>
 <ul>
 <li><a href="ChemicalElement.md">ChemicalElement</a></li>
 <li>Isotope</li>
 <li>MonoatomicIon</li>
 </ul>
+<p>The current route from external data into chemrof instances is the
+<code>chemrof convert</code> command, which builds instances from SMILES strings
+and can enrich them from PubChem and ChemOnt; see the
+<a href="../converter/">converter</a> and <a href="../cli/">CLI</a> pages.</p>
 <h2 id="identifiers">Identifiers</h2>
 <p>Rather than using numeric IDs as in OBO, we aim to use InChi
 strings as identifiers for almost all ChemicalEntity classes (except
@@ -886,11 +891,10 @@ For example:</p>
         <span class="nn">chem</span><span class="p">:</span><span class="nt">has_element</span> <span class="nv">&lt;https://w3id.org/chemrof/ChemicalElement/Mn&gt;</span> <span class="p">.</span>
 </code></pre></div>
 <h2 id="merged-database">Merged Database</h2>
-<p>We also provide a file
-<a href="https://github.com/chemkg/chemrof/blob/master/database/all-merged.owl">all-merged.owl</a>
-that contains both the schema (as owl classes) and data (as
-instances).</p>
-<p>This data can be transformed into a more OBO-like OWL file, see next section.</p>
+<p>The per-source files are merged into a single
+<a href="https://github.com/chemkg/chemrof/blob/main/database/all.jsonld">all.jsonld</a>.</p>
+<p>This data can be transformed into a more OBO-like OWL file, see the
+<a href="../ontology/">ontology</a> page.</p>
 
 
 

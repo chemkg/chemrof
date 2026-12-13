@@ -828,17 +828,25 @@ chemical databases.</p>
 <p>A <strong>secondary objective</strong> is to be able to generate an OBO-style ontology from the
 data model, and to use this to help advance the development of CHEBI.</p>
 <h2 id="download-owl">Download OWL</h2>
-<p>See the <a href="https://github.com/chemkg/chemrof/tree/main/src/ontology">ontology</a> folder on github</p>
+<p>The <a href="https://github.com/chemkg/chemrof/tree/main/ontology">ontology</a>
+folder on GitHub holds a proof-of-concept ontology generated in 2022
+from the exemplar <a href="../database/">database</a>. It is a frozen snapshot: the
+pipeline that produced it has been retired (see below).</p>
 <h2 id="owl-generation">OWL generation</h2>
-<p>See
-<a href="https://github.com/cmungall/chem-schema/tree/master/Makefile.etl">Makefile.etl</a>
-for specific details.</p>
-<p>The basic idea is to transform the turtle instance data (where for
-example <code>carbon</code> is an instance of the ChemicalElement class, and
-<code>carbon-12</code> is an instance of the sibling Isotope class) into classes,
-and to use reasoning to classify.</p>
-<p>Currently this is done via SPARQL construct (see <a href="https://github.com/cmungall/chem-schema/tree/master/sparql/owlgen">owlgen folder</a>)</p>
-<p>Conversion to use <a href="https://linkml.io/linkml-owl">linkml-owl</a> is in progress.</p>
+<p>The basic idea is to transform instance data (where for example
+<code>carbon</code> is an instance of the ChemicalElement class, and <code>carbon-12</code>
+is an instance of the sibling Isotope class) into OWL classes, and to
+use reasoning to classify.</p>
+<p>This is done with <a href="https://linkml.io/linkml-owl">linkml-owl</a>: the
+<code>chemrof convert</code> command produces instances from SMILES and can emit
+them as OWL with <code>--format owl</code> (see the <a href="../cli/">CLI reference</a>).
+Classes carrying an <code>owl.template</code> annotation in the schema
+(MonoatomicIon, Enantiomer, RacemicMixture) become <code>EquivalentClasses</code>
+axioms; other classes produce annotation assertions.</p>
+<p>An earlier pipeline (2021–2024) reached the same result with SPARQL
+CONSTRUCT queries run over an ETL'd instance database. It was retired
+in September 2026 and can be found in git history (<code>etl.mk</code>,
+<code>sparql/owlgen/</code>).</p>
 <h2 id="example">Example</h2>
 <p>Mn(+4) is represented in the database as an individual of type MonoatomicIon</p>
 <div class="highlight"><pre><span></span><code><span class="nn">chem</span><span class="p">:</span><span class="nt">MonoatomicIon</span><span class="err">/Mn/</span><span class="mi">+4</span>       <span class="nn">rdf</span><span class="p">:</span><span class="nt">type</span>        <span class="nn">chem</span><span class="p">:</span><span class="nt">MonoatomicIon</span> <span class="p">;</span>
@@ -848,7 +856,7 @@ and to use reasoning to classify.</p>
         <span class="nn">ns1</span><span class="p">:</span><span class="nt">has_element</span> <span class="nn">chem</span><span class="p">:</span><span class="nt">Mn</span> <span class="p">;</span>
         <span class="nn">ns1</span><span class="p">:</span><span class="nt">inchi_string</span>        <span class="s">&quot;InChI=1S/Mn/q+4&quot;</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">.</span>
 </code></pre></div>
-<p>This is translated to class-level (<a href="https://github.com/cmungall/chem-schema/blob/master/sparql/owlgen/gen-MonoatomicIon.rq">via this query</a>):</p>
+<p>This is translated to class-level (via the <code>owl.template</code> annotation on MonoatomicIon):</p>
 <div class="highlight"><pre><span></span><code><span class="nn">chem</span><span class="p">:</span><span class="nt">MonoatomicIon</span><span class="err">/Mn/</span><span class="mi">+4</span>
         <span class="kt">a</span>                    <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
         <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span>           <span class="s">&quot;manganese(4+)&quot;</span> <span class="p">;</span>
@@ -878,7 +886,6 @@ and to use reasoning to classify.</p>
 than a collection of denormalized tables, the inputs to the OWL
 generation are objects/instances/rows conforming to a full object
 model/schema, allowing for both rigorous modeling and powerful programmatic transformations.</p>
-<p>Conversion to use <a href="https://linkml.io/linkml-owl">linkml-owl</a> is in progress.</p>
 
 
 
