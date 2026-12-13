@@ -40,4 +40,44 @@ generator_args:
     mergeimports: true
     metadata: true
 
+# Identifier policy (defaults illustrated). Read by `chemrof grouping-id` and
+# chemrof.identifier_policy; gen-project ignores this section.
+# See src/docs/identifiers.md for what each option means.
+identifiers:
+  extra_prefixes:
+    xsd: http://www.w3.org/2001/XMLSchema#
+  molecule:
+    prefix: chemrof.inchikey
+    namespace: https://w3id.org/chemrof/inchikey/
+    inchikey: standard              # standard | any
+    qualifier_separator: "."
+    qualifiers:
+      zwitterion: zwitterion
+      racemate: racemate
+    collision_fallback_namespace: https://w3id.org/chemrof/ChemicalEntity/
+  grouping:
+    prefix: chemrof.grouping
+    namespace: https://w3id.org/chemrof/grouping/
+    id_mode: stable_id              # stable_id | hash_as_id
+    references: id                  # id | hash (Merkle)
+    preserve_id_prefixes: [CHEBI]
+    include_metaclass: true
+    hash:
+      version: g1
+      algorithm: sha256
+      encoding: base32              # base32 | hex
+      length: 20
+      lowercase: true
+      domain_tag: chemrof-grouping
+    slots:
+      reference: [genus, counted_group, conjugate_base_of, conjugate_acid_of, zwitterion_of]
+      reference_set: [intersection_of_classes, union_of_classes, subtype_of]
+      number: [min_value, max_value]
+      iri: [on_property, value_datatype]
+      string: [smarts_string]
+      value: [value]
+      nested_set: [differentiae]
+      excluded: [id, type, name, description, classification_examples, cxsmiles_string,
+                 definition_hash, exact_match, replaced_by, aliases, comments, see_also]
+
 ...

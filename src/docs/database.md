@@ -57,7 +57,7 @@ files, one file per class/table in the schema.
 
 For example:
 
- * [ChemicalElement.ttl](https://github.com/chemkg/chemrof/blob/main/database/wd/ChemicalElement.ttl) from WikiData
+ * [ChemicalElement.ttl](https://github.com/chemkg/chemrof/blob/main/database/wd/ChemicalElement.ttl) from Wikidata
 
 ## Example
 

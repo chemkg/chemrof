@@ -1,0 +1,74 @@
+# Grouping definitions
+
+A chemical grouping class such as "long-chain fatty acid" or "carboxylic acid anion"
+can be written in ChEMROF as **data**: an instance of a grouping metaclass, with no
+per-class code. The same definition is used both to classify structures and, for most
+metaclasses, to generate an OWL axiom.
+
+```yaml
+# src/data/examples/valid/GroupingByGenusAndRangeRestriction-long_chain_fatty_acid.yaml (excerpt)
+id: CHEBI:15904
+name: long-chain fatty acid
+description: A fatty acid with a chain of 13 to 22 carbons.
+genus: CHEBI:35366            # fatty acid
+on_property: chemrof:carbon_number
+min_value: 13
+max_value: 22
+classification_examples:
+- example_entity: CHEBI:168416
+  name: 9-tridecynoic acid
+  smiles_string: CCCC#CCCCCCCCC(=O)O
+  expected_member: true
+```
+
+Examples with `known_definition_disagreement: true` record a case where the
+definition and ChEBI disagree. They document a limit of the definition (or an error
+in ChEBI) rather than a test failure.
+
+## Metaclasses
+
+| metaclass | definition | tier | OWL |
+|---|---|---|---|
+| `GroupingBySmarts` | genus and a SMARTS substructure | 1 | `SubClassOf(genus)`, SMARTS as annotation |
+| `GroupingByGenusAndRangeRestriction` | genus and an integer property in a range | 1 | EquivalentClasses |
+| `GroupingByGenusAndPropertyValue` | genus and a property equal to a value | 1 | EquivalentClasses |
+| `GroupingByGenusAndGroupCount` | genus and min/max occurrences of a group | 1 | EquivalentClasses (qualified cardinality) |
+| `AcidAnionGroupingClass` | conjugate bases of a grouping's members | 1 | EquivalentClasses |
+| `BaseCationGroupingClass` | conjugate acids of a grouping's members | 1 | EquivalentClasses |
+| `ZwitterionGroupingClass` | zwitterionic tautomers of a grouping's members | 1 | EquivalentClasses |
+| `GroupingByGenusAndDifferentiae` | genus and several differentiae (property values, ranges, group counts) | 2 | EquivalentClasses |
+| `GroupingByIntersection` | members of all of several groupings | 2 | EquivalentClasses |
+| `GroupingByUnion` | members of any of several groupings | 2 | EquivalentClasses |
+
+Counted groups (carboxy group, hydroxy group, ...) are `MolecularComponentGroupingClass`
+instances carrying a SMARTS. An occurrence is a distinct atom matching the SMARTS's
+first atom.
+
+The acid/base metaclasses are **charge-agnostic** about the grouping they refer to.
+ChEBI keeps an acid, its anions, cations and zwitterion as separate classes. So the
+evaluator neutralises a molecule and tests the neutral parent against the referenced
+grouping, then compares net charges. A specific charge state (e.g. acyl-CoA(4-)) adds
+a differentia on `elemental_charge`.
+
+## Properties
+
+The properties named in definitions are ChEMROF slots. `src/chemrof/grouping/properties.py`
+computes them with RDKit:
+
+- whole molecule: `carbon_atom_count`, `heteroatom_count`, `ring_count`,
+  `aromatic_ring_count`, `elemental_charge`, `carbon_carbon_double_bond_count`,
+  `carbon_carbon_triple_bond_count`
+- characteristic (acyl) chain: `carbon_number`, `carbon_number_parity`, `is_branched`,
+  `carbon_carbon_double_bond_number`, `carbon_carbon_triple_bond_number`. The chain is
+  the carbon skeleton bonded to the carbonyl carbon of a carboxylic acid, carboxylate,
+  ester or thioester. It is undefined when a molecule has two or more chains.
+
+## Checking definitions
+
+```bash
+chemrof check-groupings                       # evaluate all classification examples
+chemrof classify-groupings "NCC(=O)O"         # list the groupings glycine belongs to
+```
+
+`chebi-scratch/groupings/` benchmarks the 121 definitions against ChEBI's own
+classification, with a coverage table and a hand audit of the disagreements.

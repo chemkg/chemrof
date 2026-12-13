@@ -12,7 +12,12 @@ import typer
 import yaml
 
 from chemrof.converter.convert import ChemConverter
-from chemrof.converter.enrichers.base import get_enricher
+from chemrof.converter.enrichers.base import (
+    ReactionEnrichmentContext,
+    get_enricher,
+    get_reaction_enricher,
+    list_reaction_enrichers,
+)
 from chemrof.converter.enrichers.chemont import (
     ChemOntEnricher,
     build_chemont_duckdb,
@@ -20,6 +25,8 @@ from chemrof.converter.enrichers.chemont import (
     download_chemont_zenodo,
 )
 from chemrof.converter.parse import parse_input
+from chemrof.converter.saturate import DEFAULT_GENERATORS
+from chemrof.converter.siblings import DEFAULT_MAX_SIBLINGS
 
 app = typer.Typer(
     name="chemrof",
@@ -50,7 +57,22 @@ Pass a comma-separated list of source names. Available sources:
   chemont   -- Look up ClassyFire/ChemOnt labels by InChIKey from a
                local DuckDB, Parquet, or TSV source and fills classified_by.
 
-  chebi     -- (stub) Will resolve CHEBI identifiers via OLS.
+  openclatura -- Derive a systematic IUPAC name locally from the structure
+               (no network). Fills IUPAC_name. Requires
+               `pip install 'chemrof[openclatura]'`.
+
+  orthonym  -- Derive a verified Preferred IUPAC Name locally (needs Java).
+               Requires `pip install 'chemrof[orthonym]'`.
+
+  nispo     -- Derive an IUPAC name locally; widest coverage, longer names.
+               Requires `pip install 'chemrof[nispo]'`.
+
+               The local namers only fill IUPAC_name when it is still empty,
+               so they chain: e.g. pubchem,orthonym,openclatura,nispo.
+
+  chebi     -- Resolve atoms, monoatomic ions and isotopes to CHEBI ids
+               (offline, from a bundled table). Replaces id and name.
+               Other entity types are left unchanged.
 
   wikidata  -- (stub) Will resolve Wikidata QIDs via SPARQL.
 
@@ -67,6 +89,16 @@ forms and links them via tautomer_of.
 Example: --classes RacemicMixture"""
 
 
+_SIBLINGS_HELP = """Also generate the input's siblings.
+
+For an atom (neutral, ion or isotope): every species of that element -- neutral
+atom, naturally occurring isotopes, and the ions and isotopes known to ChEBI.
+For a molecule with stereo elements: the stereo-agnostic parent and all
+stereoisomers (Enantiomer when chiral, Stereoisomer otherwise), with each
+mirror-image pair grouped as a RacemicMixture. Cannot be combined with
+--classes or --autochain."""
+
+
 def _do_convert(
     inputs: list[str],
     format: OutputFormat,
@@ -75,21 +107,13 @@ def _do_convert(
     autochain: bool,
     chemont_source: Optional[Path] = None,
     chemont_dictionary: Optional[Path] = None,
+    siblings: bool = False,
+    max_siblings: int = DEFAULT_MAX_SIBLINGS,
 ) -> None:
     """Shared implementation for convert and from-smiles commands."""
-    enricher_instances = []
-    if enrichers:
-        for name in enrichers.split(","):
-            name = name.strip()
-            if name == "chemont":
-                enricher_instances.append(
-                    ChemOntEnricher(
-                        source=chemont_source,
-                        dictionary_source=chemont_dictionary,
-                    )
-                )
-            else:
-                enricher_instances.append(get_enricher(name))
+    if siblings and (classes or autochain):
+        raise typer.BadParameter("--siblings cannot be combined with --classes or --autochain")
+    enricher_instances = _build_enrichers(enrichers, chemont_source, chemont_dictionary)
 
     target_classes: set[str] = set()
     if classes:
@@ -111,6 +135,12 @@ def _do_convert(
 
         result = converter.convert_parsed(parsed)
 
+        if siblings:
+            from chemrof.converter.siblings import siblings as make_siblings
+
+            all_results.extend(make_siblings(result, parsed.mol, max_siblings))
+            continue
+
         # Salt input auto-triggers autochain
         if result.get("type") == "chemrof:ChemicalSalt":
             target_classes.add("ChemicalSalt")
@@ -125,47 +155,93 @@ def _do_convert(
             all_results.append(result)
 
     # Run enrichers on all entities (including autochain-generated ones)
-    if enricher_instances:
-        from chemrof.converter.enrichers.base import EnrichmentContext
+    _run_enrichers(all_results, enricher_instances)
 
-        for i, obj in enumerate(all_results):
-            inchikey = obj.get("id", "").replace("INCHIKEY:", "")
-            context = EnrichmentContext(
-                mol=None,
-                inchikey=inchikey if obj.get("id", "").startswith("INCHIKEY:") else "",
-                smiles=obj.get("smiles_string", ""),
-                inchi=obj.get("inchi_string", ""),
+    _emit(all_results, format)
+
+
+def _build_enrichers(
+    enrichers: Optional[str],
+    chemont_source: Optional[Path] = None,
+    chemont_dictionary: Optional[Path] = None,
+) -> list:
+    instances = []
+    for name in (enrichers or "").split(","):
+        name = name.strip()
+        if not name:
+            continue
+        if name == "chemont":
+            instances.append(
+                ChemOntEnricher(source=chemont_source, dictionary_source=chemont_dictionary)
             )
-            for enricher in enricher_instances:
-                obj = enricher.enrich(obj, context)
-            all_results[i] = obj
+        else:
+            instances.append(get_enricher(name))
+    return instances
 
-        # Update RacemicMixture names from agnostic form's enriched name
-        for obj in all_results:
-            if obj.get("type") == "chemrof:RacemicMixture":
-                agnostic_id = obj.get("chirality_agnostic_form")
-                agnostic = next(
-                    (r for r in all_results if r["id"] == agnostic_id), None
-                )
-                if agnostic and agnostic.get("name") != agnostic.get("empirical_formula"):
-                    obj["name"] = f"rac-{agnostic['name']}"
+
+def _run_enrichers(all_results: list[dict], enricher_instances: list) -> None:
+    """Enrich every entity in place, keeping cross-references valid."""
+    if not enricher_instances:
+        return
+    from chemrof.converter.enrichers.base import EnrichmentContext, rewrite_references
+
+    id_remap: dict[str, str] = {}
+    for i, obj in enumerate(all_results):
+        old_id = obj.get("id", "")
+        inchikey = old_id.replace("INCHIKEY:", "")
+        context = EnrichmentContext(
+            mol=None,
+            inchikey=inchikey if obj.get("id", "").startswith("INCHIKEY:") else "",
+            smiles=obj.get("smiles_string", ""),
+            inchi=obj.get("inchi_string", ""),
+        )
+        for enricher in enricher_instances:
+            obj = enricher.enrich(obj, context)
+        all_results[i] = obj
+        if obj.get("id") != old_id:
+            id_remap[old_id] = obj["id"]
+
+    # An enricher may have replaced ids (e.g. InChIKey -> CHEBI); keep links intact
+    rewrite_references(all_results, id_remap)
+
+    # Update RacemicMixture names from agnostic form's enriched name
+    by_id = {r["id"]: r for r in all_results}
+    for obj in all_results:
+        if obj.get("type") == "chemrof:RacemicMixture":
+            agnostic = by_id.get(obj.get("chirality_agnostic_form"))
+            if agnostic and agnostic.get("name") != agnostic.get("empirical_formula"):
+                obj["name"] = f"rac-{agnostic['name']}"
+
+
+def _emit(
+    all_results: list[dict], format: OutputFormat, output: Optional[Path] = None, workers: int = 1
+) -> None:
+    """Write entities as YAML, JSON or OWL to *output* (stdout if None)."""
+
+    def write(text: str) -> None:
+        if output is None:
+            typer.echo(text)
+        else:
+            output.write_text(text + "\n")
 
     if format == OutputFormat.owl:
-        from chemrof.converter.owl_output import dicts_to_owl
+        from chemrof.converter.owl_output import dicts_to_owl, dicts_to_owl_parallel
 
-        typer.echo(dicts_to_owl(all_results))
+        if workers > 1:
+            write(dicts_to_owl_parallel(all_results, workers))
+        else:
+            write(dicts_to_owl(all_results))
         return
 
-    output = all_results if len(all_results) > 1 else all_results[0]
+    data = all_results if len(all_results) > 1 else all_results[0]
 
     if format == OutputFormat.json:
-        typer.echo(json.dumps(output, indent=2))
+        write(json.dumps(data, indent=2))
+    elif isinstance(data, list):
+        # Multi-document YAML
+        write(yaml.dump_all(data, default_flow_style=False, sort_keys=False).rstrip())
     else:
-        if isinstance(output, list):
-            # Multi-document YAML
-            typer.echo(yaml.dump_all(output, default_flow_style=False, sort_keys=False).rstrip())
-        else:
-            typer.echo(yaml.dump(output, default_flow_style=False, sort_keys=False).rstrip())
+        write(yaml.dump(data, default_flow_style=False, sort_keys=False).rstrip())
 
 
 @app.command()
@@ -184,6 +260,13 @@ def convert(
     ),
     autochain: bool = typer.Option(
         False, "--autochain", help="Generate interlinked dependent entities.",
+    ),
+    siblings: bool = typer.Option(False, "--siblings", help=_SIBLINGS_HELP),
+    max_siblings: int = typer.Option(
+        DEFAULT_MAX_SIBLINGS,
+        "--max-siblings",
+        min=1,
+        help="With --siblings, the most stereoisomers to generate for one molecule.",
     ),
     chemont_source: Optional[Path] = typer.Option(
         None,
@@ -210,6 +293,10 @@ def convert(
         chemrof convert "CC(N)C(=O)O" --classes RacemicMixture
 
         chemrof convert "[Ca+2]" --enrichers pubchem
+
+        chemrof convert "[Fe]" --siblings --enrichers chebi
+
+        chemrof convert "CC(O)C(C)O" --siblings
     """
     _do_convert(
         inputs,
@@ -219,6 +306,8 @@ def convert(
         autochain,
         chemont_source=chemont_source,
         chemont_dictionary=chemont_dictionary,
+        siblings=siblings,
+        max_siblings=max_siblings,
     )
 
 
@@ -293,6 +382,247 @@ def convert_maud(
 
     if output is not None:
         output.write_text(text)
+    else:
+        typer.echo(text)
+
+
+def _read_seeds(path: Path) -> list[dict]:
+    """Read seed structures: one per line, ``structure[<TAB>name[<TAB>id]]``.
+
+    Blank lines and lines starting with ``#`` are skipped. ``-`` reads stdin.
+    """
+    import sys
+
+    text = sys.stdin.read() if str(path) == "-" else path.read_text()
+    seeds = []
+    for line in text.splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        fields = line.rstrip("\n").split("\t")
+        seed = {"structure": fields[0].strip()}
+        if len(fields) > 1 and fields[1].strip():
+            seed["name"] = fields[1].strip()
+        if len(fields) > 2 and fields[2].strip():
+            seed["id"] = fields[2].strip()
+        seeds.append(seed)
+    return seeds
+
+
+_GENERATORS_HELP = """Comma-separated generators to saturate under.
+
+  stereo       stereo-agnostic parent, stereoisomers and racemates of a
+               molecule; neutral atom, isotopes and ions of an element
+  salt         cationic and anionic components of a salt
+  protonation  uncharged parent and pH 7.3 major microspecies, linked by
+               has_major_microspecies_at_pH7_3 (and conjugate_acid_of /
+               conjugate_base_of or tautomer_of where one step apart)
+  tautomer     RDKit-enumerated tautomers (off by default; grows fast)"""
+
+
+@app.command()
+def saturate(
+    seeds: Path = typer.Argument(
+        help="File of seed structures, one SMILES or InChI per line, optionally "
+        "followed by a tab and a name and a tab and an id to use (e.g. CHEBI:16977). '-' for stdin.",
+    ),
+    generators: str = typer.Option(
+        ",".join(DEFAULT_GENERATORS), "--generators", "-g", help=_GENERATORS_HELP,
+    ),
+    max_entities: int = typer.Option(
+        100_000, "--max-entities", min=1, help="Stop expanding past this many entities.",
+    ),
+    max_rounds: Optional[int] = typer.Option(
+        None, "--max-rounds", min=0, help="Stop this many generations from the seeds "
+        "(default: run to fixpoint).",
+    ),
+    max_siblings: int = typer.Option(
+        DEFAULT_MAX_SIBLINGS, "--max-siblings", min=1,
+        help="The most stereoisomers to generate for one molecule.",
+    ),
+    workers: int = typer.Option(
+        1, "--workers", "-w", min=1,
+        help="Processes to use. Seeds are split into chunks saturated independently "
+        "and merged; --max-entities then applies per chunk.",
+    ),
+    format: OutputFormat = typer.Option(
+        OutputFormat.yaml, "--format", "-f", help="Output format.",
+    ),
+    output: Optional[Path] = typer.Option(
+        None, "--output", "-o", help="Write to a file instead of stdout.",
+    ),
+    enrichers: Optional[str] = typer.Option(
+        None, "--enrichers", "-e", help=_ENRICHER_HELP,
+    ),
+    chemont_source: Optional[Path] = typer.Option(
+        None, "--chemont-source", help="Local ChemOnt labels source (see convert).",
+    ),
+    chemont_dictionary: Optional[Path] = typer.Option(
+        None, "--chemont-dictionary", help="Local ChemOnt dictionary (see convert).",
+    ),
+):
+    """Generate a closed, ChEBI-like entity graph from seed structures.
+
+    Every seed, and every structure generated from it, is run through the
+    generators until no new structure appears: e.g. L-alanine yields D-alanine,
+    alanine, rac-alanine and the zwitterion of each. Structures reached by
+    several routes are merged by id (InChIKey; zwitterions, which share their
+    uncharged form's InChIKey, get chemrof:zwitterion-<InChIKey>).
+
+    Examples:
+
+        chemrof saturate seeds.tsv -o graph.yaml
+
+        chemrof saturate seeds.tsv -f owl -o graph.owl --enrichers chebi
+
+        echo "OC(=O)CC(O)(CC(O)=O)C(O)=O" | chemrof saturate - -g protonation
+    """
+    import logging
+
+    from rdkit import RDLogger
+
+    from chemrof.converter.saturate import (
+        ALL_GENERATORS,
+        SaturationStats,
+        saturate as do_saturate,
+        saturate_parallel,
+    )
+
+    RDLogger.DisableLog("rdApp.*")
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
+
+    gens = [g.strip() for g in generators.split(",") if g.strip()]
+    if set(gens) - set(ALL_GENERATORS):
+        raise typer.BadParameter(f"unknown generators {sorted(set(gens) - set(ALL_GENERATORS))}; "
+                                 f"choose from {', '.join(ALL_GENERATORS)}")
+    kwargs = dict(
+        generators=gens, max_entities=max_entities, max_rounds=max_rounds, max_siblings=max_siblings
+    )
+    stats = SaturationStats()
+    seed_list = _read_seeds(seeds)
+    if workers > 1:
+        results = saturate_parallel(
+            seed_list,
+            workers,
+            stats=stats,
+            progress=lambda done, total: typer.echo(f"{done}/{total} seeds", err=True),
+            **kwargs,
+        )
+    else:
+        results = do_saturate(seed_list, stats=stats, **kwargs)
+    if not results:
+        raise typer.BadParameter("no parseable seed structures")
+
+    _run_enrichers(results, _build_enrichers(enrichers, chemont_source, chemont_dictionary))
+    _emit(results, format, output, workers)
+    typer.echo(
+        f"{stats.seeds} seeds -> {len(results)} entities in {stats.rounds} rounds"
+        + (f"; {len(stats.failed)} seeds unparseable" if stats.failed else "")
+        + ("; truncated at --max-entities" if stats.truncated else ""),
+        err=True,
+    )
+
+
+_REACTION_ENRICHER_HELP = """Reaction-level enrichment sources.
+
+Pass a comma-separated list. Available sources:
+
+  equilibrator -- Estimate standard and physiological transformed Gibbs free
+                  energies with eQuilibrator's component contribution method,
+                  and fill is_balanced. Needs the optional 'thermo' extra, and
+                  downloads a large compound cache on first use.
+
+Example: --enrichers equilibrator"""
+
+
+@app.command(name="enrich-reactions")
+def enrich_reactions(
+    input: Path = typer.Argument(
+        help="A chemrof YAML or JSON file: a Collection, a list of entities, "
+        "or a single Reaction.",
+    ),
+    enrichers: str = typer.Option(
+        "equilibrator", "--enrichers", "-e", help=_REACTION_ENRICHER_HELP,
+    ),
+    p_h: float = typer.Option(
+        7.5, "--p-h", help="pH to estimate at.",
+    ),
+    ionic_strength: float = typer.Option(
+        0.25, "--ionic-strength", help="Ionic strength in mol/L.",
+    ),
+    p_mg: float = typer.Option(
+        3.0,
+        "--p-mg",
+        help="Negative log of free Mg2+ activity. Use 14 for a magnesium-free "
+        "solution.",
+    ),
+    temperature: float = typer.Option(
+        298.15, "--temperature", help="Temperature in kelvin.",
+    ),
+    reversibility_index: bool = typer.Option(
+        False,
+        "--reversibility-index",
+        help="Also estimate the reversibility index.",
+    ),
+    format: OutputFormat = typer.Option(
+        OutputFormat.yaml, "--format", "-f", help="Output format (yaml or json).",
+    ),
+    output: Optional[Path] = typer.Option(
+        None, "--output", "-o", help="Write to a file instead of stdout.",
+    ),
+):
+    """Add thermodynamic estimates to the reactions in a chemrof document.
+
+    Reactions must be written without balancing protons: the transformed
+    ("primed") quantities absorb the proton contribution into the conditions, so
+    an explicit H+ participant would be counted twice. Participants are resolved
+    by their chemrof id -- an INCHIKEY: id is matched ignoring its protonation
+    block, since eQuilibrator holds one compound per pseudoisomer group.
+
+    Examples:
+
+        chemrof enrich-reactions src/data/examples/valid/Collection-methionine_cycle_excerpt.yaml
+
+        chemrof enrich-reactions reactions.yaml --p-h 7.0 --p-mg 14 --ionic-strength 0.1
+    """
+    if format == OutputFormat.owl:
+        raise typer.BadParameter("enrich-reactions supports only yaml or json output.")
+
+    from chemrof.converter.enrich_reactions import count_estimates, enrich_document
+
+    names = [name.strip() for name in enrichers.split(",") if name.strip()]
+    instances = []
+    for name in names:
+        kwargs = {}
+        if name == "equilibrator":
+            kwargs["include_reversibility_index"] = reversibility_index
+        try:
+            instances.append(get_reaction_enricher(name, **kwargs))
+        except KeyError:
+            raise typer.BadParameter(
+                f"Unknown reaction enricher {name!r}. "
+                f"Available: {list_reaction_enrichers()}"
+            ) from None
+
+    document = yaml.safe_load(input.read_text())
+    context = ReactionEnrichmentContext(
+        p_h=p_h,
+        ionic_strength=ionic_strength,
+        p_mg=p_mg,
+        temperature=temperature,
+    )
+    document = enrich_document(document, instances, context)
+
+    if format == OutputFormat.json:
+        text = json.dumps(document, indent=2)
+    else:
+        text = yaml.safe_dump(document, sort_keys=False)
+
+    if output is not None:
+        output.write_text(text)
+        typer.echo(
+            f"Wrote {output} with {count_estimates(document)} thermodynamic estimate(s).",
+            err=True,
+        )
     else:
         typer.echo(text)
 
@@ -416,3 +746,116 @@ def _prepare_downloaded_chemont(
     )
     typer.echo(str(labels_parquet))
     typer.echo(str(dictionary_parquet))
+
+
+_DEFINITIONS_HELP = "Directory of grouping definition files named <Metaclass>-<name>.yaml."
+
+
+@app.command(name="classify-groupings")
+def classify_groupings(
+    inputs: list[str] = typer.Argument(help="One or more SMILES strings."),
+    definitions: Path = typer.Option(
+        Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
+    ),
+):
+    """List the grouping classes each molecule is a member of.
+
+    Applies every declarative grouping definition (GroupingBySmarts,
+    GroupingByGenusAndRangeRestriction, AcidAnionGroupingClass, ...) in the
+    definitions directory to each input structure.
+
+    Example:
+
+        chemrof classify-groupings "CCCCCCCCCCCCCCCC(=O)O"
+    """
+    from chemrof.grouping.evaluate import GroupingRegistry
+
+    registry = GroupingRegistry.from_directory(definitions)
+    for smiles in inputs:
+        for class_id in registry.classes():
+            if registry.is_member(class_id, smiles):
+                name = registry.definitions[class_id].get("name", "")
+                typer.echo(f"{smiles}\t{class_id}\t{name}")
+
+
+@app.command(name="check-groupings")
+def check_groupings(
+    definitions: Path = typer.Option(
+        Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
+    ),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Print every example, not only failures."),
+):
+    """Check grouping definitions against their classification examples.
+
+    Each definition's classification_examples lists molecules with the expected
+    membership outcome. Prints a summary and exits non-zero if any example fails
+    (a recorded known_definition_disagreement that holds is not a failure).
+    """
+    from chemrof.grouping.evaluate import GroupingRegistry, check_examples
+
+    rows = check_examples(GroupingRegistry.from_directory(definitions))
+    for r in rows:
+        if verbose or r["status"] == "FAIL":
+            typer.echo(
+                f"{r['status']}\t{r['class_id']}\t{r['class_name']}\t{r['example_entity']}\t"
+                f"{r['example_name']}\texpected={r['expected_member']}\tgot={r['evaluated_member']}"
+            )
+    counts = {s: sum(1 for r in rows if r["status"] == s) for s in ("pass", "known_disagreement", "FAIL")}
+    typer.echo(f"{len(rows)} examples: {counts['pass']} pass, "
+               f"{counts['known_disagreement']} known disagreements, {counts['FAIL']} fail")
+    if counts["FAIL"]:
+        raise typer.Exit(code=1)
+
+
+
+@app.command(name="grouping-id")
+def grouping_id(
+    definitions: Path = typer.Option(
+        Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
+    ),
+    config: Optional[Path] = typer.Option(
+        None, "--config", "-c",
+        help="Config file whose 'identifiers:' section sets the identifier policy "
+             "(default: ./config.yaml if present, else built-in defaults).",
+    ),
+    references: Optional[str] = typer.Option(
+        None, "--references", "-r", help="Override grouping.references: 'id' or 'hash' (Merkle).",
+    ),
+    id_mode: Optional[str] = typer.Option(
+        None, "--id-mode", help="Override grouping.id_mode: 'stable_id' or 'hash_as_id'.",
+    ),
+    hash_length: Optional[int] = typer.Option(None, "--hash-length", help="Override grouping.hash.length."),
+    canonical: bool = typer.Option(False, "--canonical", help="Also print the canonical form that is hashed."),
+    only: Optional[list[str]] = typer.Option(None, "--only", help="Restrict output to these class ids."),
+):
+    """Print the definition hash and policy-assigned id of each grouping definition.
+
+    Columns: id, name, definition hash, assigned id (and the canonical form with
+    --canonical). Every identifier choice comes from the identifier policy; see
+    docs/identifiers.md.
+
+    Example:
+
+        chemrof grouping-id --only CHEBI:15889
+    """
+    from chemrof.grouping.evaluate import load_definitions
+    from chemrof.grouping.identifier import assigned_id, canonical_forms, grouping_ids
+    from chemrof.identifier_policy import IdentifierPolicy
+
+    if config is None and Path("config.yaml").exists():
+        config = Path("config.yaml")
+    policy = IdentifierPolicy.load(config, **{
+        "grouping.references": references,
+        "grouping.id_mode": id_mode,
+        "grouping.hash.length": hash_length,
+    })
+    defs = load_definitions(definitions)
+    hashes = grouping_ids(defs, policy)
+    forms = canonical_forms(defs, policy) if canonical else {}
+    for d in defs:
+        if only and d["id"] not in only:
+            continue
+        row = [d["id"], d.get("name", ""), hashes[d["id"]], assigned_id(d["id"], hashes[d["id"]], policy)]
+        if canonical:
+            row.append(json.dumps(forms[d["id"]], sort_keys=True, separators=(",", ":")))
+        typer.echo("\t".join(row))
