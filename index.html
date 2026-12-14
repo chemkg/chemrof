@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#chemrof-upstream-findings" class="md-skip">
+        <a href="#chemical-entities-mixtures-and-reactions-ontological-framework" class="md-skip">
           Skip to content
         </a>
       
@@ -942,14 +942,12 @@
   
 
 
-<h1 id="chemrof-upstream-findings">ChEMROF upstream findings</h1>
-<p>Errors found in upstream chemistry resources (ChEBI, Wikidata, PubChem, ...) while building ChEMROF, recorded precisely enough that they can be counted, re-checked and reported to the resource that holds them.
-Adapted from the SourceDefect class of ai-gene-review (https://github.com/ai4curation/ai-gene-review) and, for the separation of the upstream request from local adoption and the verification date, from the ontology change proposals of DisMech (https://github.com/monarch-initiative/dismech).
-Slots are flat (no nested objects) so that findings are kept as TSV, one file per resource, under src/data/findings/. Multivalued slots are joined with a separator in TSV (see src/data/findings/policy.yaml).
-The lists of resources, defect types and causes are not part of this schema. They are policy, kept in src/data/findings/policy.yaml, so that a new resource or defect type needs no schema or code change. The <code>chemrof findings validate</code> command checks findings against both this schema and the policy.
-This schema is maintained by hand and is separate from chemrof.yaml; nothing in src/chemrof/schema is generated from it.</p>
-<p>URI: https://w3id.org/chemrof/findings</p>
-<p>Name: chemrof_findings</p>
+<h1 id="chemical-entities-mixtures-and-reactions-ontological-framework">Chemical Entities Mixtures and Reactions Ontological Framework</h1>
+<p>A data model for managing information about chemical entities, ranging from atoms through molecules to complex mixtures.
+Aspects of this have been cribbed from various sources including CHEBI, SIO, Wikipedia/Wikidata, the NCATS Translator Chemical Working Group, but all mistakes are my own.
+For full context/motivation see the <a href="https://github.com/chemkg/chemrof">GitHub repo</a>.</p>
+<p>URI: https://w3id.org/chemrof</p>
+<p>Name: chemrof</p>
 <h2 id="classes">Classes</h2>
 <table>
 <thead>
@@ -960,12 +958,612 @@ This schema is maintained by hand and is separate from chemrof.yaml; nothing in 
 </thead>
 <tbody>
 <tr>
-<td><a href="FindingCollection/">FindingCollection</a></td>
-<td>All findings recorded for one resource (one TSV file)</td>
+<td><a href="ChemicalEntityOrGrouping/">ChemicalEntityOrGrouping</a></td>
+<td></td>
 </tr>
 <tr>
-<td><a href="UpstreamFinding/">UpstreamFinding</a></td>
-<td>A defect in a record of an external resource, stated so that a report to that...</td>
+<td><a href="ChemicalInformation/">ChemicalInformation</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="InchiObject/">InchiObject</a></td>
+<td>A representation of an InChI string as an object, composed of distinct sublay...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="StandardInchiObject/">StandardInchiObject</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PeriodicTablePlacement/">PeriodicTablePlacement</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ChemicalRelationship/">ChemicalRelationship</a></td>
+<td>A reified relationship</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomicBond/">AtomicBond</a></td>
+<td>A connection between two atoms</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomOccurrence/">AtomOccurrence</a></td>
+<td>An occurrence of an atom in the context of a particular molecule</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalSimilarity/">ChemicalSimilarity</a></td>
+<td>A relationship between two or more chemical entities where there is some degr...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MoleculePairwiseSimilarity/">MoleculePairwiseSimilarity</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TanimotoSimilarity/">TanimotoSimilarity</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EnzymeRegulation/">EnzymeRegulation</a></td>
+<td>A reified relationship in which a chemical effector modulates the activity of...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AllostericRegulation/">AllostericRegulation</a></td>
+<td>Allosteric activation or inhibition of an enzyme by an effector that binds at...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="CompetitiveInhibition/">CompetitiveInhibition</a></td>
+<td>Inhibition in which the effector (inhibitor) competes with the substrate for ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GlycosidicLinkage/">GlycosidicLinkage</a></td>
+<td>A reified covalent linkage between the anomeric carbon of one monosaccharide ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PolymerRepeatUnit/">PolymerRepeatUnit</a></td>
+<td>An abstract part of a polymer that is all instances of a repeated monomer of ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ProportionalPart/">ProportionalPart</a></td>
+<td>A part of a complex mixture that is of uniform composition</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ReactionParticipant/">ReactionParticipant</a></td>
+<td>Instances of this link a reaction to a chemical entity participant</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SubatomicParticleOccurrence/">SubatomicParticleOccurrence</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ThermodynamicEstimate/">ThermodynamicEstimate</a></td>
+<td>A reified thermodynamic quantity for a reaction, bundled with the aqueous con...</td>
+</tr>
+<tr>
+<td><a href="ChemicalRole/">ChemicalRole</a></td>
+<td>A characteristic of a chemical entity that is realized under particular condi...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="IngredientRole/">IngredientRole</a></td>
+<td>A role that a chemical entity plays as an ingredient in a mixture, such as ca...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="BufferRole/">BufferRole</a></td>
+<td>Role of maintaining pH in a solution or mixture</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ElementSourceRole/">ElementSourceRole</a></td>
+<td>Role of providing a specific element to a biological or chemical system</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="NutrientRole/">NutrientRole</a></td>
+<td>Role of providing nutritional value, such as vitamins or minerals</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MineralNutrientRole/">MineralNutrientRole</a></td>
+<td>Role of providing a mineral nutrient, often as a trace element</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="VitaminRole/">VitaminRole</a></td>
+<td>Role of providing a vitamin component</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SolventRole/">SolventRole</a></td>
+<td>Role of dissolving other components in a mixture</td>
+</tr>
+<tr>
+<td><a href="ClassificationExample/">ClassificationExample</a></td>
+<td>A molecule used to exercise a grouping class definition, together with the me...</td>
+</tr>
+<tr>
+<td><a href="Collection/">Collection</a></td>
+<td>This utility class serves to collect a set of domain entities, and to be the ...</td>
+</tr>
+<tr>
+<td><a href="Concentration/">Concentration</a></td>
+<td>A measurement of the amount of a substance in a given volume or mass</td>
+</tr>
+<tr>
+<td><a href="Connectivity/">Connectivity</a></td>
+<td>Abstract grouping for slots that related chemical entities via a connectivity...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="FullyCovalentlyBonded/">FullyCovalentlyBonded</a></td>
+<td>All pairs of atoms in this entity are transitively connected via covalent bon...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="WeaklyBonded/">WeaklyBonded</a></td>
+<td>Not covalently bonded</td>
+</tr>
+<tr>
+<td><a href="DomainEntity/">DomainEntity</a></td>
+<td>A discrete, specific named entity in the domain of chemistry</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PhysicochemicalEntity/">PhysicochemicalEntity</a></td>
+<td>A discrete chemical structure, material structure, or subatomic particle type</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalEntity/">ChemicalEntity</a></td>
+<td>A discrete structure that is one or more atoms that can be described by a che...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Atom/">Atom</a></td>
+<td>A chemical entity consisting of exactly one atomic nucleus and the electron(s...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="FullySpecifiedAtom/">FullySpecifiedAtom</a></td>
+<td>An atom type that has atomic number, charge, and neutron number stated (equiv...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PartiallySpecifiedAtom/">PartiallySpecifiedAtom</a></td>
+<td>An atom type that only has a subset of properties (has atomic number, charge,...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomIonicForm/">AtomIonicForm</a></td>
+<td>an atom type in which only charge state is specified, designated by the eleme...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MonoatomicIon/">MonoatomicIon</a></td>
+<td>An atom type that has a charge</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomAnion/">AtomAnion</a></td>
+<td>A monoatomic ion that is negative</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomCation/">AtomCation</a></td>
+<td>A monoatomic ion that is positive, e</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="UnchargedAtom/">UnchargedAtom</a></td>
+<td>An atom type that has no charge</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalElement/">ChemicalElement</a></td>
+<td>generic form of an atom, with unspecified neutron or charge</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Nuclide/">Nuclide</a></td>
+<td>an atomic species characterized by the specific constitution of its nucleus</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Isobar/">Isobar</a></td>
+<td>Isobars are atoms (nuclides) of different chemical elements that have the sam...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Isotope/">Isotope</a></td>
+<td>A specific subtype of an atom with a specified neutron number</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Radionuclide/">Radionuclide</a></td>
+<td>an atom that has excess nuclear energy, making it unstable</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PolyatomicEntity/">PolyatomicEntity</a></td>
+<td>Any chemical entity consisting of more than one atom</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalMixture/">ChemicalMixture</a></td>
+<td>A polyatomic entity that consists of two or more parts that are weakly bound,...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ImpreciseChemicalMixture/">ImpreciseChemicalMixture</a></td>
+<td>A macroscopic polyatomic entity that consists of multiple chemical entities w...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PreciseChemicalMixture/">PreciseChemicalMixture</a></td>
+<td>A polyatomic entity that consists of two or more parts that are weakly bound,...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalSalt/">ChemicalSalt</a></td>
+<td>a chemical compound consisting of an ionic assembly of cations and anions</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MolecularComplex/">MolecularComplex</a></td>
+<td>A molecular complex is a chemical complex composed of at least one weakly int...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SupramolecularPolymer/">SupramolecularPolymer</a></td>
+<td>polymeric arrays of monomeric units that are connected by reversible and high...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="RacemicMixture/">RacemicMixture</a></td>
+<td>a chemical compound that has equal amounts of left- and right-handed enantiom...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MolecularComponent/">MolecularComponent</a></td>
+<td>A proper part of a molecule that is larger than an atom</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalGroup/">ChemicalGroup</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="FunctionalGroup/">FunctionalGroup</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Moiety/">Moiety</a></td>
+<td>a named part of a molecule</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MonosaccharideResidue/">MonosaccharideResidue</a></td>
+<td>A monosaccharide as it occurs within a glycan, that is, the part of the glyca...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PolymerPart/">PolymerPart</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MolecularSubsequence/">MolecularSubsequence</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Monomer/">Monomer</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SequenceInterval/">SequenceInterval</a></td>
+<td>a chain of connected monomers in a linear polymer - for example, a sub-region...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AminoAcidSequenceInterval/">AminoAcidSequenceInterval</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="NucleotideSequenceInterval/">NucleotideSequenceInterval</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="DNASequenceInterval/">DNASequenceInterval</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="RNASequenceInterval/">RNASequenceInterval</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Molecule/">Molecule</a></td>
+<td>A chemical entity that consists of two or more atoms where all atoms are conn...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Allotrope/">Allotrope</a></td>
+<td>A molecule consisting of atoms of the same element</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Ester/">Ester</a></td>
+<td>An ester is a chemical compound derived from an acid (organic or inorganic) i...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Macromolecule/">Macromolecule</a></td>
+<td>A large molecule, such as a polymer, lipid, or macrocycle</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Glycan/">Glycan</a></td>
+<td>A molecule consisting of monosaccharide residues joined to one another by gly...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MonomolecularPolymer/">MonomolecularPolymer</a></td>
+<td>A macromolecule composed of repeating subunits</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Copolymer/">Copolymer</a></td>
+<td>a polymer with a more than one type of repeating unit</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Homopolymer/">Homopolymer</a></td>
+<td>a polymer with a single type of repeating unit</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Peptide/">Peptide</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Protein/">Protein</a></td>
+<td>A macromolecule composed of one or more polypeptide chains of amino acids tha...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MolecularSpecies/">MolecularSpecies</a></td>
+<td>A molecule in which the units are identical</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MoleculeByChargeState/">MoleculeByChargeState</a></td>
+<td>A molecule that has a charge state specified</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="NetUnchargedMolecule/">NetUnchargedMolecule</a></td>
+<td>A molecule that has no net charge</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="NeutralMolecule/">NeutralMolecule</a></td>
+<td>A molecule that has no net charge and is not a zwitterion</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Zwitterion/">Zwitterion</a></td>
+<td>A molecule that has both a positive and negative charges but is net neutral</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PolyatomicIon/">PolyatomicIon</a></td>
+<td>A molecule that has a net charge</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MolecularAnion/">MolecularAnion</a></td>
+<td>A polyatomic ion that is negative</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MolecularCation/">MolecularCation</a></td>
+<td>A polyatomic ion that is positive</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Monosaccharide/">Monosaccharide</a></td>
+<td>A polyhydroxy aldehyde or ketone, or a compound derived from one, that cannot...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="NaturalProduct/">NaturalProduct</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="NonSpeciesMolecule/">NonSpeciesMolecule</a></td>
+<td>A molecule in which the units are not identical</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SmallMolecule/">SmallMolecule</a></td>
+<td>A molecule characterized by availability in small-molecule databases</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Stereoisomer/">Stereoisomer</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Enantiomer/">Enantiomer</a></td>
+<td>one of two stereoisomers of a chiral molecule that are mirror images</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Material/">Material</a></td>
+<td>A substance composed of repeated chemical units that has a specific arrangeme...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Mineral/">Mineral</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Nanomaterial/">Nanomaterial</a></td>
+<td>A material of which a single unit is sized (in at least one dimension) betwee...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SubatomicParticle/">SubatomicParticle</a></td>
+<td>A chemical entity below the granularity of an atom</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Reaction/">Reaction</a></td>
+<td>Reaction</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="IsomeraseReaction/">IsomeraseReaction</a></td>
+<td>A reaction that converts a molecule from one isomer to another</td>
+</tr>
+<tr>
+<td><a href="GroupingClass/">GroupingClass</a></td>
+<td>Instances of this class represent generic  concepts that can be used to group...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PhysicochemicalEntityGroupingClass/">PhysicochemicalEntityGroupingClass</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalGroupingClass/">ChemicalGroupingClass</a></td>
+<td>Instances of this class represent generic chemical concepts that can be used ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomGroupingClass/">AtomGroupingClass</a></td>
+<td>A grouping class that classifies atoms</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomGroupingByPeriodicTablePlacement/">AtomGroupingByPeriodicTablePlacement</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomGroupingByPeriodicTableBlock/">AtomGroupingByPeriodicTableBlock</a></td>
+<td>Example: group 13 atom</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomGroupingByPeriodicTableGroup/">AtomGroupingByPeriodicTableGroup</a></td>
+<td>Example: p-block atom</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AtomGroupingByProperty/">AtomGroupingByProperty</a></td>
+<td>Example: metal atom</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalGroupingByCharge/">ChemicalGroupingByCharge</a></td>
+<td>A grouping class that refines a charge-neutral entity</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MolecularComponentGroupingClass/">MolecularComponentGroupingClass</a></td>
+<td>A grouping class that classifies molecular components</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MoleculeGroupingClass/">MoleculeGroupingClass</a></td>
+<td>A grouping class that classifies molecules</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalSaltGroupingClass/">ChemicalSaltGroupingClass</a></td>
+<td>A grouping class for a chemical salt</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalSaltByAnion/">ChemicalSaltByAnion</a></td>
+<td>A grouping class for a chemical salt named by anion</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChemicalSaltByCation/">ChemicalSaltByCation</a></td>
+<td>A grouping class for a chemical salt named by cation</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GeneralizedMolecularStructureClass/">GeneralizedMolecularStructureClass</a></td>
+<td>A molecule grouping class that can be written using a chemical formula using ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MonomericPolymericGroupingClass/">MonomericPolymericGroupingClass</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GroupingByGenusAndDifferentiae/">GroupingByGenusAndDifferentiae</a></td>
+<td>A genus-differentia grouping meta-pattern whose definition is the conjunction...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GroupingByGenusAndGroupCount/">GroupingByGenusAndGroupCount</a></td>
+<td>A grouping meta-pattern defined as the members of a genus class that have bet...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GroupingByGenusAndPropertyValue/">GroupingByGenusAndPropertyValue</a></td>
+<td>A grouping meta-pattern defined as the members of a genus class whose value f...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GroupingByGenusAndRangeRestriction/">GroupingByGenusAndRangeRestriction</a></td>
+<td>A grouping meta-pattern defined as the members of a genus class whose value f...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GroupingByIntersection/">GroupingByIntersection</a></td>
+<td>A grouping meta-pattern whose members are exactly the entities that are membe...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GroupingBySmarts/">GroupingBySmarts</a></td>
+<td>A grouping meta-pattern whose members are the individuals of a genus class th...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GroupingByUnion/">GroupingByUnion</a></td>
+<td>A grouping meta-pattern whose members are the members of any one of two or mo...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GroupingClassForAcidsOrBases/">GroupingClassForAcidsOrBases</a></td>
+<td>Abstract parent of the grouping classes defined by protonation state relative...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AcidAnionGroupingClass/">AcidAnionGroupingClass</a></td>
+<td>A molecule grouping class that groups the conjugate bases (any deprotonated, ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AcidBaseConflationClass/">AcidBaseConflationClass</a></td>
+<td>A molecule grouping class that can groups an acid together with all its conju...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="BaseCationGroupingClass/">BaseCationGroupingClass</a></td>
+<td>A molecule grouping class that groups the conjugate acids (any protonated, ne...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GeneralAcidBaseGroupingClass/">GeneralAcidBaseGroupingClass</a></td>
+<td>A molecule grouping class that can groups an acid together with all its conju...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ZwitterionGroupingClass/">ZwitterionGroupingClass</a></td>
+<td>A molecule grouping class that groups the zwitterionic tautomers (net charge ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MolecularDerivativeGroupingClass/">MolecularDerivativeGroupingClass</a></td>
+<td>A grouping class defined as a derivative of another molecule or molecular gro...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MoleculeGroupingClassDefinedByAdditionOfAGroup/">MoleculeGroupingClassDefinedByAdditionOfAGroup</a></td>
+<td>A grouping class defined in terms of a derivative of a molecule and the addit...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MoleculeGroupingClassDefinedByComponents/">MoleculeGroupingClassDefinedByComponents</a></td>
+<td>A grouping class defined as an exhaustive list of components</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MaterialGroupingClass/">MaterialGroupingClass</a></td>
+<td>A grouping class that classifies materials</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ReactionGroupingClass/">ReactionGroupingClass</a></td>
+<td>A grouping class for reactions, for example, dehalogenase; breaking of covale...</td>
+</tr>
+<tr>
+<td><a href="GroupingDifferentia/">GroupingDifferentia</a></td>
+<td>One differentia of a GroupingByGenusAndDifferentiae definition</td>
+</tr>
+<tr>
+<td><a href="Location/">Location</a></td>
+<td>Abstract grouping for entities that represent abstract or concrete locations ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Stereocenter/">Stereocenter</a></td>
+<td>a geometric point in a molecule in which the interchanging of two substituent...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChiralityCenter/">ChiralityCenter</a></td>
+<td>a stereocenter consisting of an atom holding a set of ligands (atoms or group...</td>
+</tr>
+<tr>
+<td><a href="OwlClass/">OwlClass</a></td>
+<td>instances of this class mixin are OWL Classes</td>
+</tr>
+<tr>
+<td><a href="SpecificityMixin/">SpecificityMixin</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EntityWithAtomsEnumerated/">EntityWithAtomsEnumerated</a></td>
+<td>A mixin for an entity that consists of one or more atoms where the atoms and ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EntityWithChargeSpecified/">EntityWithChargeSpecified</a></td>
+<td>A mixin for an entity where the charge is explicitly specified (corresponding...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EntityWithConnectivitySpecificied/">EntityWithConnectivitySpecificied</a></td>
+<td>A mixin for an entity that consists of two or more atom occurrences where the...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EntityWithIsotopeSpecified/">EntityWithIsotopeSpecified</a></td>
+<td>A mixin for an entity where the charge is explicitly specified (corresponding...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EntityWithStereochemistrySpecified/">EntityWithStereochemistrySpecified</a></td>
+<td>A mixin for an entity where the stereochemistry is explicitly specified (corr...</td>
+</tr>
+<tr>
+<td><a href="State/">State</a></td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChargeState/">ChargeState</a></td>
+<td>Applies to entities that have a charge state, which may be positive, negative...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Charged/">Charged</a></td>
+<td>Applies to entities that are charged, either positive or negative</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AnionState/">AnionState</a></td>
+<td>This mixin is applied on an entity (atom or molecule) that is negatively char...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="CationState/">CationState</a></td>
+<td>This mixin is applied on an entity (atom or molecule) that is positively char...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Uncharged/">Uncharged</a></td>
+<td>Applies to entities that are uncharged, i</td>
 </tr>
 </tbody>
 </table>
@@ -979,96 +1577,1244 @@ This schema is maintained by hand and is separate from chemrof.yaml; nothing in 
 </thead>
 <tbody>
 <tr>
-<td><a href="affected_records/">affected_records</a></td>
-<td>Other records whose classification or values are affected, e</td>
-</tr>
-<tr>
-<td><a href="asserted_value/">asserted_value</a></td>
-<td>What the resource currently says, as a CURIE where possible</td>
-</tr>
-<tr>
-<td><a href="cause/">cause</a></td>
-<td>Most likely way the error arose, as a key of the policy's <code>causes</code> list</td>
-</tr>
-<tr>
-<td><a href="confidence/">confidence</a></td>
-<td>How firmly the defect is established</td>
-</tr>
-<tr>
-<td><a href="corrected_label/">corrected_label</a></td>
-<td>Label of corrected_value when it is a CURIE</td>
-</tr>
-<tr>
-<td><a href="corrected_value/">corrected_value</a></td>
-<td>What the resource should say instead, or what should be added, when it can be...</td>
-</tr>
-<tr>
-<td><a href="defect_type/">defect_type</a></td>
-<td>What is wrong, as a key of the policy's <code>defect_types</code> list</td>
-</tr>
-<tr>
-<td><a href="detected_by/">detected_by</a></td>
-<td>How the finding was made: the check and its version (<code>detector@version</code>), fol...</td>
-</tr>
-<tr>
-<td><a href="explanation/">explanation</a></td>
-<td>Self-contained explanation that can be pasted into a report to the resource's...</td>
-</tr>
-<tr>
-<td><a href="finding_id/">finding_id</a></td>
-<td>Deterministic identifier: a short hash of resource, record, defect_type and a...</td>
-</tr>
-<tr>
-<td><a href="findings/">findings</a></td>
+<td><a href="absolute_configuration/">absolute_configuration</a></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="kgcl/">kgcl</a></td>
-<td>KGCL commands that make the requested change, when it can be expressed in KGC...</td>
+<td><a href="acceptor_position/">acceptor_position</a></td>
+<td>The carbon number on the acceptor residue to which the donor is attached</td>
 </tr>
 <tr>
-<td><a href="local_adoption/">local_adoption</a></td>
-<td>What ChEMROF does about the defect, independent of the upstream report: a def...</td>
+<td><a href="acid_form_of/">acid_form_of</a></td>
+<td>connects an acid to any of the the base anions</td>
 </tr>
 <tr>
-<td><a href="record/">record</a></td>
-<td>Identifier of the defective record as a CURIE (CHEBI:83281, wd:Q27098078)</td>
+<td><a href="acidity/">acidity</a></td>
+<td></td>
 </tr>
 <tr>
-<td><a href="record_label/">record_label</a></td>
-<td>The resource's own label for the record, for readability</td>
+<td><a href="allotropic_analog_of/">allotropic_analog_of</a></td>
+<td>relationship that holds between two allotropes, where both allotropes are all...</td>
 </tr>
 <tr>
-<td><a href="report_status/">report_status</a></td>
-<td>Where the upstream report stands</td>
+<td><a href="alternate_form_of/">alternate_form_of</a></td>
+<td>A relationship between two entities of the same type</td>
 </tr>
 <tr>
-<td><a href="report_url/">report_url</a></td>
-<td>Link to the upstream ticket or thread, once one is filed</td>
+<td><a href="anomeric_configuration/">anomeric_configuration</a></td>
+<td>The configuration at the anomeric centre of a cyclic monosaccharide or monosa...</td>
 </tr>
 <tr>
-<td><a href="requested_change/">requested_change</a></td>
-<td>What the resource is asked to do</td>
+<td><a href="aromatic_ring_count/">aromatic_ring_count</a></td>
+<td>The number of aromatic rings in a molecule</td>
 </tr>
 <tr>
-<td><a href="resource/">resource</a></td>
-<td>The resource that holds the defective record and would have to fix it, as a k...</td>
+<td><a href="atomic_number/">atomic_number</a></td>
+<td>number of protons in an atom</td>
 </tr>
 <tr>
-<td><a href="slot/">slot</a></td>
-<td>The field of the record that holds asserted_value, in the resource's own term...</td>
+<td><a href="atomically_connected_to/">atomically_connected_to</a></td>
+<td></td>
 </tr>
 <tr>
-<td><a href="supported_by/">supported_by</a></td>
-<td>Evidence for the defect: URLs or CURIEs of the records, releases, issues or p...</td>
+<td><a href="AZE_notation_html/">AZE_notation_html</a></td>
+<td>E</td>
 </tr>
 <tr>
-<td><a href="topic/">topic</a></td>
-<td>Short slug that groups findings into one change-request file, e</td>
+<td><a href="boiling_point_in_celcius/">boiling_point_in_celcius</a></td>
+<td></td>
 </tr>
 <tr>
-<td><a href="verified/">verified</a></td>
-<td>Date the source record was last checked and still showed the defect (not the ...</td>
+<td><a href="bond_angle/">bond_angle</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="bond_energy/">bond_energy</a></td>
+<td>the measure of bond strength in a chemical bond</td>
+</tr>
+<tr>
+<td><a href="bond_length/">bond_length</a></td>
+<td>the average distance between nuclei of two bonded atoms in a molecule</td>
+</tr>
+<tr>
+<td><a href="bond_length_in_angstroms/">bond_length_in_angstroms</a></td>
+<td>the average distance between nuclei of two bonded atoms in a molecule</td>
+</tr>
+<tr>
+<td><a href="bond_order/">bond_order</a></td>
+<td>the number of electron pairs (bonds) between a pair of atoms</td>
+</tr>
+<tr>
+<td><a href="bond_type/">bond_type</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="bronsted_acid_base_role/">bronsted_acid_base_role</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="canonical_smiles_string/">canonical_smiles_string</a></td>
+<td>A deterministic SMILES string</td>
+</tr>
+<tr>
+<td><a href="carbbank_representation/">carbbank_representation</a></td>
+<td>The carbohydrate structure format used by the Complex Carbohydrate Structure ...</td>
+</tr>
+<tr>
+<td><a href="carbohydrate_representation/">carbohydrate_representation</a></td>
+<td>A line or graph notation that encodes the structure of a carbohydrate (glycan...</td>
+</tr>
+<tr>
+<td><a href="carbon_atom_count/">carbon_atom_count</a></td>
+<td>The total number of carbon atoms in a molecule (compare carbon_number, which ...</td>
+</tr>
+<tr>
+<td><a href="carbon_carbon_double_bond_count/">carbon_carbon_double_bond_count</a></td>
+<td>The number of non-aromatic carbon-carbon double bonds anywhere in a molecule ...</td>
+</tr>
+<tr>
+<td><a href="carbon_carbon_double_bond_number/">carbon_carbon_double_bond_number</a></td>
+<td>The number of carbon-carbon double bonds in the characteristic (e</td>
+</tr>
+<tr>
+<td><a href="carbon_carbon_triple_bond_count/">carbon_carbon_triple_bond_count</a></td>
+<td>The number of carbon-carbon triple bonds anywhere in a molecule</td>
+</tr>
+<tr>
+<td><a href="carbon_carbon_triple_bond_number/">carbon_carbon_triple_bond_number</a></td>
+<td>The number of carbon-carbon triple bonds in the characteristic (e</td>
+</tr>
+<tr>
+<td><a href="carbon_number/">carbon_number</a></td>
+<td>The number of carbon atoms in the characteristic (e</td>
+</tr>
+<tr>
+<td><a href="carbon_number_parity/">carbon_number_parity</a></td>
+<td>Whether a molecule has an even or odd number of carbon atoms in its character...</td>
+</tr>
+<tr>
+<td><a href="carboydrate_representation/">carboydrate_representation</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="charge/">charge</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="charge_agnostic_entity/">charge_agnostic_entity</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="chebi_formula/">chebi_formula</a></td>
+<td>A CHEBI formular combines aspects of molecular and generalized molecular form...</td>
+</tr>
+<tr>
+<td><a href="chemical_formula/">chemical_formula</a></td>
+<td>A generic grouping for molecular formulae and empirical formulae</td>
+</tr>
+<tr>
+<td><a href="chemical_isomer_of/">chemical_isomer_of</a></td>
+<td>a relationship that holds between two forms of a parent molecule with identic...</td>
+</tr>
+<tr>
+<td><a href="chemical_property/">chemical_property</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="chemical_representation/">chemical_representation</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="chemical_to_chemical_relationship/">chemical_to_chemical_relationship</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="chirality_agnostic_form/">chirality_agnostic_form</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="classification_examples/">classification_examples</a></td>
+<td>Positive and negative example molecules for a grouping class, each with the m...</td>
+</tr>
+<tr>
+<td><a href="classification_relationship/">classification_relationship</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="classified_by/">classified_by</a></td>
+<td>A subtype_of relationship holds between I and C if I is a specific entity of ...</td>
+</tr>
+<tr>
+<td><a href="classifies/">classifies</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="composed_of/">composed_of</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="concentration/">concentration</a></td>
+<td>The concentration of a component in a mixture</td>
+</tr>
+<tr>
+<td><a href="conjugate_acid_of/">conjugate_acid_of</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="conjugate_base_of/">conjugate_base_of</a></td>
+<td>connects the base form of an acid to an acid</td>
+</tr>
+<tr>
+<td><a href="coordination_number/">coordination_number</a></td>
+<td>The number of atoms bonded to the atom of interest</td>
+</tr>
+<tr>
+<td><a href="Count/">Count</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="counted_group/">counted_group</a></td>
+<td>The group (a MolecularComponentGroupingClass carrying a smarts_string, e</td>
+</tr>
+<tr>
+<td><a href="curly_smiles_string/">curly_smiles_string</a></td>
+<td>CurlySMILES is a chemical line notation which extends SMILES with annotations...</td>
+</tr>
+<tr>
+<td><a href="cxsmiles_string/">cxsmiles_string</a></td>
+<td>A ChemAxon Extended SMILES string that appends a feature block to a SMILES st...</td>
+</tr>
+<tr>
+<td><a href="decay_energy/">decay_energy</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="decay_mode/">decay_mode</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="decay_product/">decay_product</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="degree_of_polymerization/">degree_of_polymerization</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="derivative_of/">derivative_of</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="derived_from_organisms/">derived_from_organisms</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="description/">description</a></td>
+<td>A human-readable textual description of an entity</td>
+</tr>
+<tr>
+<td><a href="diastereoisomers_of/">diastereoisomers_of</a></td>
+<td>A stereoisomer non-mirror image non-identical stereoisomers</td>
+</tr>
+<tr>
+<td><a href="differentiae/">differentiae</a></td>
+<td>The differentiae that, conjoined with the genus, define a GroupingByGenusAndD...</td>
+</tr>
+<tr>
+<td><a href="direct_conjugatated_form_of/">direct_conjugatated_form_of</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="direction/">direction</a></td>
+<td>One of l-&gt;r, r-&gt;l, bidirectional, neutral</td>
+</tr>
+<tr>
+<td><a href="dl_configuration/">dl_configuration</a></td>
+<td>The D/L configurational assignment of a monosaccharide, determined by the con...</td>
+</tr>
+<tr>
+<td><a href="donor_position/">donor_position</a></td>
+<td>The carbon number of the anomeric carbon of the donor residue</td>
+</tr>
+<tr>
+<td><a href="effector/">effector</a></td>
+<td>The chemical entity (typically a metabolite) that exerts the regulatory effec...</td>
+</tr>
+<tr>
+<td><a href="electrical_potential_difference/">electrical_potential_difference</a></td>
+<td>Membrane potential across the compartment boundary, for transport reactions</td>
+</tr>
+<tr>
+<td><a href="electron_configuration/">electron_configuration</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="elemental_charge/">elemental_charge</a></td>
+<td>number of protons minus number of electrons</td>
+</tr>
+<tr>
+<td><a href="empirical_formula/">empirical_formula</a></td>
+<td>A chemical formula where numbers denote relative proportion of atoms</td>
+</tr>
+<tr>
+<td><a href="enantiomer_form_of/">enantiomer_form_of</a></td>
+<td>Example:  R-thalidomide is the enantiomer form of 2-(2,6-dioxopiperidin-3-yl)...</td>
+</tr>
+<tr>
+<td><a href="enantiomer_of/">enantiomer_of</a></td>
+<td>a stereoisomer relationship where the two forms are mirror images of one anot...</td>
+</tr>
+<tr>
+<td><a href="energy_level/">energy_level</a></td>
+<td>e</td>
+</tr>
+<tr>
+<td><a href="entities/">entities</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="epimer_of/">epimer_of</a></td>
+<td>A diastereoisomer of relationship in which the isomers differ at only one ste...</td>
+</tr>
+<tr>
+<td><a href="estimation_method/">estimation_method</a></td>
+<td>How the value was arrived at</td>
+</tr>
+<tr>
+<td><a href="example_entity/">example_entity</a></td>
+<td>The identifier (e</td>
+</tr>
+<tr>
+<td><a href="expected_member/">expected_member</a></td>
+<td>Whether the example molecule is a member of the grouping class (true for a po...</td>
+</tr>
+<tr>
+<td><a href="extended_smiles_string/">extended_smiles_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="formal_charge/">formal_charge</a></td>
+<td>The charge remaining on an atom when all ligands are removed homolytically</td>
+</tr>
+<tr>
+<td><a href="functional_isomer_of/">functional_isomer_of</a></td>
+<td>structural isomers that have the same molecular formula (that is, the same nu...</td>
+</tr>
+<tr>
+<td><a href="generalized_empirical_formula/">generalized_empirical_formula</a></td>
+<td>A variant of an empirical formula where numbers are replaced by generic ns; e</td>
+</tr>
+<tr>
+<td><a href="genus/">genus</a></td>
+<td>The genus (parent class) of a genus-differentia grouping definition</td>
+</tr>
+<tr>
+<td><a href="glycoct_condensed/">glycoct_condensed</a></td>
+<td>This is a multiline format used by GlycomeDB, among others, and uses a graph ...</td>
+</tr>
+<tr>
+<td><a href="glycominds_linearcode_representation/">glycominds_linearcode_representation</a></td>
+<td>A linear notation proposed by GlycoMinds, Ltd</td>
+</tr>
+<tr>
+<td><a href="half_life/">half_life</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="hard_or_soft/">hard_or_soft</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_acid_form/">has_acid_form</a></td>
+<td>connects a base to the acid form</td>
+</tr>
+<tr>
+<td><a href="has_allosteric_regulation/">has_allosteric_regulation</a></td>
+<td>Allosteric activation or inhibition of an enzyme catalyzing this reaction</td>
+</tr>
+<tr>
+<td><a href="has_anionic_component/">has_anionic_component</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_atom_occurrences/">has_atom_occurrences</a></td>
+<td>An individuated atom in the context of a chemical structure</td>
+</tr>
+<tr>
+<td><a href="has_atoms/">has_atoms</a></td>
+<td>Relation between a molecule and the atoms it contains</td>
+</tr>
+<tr>
+<td><a href="has_bonding_structure/">has_bonding_structure</a></td>
+<td>The pattern in which the atoms are bonded; e</td>
+</tr>
+<tr>
+<td><a href="has_bonds/">has_bonds</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_cationic_component/">has_cationic_component</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_charge_state/">has_charge_state</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_chemical_role/">has_chemical_role</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_competitive_inhibition/">has_competitive_inhibition</a></td>
+<td>Competitive inhibition of an enzyme catalyzing this reaction</td>
+</tr>
+<tr>
+<td><a href="has_cyclic_structure/">has_cyclic_structure</a></td>
+<td>true if the molecule possesses a cycle in the atom connectivity graph</td>
+</tr>
+<tr>
+<td><a href="has_derivative/">has_derivative</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_different_charge_state_from/">has_different_charge_state_from</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_element/">has_element</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_glycosidic_linkages/">has_glycosidic_linkages</a></td>
+<td>Relates a glycan to the glycosidic linkages connecting its monosaccharide res...</td>
+</tr>
+<tr>
+<td><a href="has_group/">has_group</a></td>
+<td>Relation between a molecule and the groups it contains</td>
+</tr>
+<tr>
+<td><a href="has_higher_charge_from/">has_higher_charge_from</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_ingredient_role/">has_ingredient_role</a></td>
+<td>The role that an ingredient plays in a mixture</td>
+</tr>
+<tr>
+<td><a href="has_ionic_component/">has_ionic_component</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_left_enantiomer/">has_left_enantiomer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_lower_charge_from/">has_lower_charge_from</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_major_microspecies_at_pH7_3/">has_major_microspecies_at_pH7_3</a></td>
+<td>Links different variants of the same chemical in different protonation states...</td>
+</tr>
+<tr>
+<td><a href="has_minchi_representation/">has_minchi_representation</a></td>
+<td>Proposed new Mixtures InChI</td>
+</tr>
+<tr>
+<td><a href="has_mixfile_location/">has_mixfile_location</a></td>
+<td>Location of a MixFile representing a chemical mixture</td>
+</tr>
+<tr>
+<td><a href="has_molfile_location/">has_molfile_location</a></td>
+<td>Location of a MolFile representing a chemical structure</td>
+</tr>
+<tr>
+<td><a href="has_monosaccharide_residues/">has_monosaccharide_residues</a></td>
+<td>Relates a glycan to the monosaccharide residues that constitute it</td>
+</tr>
+<tr>
+<td><a href="has_morphological_category/">has_morphological_category</a></td>
+<td>e</td>
+</tr>
+<tr>
+<td><a href="has_nuclear_parts/">has_nuclear_parts</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_parent_acid/">has_parent_acid</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_parent_alcohol/">has_parent_alcohol</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_part/">has_part</a></td>
+<td>basic parthood relations</td>
+</tr>
+<tr>
+<td><a href="has_physiologically_stable_form/">has_physiologically_stable_form</a></td>
+<td>Different term for the concept of a major microspecies at pH 7</td>
+</tr>
+<tr>
+<td><a href="has_polymer_repeat_units/">has_polymer_repeat_units</a></td>
+<td>Relation between a polymer and all instances of a repeated polymeric unit</td>
+</tr>
+<tr>
+<td><a href="has_proportional_parts/">has_proportional_parts</a></td>
+<td>Relationship between a complex mixture and its parts</td>
+</tr>
+<tr>
+<td><a href="has_rauxinfo_representation/">has_rauxinfo_representation</a></td>
+<td>Auxhiliary information on top of a RInChi</td>
+</tr>
+<tr>
+<td><a href="has_reaction_representation/">has_reaction_representation</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_reaction_smarts_representation/">has_reaction_smarts_representation</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_reaction_smiles_representation/">has_reaction_smiles_representation</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_reducing_end/">has_reducing_end</a></td>
+<td>The monosaccharide residue of a glycan whose anomeric carbon is not involved ...</td>
+</tr>
+<tr>
+<td><a href="has_repeat_unit/">has_repeat_unit</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_right_enantiomer/">has_right_enantiomer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_rinchi_representation/">has_rinchi_representation</a></td>
+<td>Proposed Reactions InChI</td>
+</tr>
+<tr>
+<td><a href="has_role/">has_role</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_sequence_representation/">has_sequence_representation</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_smirks_representation/">has_smirks_representation</a></td>
+<td>A reaction transform language that is a superset of reaction SMILES and a sub...</td>
+</tr>
+<tr>
+<td><a href="has_stereocenter/">has_stereocenter</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_submolecules/">has_submolecules</a></td>
+<td>Relation between a molecule and the molecules it is made from</td>
+</tr>
+<tr>
+<td><a href="has_subtype/">has_subtype</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="has_thermodynamic_estimate/">has_thermodynamic_estimate</a></td>
+<td>Links a reaction to a measured or estimated thermodynamic quantity together w...</td>
+</tr>
+<tr>
+<td><a href="hashed_chemical_formula/">hashed_chemical_formula</a></td>
+<td>A hashed version of a chemical formula</td>
+</tr>
+<tr>
+<td><a href="heteroatom_count/">heteroatom_count</a></td>
+<td>The number of atoms in a molecule other than carbon and hydrogen</td>
+</tr>
+<tr>
+<td><a href="id/">id</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="in_periodic_table_block/">in_periodic_table_block</a></td>
+<td>A block of the periodic table is a set of elements unified by the orbitals th...</td>
+</tr>
+<tr>
+<td><a href="in_periodic_table_group/">in_periodic_table_group</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi2d_key_string/">inchi2d_key_string</a></td>
+<td>A hashed representation of an InChi2D string</td>
+</tr>
+<tr>
+<td><a href="inchi2d_string/">inchi2d_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_atom_connections_sublayer/">inchi_atom_connections_sublayer</a></td>
+<td>The atoms in the chemical formula (except for hydrogens) are numbered in sequ...</td>
+</tr>
+<tr>
+<td><a href="inchi_charge_sublayer/">inchi_charge_sublayer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_chemical_sublayer/">inchi_chemical_sublayer</a></td>
+<td>The part of an InChI string that represents the chemical formula, occurring a...</td>
+</tr>
+<tr>
+<td><a href="inchi_component/">inchi_component</a></td>
+<td>A part of an InChI object</td>
+</tr>
+<tr>
+<td><a href="inchi_fixed_H_layer/">inchi_fixed_H_layer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_hydrogen_connections_sublayer/">inchi_hydrogen_connections_sublayer</a></td>
+<td>Describes how many hydrogen atoms are connected to each of the other atoms</td>
+</tr>
+<tr>
+<td><a href="inchi_isotopic_layer/">inchi_isotopic_layer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_key_string/">inchi_key_string</a></td>
+<td>A hashed representation of an InChi string</td>
+</tr>
+<tr>
+<td><a href="inchi_proton_sublayer/">inchi_proton_sublayer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_reconnected_layer/">inchi_reconnected_layer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_stereochemical_double_bond_sublayer/">inchi_stereochemical_double_bond_sublayer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_stereochemical_type_sublayer/">inchi_stereochemical_type_sublayer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_string/">inchi_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_sublayer/">inchi_sublayer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_sublayer_in_main_layer/">inchi_sublayer_in_main_layer</a></td>
+<td>The main layer consists of chemical formula, atom connections, and hydrogen a...</td>
+</tr>
+<tr>
+<td><a href="inchi_tetrahedral_stereochemical_sublayer/">inchi_tetrahedral_stereochemical_sublayer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inchi_version_string/">inchi_version_string</a></td>
+<td>The first part of the inchi_string, after 'InChI='</td>
+</tr>
+<tr>
+<td><a href="information_property/">information_property</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="inhibition_constant/">inhibition_constant</a></td>
+<td>the dissociation constant of the enzyme-inhibitor complex; the inhibitor conc...</td>
+</tr>
+<tr>
+<td><a href="intersection_of_classes/">intersection_of_classes</a></td>
+<td>The grouping classes whose common members form a GroupingByIntersection</td>
+</tr>
+<tr>
+<td><a href="ionic_strength/">ionic_strength</a></td>
+<td>Ionic strength at which this estimate holds</td>
+</tr>
+<tr>
+<td><a href="is_balanced/">is_balanced</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="is_branched/">is_branched</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="is_diastereoselective/">is_diastereoselective</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="is_fully_characterized/">is_fully_characterized</a></td>
+<td>False if includes R-groups</td>
+</tr>
+<tr>
+<td><a href="is_n_glycosidic/">is_n_glycosidic</a></td>
+<td>True where the linkage is to a nitrogen atom rather than to an oxygen atom, a...</td>
+</tr>
+<tr>
+<td><a href="is_organic/">is_organic</a></td>
+<td>An organic molecule is a molecule composed of organic atoms (at least carbon,...</td>
+</tr>
+<tr>
+<td><a href="is_radical/">is_radical</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="is_stereo/">is_stereo</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="is_substitutent_group_from/">is_substitutent_group_from</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="is_transport/">is_transport</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="isobar_of/">isobar_of</a></td>
+<td>equal mass number (Z1 + N1 = Z2 + N2)</td>
+</tr>
+<tr>
+<td><a href="isodiapher_of/">isodiapher_of</a></td>
+<td>equal neutron excess (N1 - Z1 = N2 - Z2)</td>
+</tr>
+<tr>
+<td><a href="isomeric_smiles_string/">isomeric_smiles_string</a></td>
+<td>A SMILES string that distinguishes between isomeric forms</td>
+</tr>
+<tr>
+<td><a href="isotone_of/">isotone_of</a></td>
+<td>relationship that holds between two isotones, always holds if the isotones ha...</td>
+</tr>
+<tr>
+<td><a href="isotope_of/">isotope_of</a></td>
+<td>relationship that holds between two isotopes, always holds if the isotopes ha...</td>
+</tr>
+<tr>
+<td><a href="isotopologue_of/">isotopologue_of</a></td>
+<td>a relationship that holds between two forms of a parent molecule with identic...</td>
+</tr>
+<tr>
+<td><a href="isotopomer_of/">isotopomer_of</a></td>
+<td>isomers which differ by isotopic substitution, and which have the same number...</td>
+</tr>
+<tr>
+<td><a href="iupac_condensed_representation/">iupac_condensed_representation</a></td>
+<td>The condensed form of the IUPAC nomenclature for carbohydrates, in which each...</td>
+</tr>
+<tr>
+<td><a href="IUPAC_name/">IUPAC_name</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="kcat/">kcat</a></td>
+<td>The maximum number of substrate molecules converted to product per enzyme mol...</td>
+</tr>
+<tr>
+<td><a href="kegg_chemical_function_representation/">kegg_chemical_function_representation</a></td>
+<td>A multiline format used by the KEGG GLYCAN database and represents glycans as...</td>
+</tr>
+<tr>
+<td><a href="known_definition_disagreement/">known_definition_disagreement</a></td>
+<td>True when the grouping definition is known to give the opposite verdict to ex...</td>
+</tr>
+<tr>
+<td><a href="left_molecule/">left_molecule</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="left_participants/">left_participants</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="linucs_representation/">linucs_representation</a></td>
+<td>A unique linear notation proposed and used by GLYCOSCIENCES</td>
+</tr>
+<tr>
+<td><a href="logP6_partition_coefficient/">logP6_partition_coefficient</a></td>
+<td>logP partition coefficient calculated from 2D structure using contributions f...</td>
+</tr>
+<tr>
+<td><a href="long_rinchi_key_string/">long_rinchi_key_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="lychi_string/">lychi_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="major_microspecies_at_pH7_3_of/">major_microspecies_at_pH7_3_of</a></td>
+<td>The subject of this link is the most common protonation state for this chemic...</td>
+</tr>
+<tr>
+<td><a href="markush_string/">markush_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="mass/">mass</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="max_value/">max_value</a></td>
+<td>The inclusive upper bound of a range-restriction grouping</td>
+</tr>
+<tr>
+<td><a href="maximum_percentage/">maximum_percentage</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="melting_point_in_celcius/">melting_point_in_celcius</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="michaelis_constant/">michaelis_constant</a></td>
+<td>the substrate concentration at which the reaction rate is half of its maximum...</td>
+</tr>
+<tr>
+<td><a href="min_value/">min_value</a></td>
+<td>The inclusive lower bound of a range-restriction grouping</td>
+</tr>
+<tr>
+<td><a href="minimal_percentage/">minimal_percentage</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="mode_of_formation/">mode_of_formation</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="modification_type/">modification_type</a></td>
+<td>Whether the allosteric effector activates or inhibits the enzyme</td>
+</tr>
+<tr>
+<td><a href="molar_cohesive_energy/">molar_cohesive_energy</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="molar_refractivity/">molar_refractivity</a></td>
+<td>Molar refractivity calculated from 2D structure using contributions from pre-...</td>
+</tr>
+<tr>
+<td><a href="molar_value/">molar_value</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="molecular_charge/">molecular_charge</a></td>
+<td>The electric charge of a molecule, typically expressed as multiples of the el...</td>
+</tr>
+<tr>
+<td><a href="molecular_electronic_absorption_spectroscopy/">molecular_electronic_absorption_spectroscopy</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="molecular_electronic_spectroscopy/">molecular_electronic_spectroscopy</a></td>
+<td>A molecular property describing absorption or emission of electromagnetic rad...</td>
+</tr>
+<tr>
+<td><a href="molecular_formula/">molecular_formula</a></td>
+<td>A chemical formula where numbers denote atom count</td>
+</tr>
+<tr>
+<td><a href="molecular_heat_capacity/">molecular_heat_capacity</a></td>
+<td>The amount of heat required to raise the temperature of one mole of a molecul...</td>
+</tr>
+<tr>
+<td><a href="molecular_hydration/">molecular_hydration</a></td>
+<td>The number of water molecules associated with or bound to a molecule</td>
+</tr>
+<tr>
+<td><a href="molecular_mass/">molecular_mass</a></td>
+<td>The sum of the relative atomic masses of the constituent atoms of a molecule</td>
+</tr>
+<tr>
+<td><a href="molecular_property/">molecular_property</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="molecular_replacement/">molecular_replacement</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="molecular_shape/">molecular_shape</a></td>
+<td>The geometric configuration or three-dimensional arrangement of atoms within ...</td>
+</tr>
+<tr>
+<td><a href="molecular_size/">molecular_size</a></td>
+<td>A property reflecting the spatial dimensions or volume occupied by a molecule</td>
+</tr>
+<tr>
+<td><a href="molecular_spectroscopy/">molecular_spectroscopy</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="molecular_spectroscopy_by_energy_state/">molecular_spectroscopy_by_energy_state</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="molecular_structure/">molecular_structure</a></td>
+<td>The specific arrangement of atoms in a molecule, usually represented by chemi...</td>
+</tr>
+<tr>
+<td><a href="monoisotopic_mass/">monoisotopic_mass</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="name/">name</a></td>
+<td>name of chemical entity</td>
+</tr>
+<tr>
+<td><a href="neutron_excess/">neutron_excess</a></td>
+<td>neutron number minus proton number</td>
+</tr>
+<tr>
+<td><a href="neutron_number/">neutron_number</a></td>
+<td>number of neutrons in an atom</td>
+</tr>
+<tr>
+<td><a href="next_in_homologous_series_from/">next_in_homologous_series_from</a></td>
+<td>Next in a sequence of compounds with the same functional group and similar ch...</td>
+</tr>
+<tr>
+<td><a href="nuclear_isomer_of/">nuclear_isomer_of</a></td>
+<td>relationship that holds between two nuclear isomers, always holds if the isom...</td>
+</tr>
+<tr>
+<td><a href="nucleon_number/">nucleon_number</a></td>
+<td>number of nucleons in an atom</td>
+</tr>
+<tr>
+<td><a href="number_of_aromatic_rings/">number_of_aromatic_rings</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="number_of_heavy_atoms/">number_of_heavy_atoms</a></td>
+<td>number of of non-hydrogen atoms</td>
+</tr>
+<tr>
+<td><a href="number_of_hydrogen_bond_acceptors/">number_of_hydrogen_bond_acceptors</a></td>
+<td>number of hydrogen bond acceptors corresponding to sum of nitrogen atoms with...</td>
+</tr>
+<tr>
+<td><a href="number_of_hydrogen_bond_donors/">number_of_hydrogen_bond_donors</a></td>
+<td>number of hydrogen bond donors corresponding to sum of nitrogen and oxygen at...</td>
+</tr>
+<tr>
+<td><a href="number_of_rings/">number_of_rings</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="number_of_rotatable_bonds/">number_of_rotatable_bonds</a></td>
+<td>number of rotatable bonds corresponds to single bonds excluding following typ...</td>
+</tr>
+<tr>
+<td><a href="object/">object</a></td>
+<td>The acceptor residue, which contributes the hydroxyl or other group to the li...</td>
+</tr>
+<tr>
+<td><a href="object_atom_occurrence/">object_atom_occurrence</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="occurrence_of/">occurrence_of</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="on_property/">on_property</a></td>
+<td>The data property that a differentia restriction quantifies over (e</td>
+</tr>
+<tr>
+<td><a href="optical_configuration/">optical_configuration</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="owl_subclass_of/">owl_subclass_of</a></td>
+<td>Holds between C and P if C owl:subClassOf P</td>
+</tr>
+<tr>
+<td><a href="oxidation_number/">oxidation_number</a></td>
+<td>The charge remaining on an atom when all ligands are removed heterolytically ...</td>
+</tr>
+<tr>
+<td><a href="p_h/">p_h</a></td>
+<td>The pH at which this estimate holds</td>
+</tr>
+<tr>
+<td><a href="p_mg/">p_mg</a></td>
+<td>The negative logarithm of the free magnesium ion activity</td>
+</tr>
+<tr>
+<td><a href="participant/">participant</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ph/">ph</a></td>
+<td>The pH value of a mixture or solution</td>
+</tr>
+<tr>
+<td><a href="pka_ionic_strength/">pka_ionic_strength</a></td>
+<td>Ionic strength of solution in mol/L at which pKa was measured</td>
+</tr>
+<tr>
+<td><a href="pka_ionization_constant/">pka_ionization_constant</a></td>
+<td>The negative logarithm of the acid dissociation constant (Ka) for ionizable g...</td>
+</tr>
+<tr>
+<td><a href="pka_pressure/">pka_pressure</a></td>
+<td>Pressure in atmospheres at which pKa was measured</td>
+</tr>
+<tr>
+<td><a href="pka_solvent/">pka_solvent</a></td>
+<td>Solvent system for pKa measurement</td>
+</tr>
+<tr>
+<td><a href="pka_temperature/">pka_temperature</a></td>
+<td>Temperature in Celsius at which pKa was measured</td>
+</tr>
+<tr>
+<td><a href="polymer_architecture_type/">polymer_architecture_type</a></td>
+<td>morphological structure of a polymer</td>
+</tr>
+<tr>
+<td><a href="polymer_of/">polymer_of</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="position_isomer_of/">position_isomer_of</a></td>
+<td>a functional group or other substituent changes position on a parent structur...</td>
+</tr>
+<tr>
+<td><a href="property_of_atom/">property_of_atom</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="quantity_type/">quantity_type</a></td>
+<td>Which thermodynamic quantity this estimate reports</td>
+</tr>
+<tr>
+<td><a href="reaction_center/">reaction_center</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="reaction_has_bidirectional_form/">reaction_has_bidirectional_form</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="reaction_mechanism/">reaction_mechanism</a></td>
+<td>The kinetic rate law (mechanism) used to model the rate of the reaction, e</td>
+</tr>
+<tr>
+<td><a href="reaction_rate/">reaction_rate</a></td>
+<td>the overall speed of a reaction, typically measured in concentration change p...</td>
+</tr>
+<tr>
+<td><a href="reaction_rate_coefficient/">reaction_rate_coefficient</a></td>
+<td>a proportionality constant that relates the reaction rate to reactant concent...</td>
+</tr>
+<tr>
+<td><a href="reaction_type/">reaction_type</a></td>
+<td>Classification of the chemical reaction based on mechanistic and functional c...</td>
+</tr>
+<tr>
+<td><a href="regulated_enzyme/">regulated_enzyme</a></td>
+<td>Optional identifier or label of the specific enzyme (isoform) that is regulat...</td>
+</tr>
+<tr>
+<td><a href="relative_configuration/">relative_configuration</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="repetition_of/">repetition_of</a></td>
+<td>the macromolecule that is repeated</td>
+</tr>
+<tr>
+<td><a href="residue_of/">residue_of</a></td>
+<td>Relates a monosaccharide residue, as it occurs within a glycan, to the free m...</td>
+</tr>
+<tr>
+<td><a href="right_molecule/">right_molecule</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="right_participants/">right_participants</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="rinchi_key_string/">rinchi_key_string</a></td>
+<td>A hashed representation of a RInChi string</td>
+</tr>
+<tr>
+<td><a href="ring_count/">ring_count</a></td>
+<td>The number of rings in the smallest set of smallest rings of a molecule</td>
+</tr>
+<tr>
+<td><a href="ring_form/">ring_form</a></td>
+<td>The size of the cyclic hemiacetal ring adopted by a monosaccharide, or the ab...</td>
+</tr>
+<tr>
+<td><a href="role_type/">role_type</a></td>
+<td>The type of ingredient role</td>
+</tr>
+<tr>
+<td><a href="score/">score</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="selfies_string/">selfies_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="short_rinchi_key_string/">short_rinchi_key_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="skeletal_isomer_of/">skeletal_isomer_of</a></td>
+<td>components of the (usually carbon) skeleton are distinctly re-ordered to crea...</td>
+</tr>
+<tr>
+<td><a href="smarts_string/">smarts_string</a></td>
+<td>a molecular pattern matching language, related to the popular SMILES molecula...</td>
+</tr>
+<tr>
+<td><a href="smiles_string/">smiles_string</a></td>
+<td>A string encoding of a molecular graph, no chiral or isotopic information</td>
+</tr>
+<tr>
+<td><a href="source/">source</a></td>
+<td>The tool, database or publication the estimate came from, including a version...</td>
+</tr>
+<tr>
+<td><a href="source_element/">source_element</a></td>
+<td>The element that is provided by an element source role</td>
+</tr>
+<tr>
+<td><a href="standard_atomic_weight/">standard_atomic_weight</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="standard_error/">standard_error</a></td>
+<td>One standard deviation of the estimate, in the same unit as value</td>
+</tr>
+<tr>
+<td><a href="stereoisomer_of/">stereoisomer_of</a></td>
+<td>a relationship that holds between two forms of the 'same' molecule with ident...</td>
+</tr>
+<tr>
+<td><a href="stoichiometry/">stoichiometry</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="structural_isomer_of/">structural_isomer_of</a></td>
+<td>a relationship that holds between two forms of the 'same' molecule with ident...</td>
+</tr>
+<tr>
+<td><a href="subatomic_particle_count/">subatomic_particle_count</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="subatomic_particle_type/">subatomic_particle_type</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="subject/">subject</a></td>
+<td>The donor residue, which contributes its anomeric carbon to the linkage</td>
+</tr>
+<tr>
+<td><a href="subject_atom_occurrence/">subject_atom_occurrence</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="subtype_of/">subtype_of</a></td>
+<td>A subtype_of relationship holds between C and P if C is a more specialized fo...</td>
+</tr>
+<tr>
+<td><a href="symbol/">symbol</a></td>
+<td>short symbol for chemical entity, e</td>
+</tr>
+<tr>
+<td><a href="tautomer_of/">tautomer_of</a></td>
+<td>structural isomers (constitutional isomers) of chemical compounds that readil...</td>
+</tr>
+<tr>
+<td><a href="temperature/">temperature</a></td>
+<td>Temperature at which this estimate holds</td>
+</tr>
+<tr>
+<td><a href="thermophysical_property/">thermophysical_property</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="topological_polar_surface_area/">topological_polar_surface_area</a></td>
+<td>Topological Polar Surface Area corresponding to nitrogen and oxygen atoms cal...</td>
+</tr>
+<tr>
+<td><a href="torsional_angle/">torsional_angle</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="transitive_conjugatated_form_of/">transitive_conjugatated_form_of</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="tucan_string/">tucan_string</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="type/">type</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="union_of_classes/">union_of_classes</a></td>
+<td>The grouping classes whose combined members form a GroupingByUnion</td>
+</tr>
+<tr>
+<td><a href="unit/">unit</a></td>
+<td>The unit of concentration</td>
+</tr>
+<tr>
+<td><a href="unresolved_participants/">unresolved_participants</a></td>
+<td>Reaction participants that could not be resolved to a structure, and so contr...</td>
+</tr>
+<tr>
+<td><a href="upstream_finding/">upstream_finding</a></td>
+<td>The finding (in src/data/findings/) that records the upstream error behind a ...</td>
+</tr>
+<tr>
+<td><a href="valence/">valence</a></td>
+<td>the number of electrons that an atom uses in bonding [https://doi</td>
+</tr>
+<tr>
+<td><a href="value/">value</a></td>
+<td>The literal value that a property-value grouping requires members to have for...</td>
+</tr>
+<tr>
+<td><a href="value_datatype/">value_datatype</a></td>
+<td>The XSD datatype CURIE (e</td>
+</tr>
+<tr>
+<td><a href="van_der_waals_molecular_volume/">van_der_waals_molecular_volume</a></td>
+<td>van der Waals molecular volume calculated from 2D structure using atomic radi...</td>
+</tr>
+<tr>
+<td><a href="variant_reaction_of/">variant_reaction_of</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="water_solubility/">water_solubility</a></td>
+<td>The maximum amount of a substance that can dissolve in water at 25°C, express...</td>
+</tr>
+<tr>
+<td><a href="wurcs_representation/">wurcs_representation</a></td>
+<td>A linear notation that encodes a glycan as a count of unique residues, residu...</td>
+</tr>
+<tr>
+<td><a href="zwitterion_of/">zwitterion_of</a></td>
+<td>Connects a zwitterionic tautomer (net charge zero, carrying both positive and...</td>
 </tr>
 </tbody>
 </table>
@@ -1082,20 +2828,96 @@ This schema is maintained by hand and is separate from chemrof.yaml; nothing in 
 </thead>
 <tbody>
 <tr>
-<td><a href="ConfidenceEnum/">ConfidenceEnum</a></td>
-<td>How firmly a finding is established (from ai-gene-review)</td>
+<td><a href="AnomericConfigurationEnum/">AnomericConfigurationEnum</a></td>
+<td>The configuration at the anomeric centre of a cyclic monosaccharide, assigned...</td>
 </tr>
 <tr>
-<td><a href="LocalAdoptionEnum/">LocalAdoptionEnum</a></td>
-<td>What ChEMROF does about a finding (after DisMech's adoption status)</td>
+<td><a href="BondTypeEnum/">BondTypeEnum</a></td>
+<td></td>
 </tr>
 <tr>
-<td><a href="ReportStatusEnum/">ReportStatusEnum</a></td>
-<td>Progress of the upstream report (from ai-gene-review)</td>
+<td><a href="BronstedAcidBaseRoleEnum/">BronstedAcidBaseRoleEnum</a></td>
+<td></td>
 </tr>
 <tr>
-<td><a href="RequestedChangeEnum/">RequestedChangeEnum</a></td>
-<td>The change a finding asks the resource to make (from ai-gene-review)</td>
+<td><a href="CarbonNumberParityEnum/">CarbonNumberParityEnum</a></td>
+<td>Whether a count of carbon atoms is even or odd</td>
+</tr>
+<tr>
+<td><a href="ClassificationLevelEnum/">ClassificationLevelEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ConcentrationUnitEnum/">ConcentrationUnitEnum</a></td>
+<td>Units for expressing concentration of a substance</td>
+</tr>
+<tr>
+<td><a href="DLConfigurationEnum/">DLConfigurationEnum</a></td>
+<td>The D/L configurational assignment of a sugar or amino acid, made by referenc...</td>
+</tr>
+<tr>
+<td><a href="ElementFamilyEnum/">ElementFamilyEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ElementMetallicClassification/">ElementMetallicClassification</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="EnzymeModificationTypeEnum/">EnzymeModificationTypeEnum</a></td>
+<td>The direction of effect a regulator has on enzyme activity</td>
+</tr>
+<tr>
+<td><a href="HardOrSoftEnum/">HardOrSoftEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="IngredientRoleEnum/">IngredientRoleEnum</a></td>
+<td>DEPRECATED - use IngredientRole class hierarchy instead for richer modeling</td>
+</tr>
+<tr>
+<td><a href="IngredientRoleTypeEnum/">IngredientRoleTypeEnum</a></td>
+<td>Types of roles that ingredients can play in a mixture</td>
+</tr>
+<tr>
+<td><a href="MoleculeClassificationEnum/">MoleculeClassificationEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="MonosaccharideRingFormEnum/">MonosaccharideRingFormEnum</a></td>
+<td>The size of the cyclic hemiacetal or hemiketal ring adopted by a monosacchari...</td>
+</tr>
+<tr>
+<td><a href="NanostructureMorphologyEnum/">NanostructureMorphologyEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="PeriodicTableBlockEnum/">PeriodicTableBlockEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ReactionMechanismEnum/">ReactionMechanismEnum</a></td>
+<td>The kinetic rate law (mechanism) used to model how a reaction's rate depends ...</td>
+</tr>
+<tr>
+<td><a href="ReactionTypeEnum/">ReactionTypeEnum</a></td>
+<td>Classification of chemical reactions based on mechanistic and functional cate...</td>
+</tr>
+<tr>
+<td><a href="SubatomicParticleEnum/">SubatomicParticleEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ThermodynamicEstimationMethodEnum/">ThermodynamicEstimationMethodEnum</a></td>
+<td>How a thermodynamic quantity was determined</td>
+</tr>
+<tr>
+<td><a href="ThermodynamicQuantityTypeEnum/">ThermodynamicQuantityTypeEnum</a></td>
+<td>Thermodynamic quantities that can be reported for a reaction</td>
+</tr>
+<tr>
+<td><a href="ThermodynamicUnitEnum/">ThermodynamicUnitEnum</a></td>
+<td>Units for expressing molar energies and electrical potentials in thermodynami...</td>
 </tr>
 </tbody>
 </table>
@@ -1109,8 +2931,20 @@ This schema is maintained by hand and is separate from chemrof.yaml; nothing in 
 </thead>
 <tbody>
 <tr>
+<td><a href="AminoAcidSequenceString/">AminoAcidSequenceString</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="Boolean/">Boolean</a></td>
 <td>A binary (true or false) value</td>
+</tr>
+<tr>
+<td><a href="ChemicalEncoding/">ChemicalEncoding</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Count/">Count</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="Curie/">Curie</a></td>
@@ -1133,8 +2967,16 @@ This schema is maintained by hand and is separate from chemrof.yaml; nothing in 
 <td>A real number with arbitrary precision that conforms to the xsd:decimal speci...</td>
 </tr>
 <tr>
+<td><a href="DNASequenceString/">DNASequenceString</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="Double/">Double</a></td>
 <td>A real number that conforms to the xsd:double specification</td>
+</tr>
+<tr>
+<td><a href="FileLocation/">FileLocation</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="Float/">Float</a></td>
@@ -1161,8 +3003,20 @@ This schema is maintained by hand and is separate from chemrof.yaml; nothing in 
 <td>A URI, CURIE or BNODE that represents a node in a model</td>
 </tr>
 <tr>
+<td><a href="NumberOfYears/">NumberOfYears</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="Objectidentifier/">Objectidentifier</a></td>
 <td>A URI or CURIE that represents an object in the model</td>
+</tr>
+<tr>
+<td><a href="PeriodicTableGroup/">PeriodicTableGroup</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="SequenceString/">SequenceString</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="Sparqlpath/">Sparqlpath</a></td>
