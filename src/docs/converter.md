@@ -152,11 +152,23 @@ and a PubChem CID cross-reference.
 
 | Name | Status | What it does |
 |------|--------|-------------|
-| `pubchem` | Working | Looks up the compound in PubChem by InChIKey. Fills `name` (IUPAC preferred) and `pubchem_cid`. |
-| `chemont` | Working | Looks up the compound in a local ChemOnt/ClassyFire store by InChIKey. Fills `classified_by` with the ordered ChemOnt path. |
-| `openclatura` | Working | Derives a systematic IUPAC name locally from the structure (no network) via [openclatura](https://github.com/lamalab-org/openclatura). Fills `IUPAC_name`. Requires the optional dependency (`pip install 'chemrof[openclatura]'`). |
-| `chebi` | Working (atoms) | Resolves atoms, monoatomic ions and isotopes to their CHEBI class, offline. Replaces `id` with the CHEBI id and sets `name`. Other entities are left unchanged. |
-| `wikidata` | Stub | Will resolve Wikidata QIDs via SPARQL. |
+| `pubchem` | Working (network) | Looks up the compound in PubChem by InChIKey. Sets `pubchem_cid`, and sets both `IUPAC_name` and `name` to PubChem's preferred IUPAC name, **overwriting** any `name` already present (including a name given in a seed file or set by an earlier enricher). Compounds not in PubChem are left unchanged. |
+| `chemont` | Working (local store) | Looks up the compound by InChIKey in a local ChemOnt/ClassyFire store built with `chemrof prepare-chemont-from-zenodo`. Fills `classified_by` with the ordered ChemOnt path. Compounds not in the release get nothing. |
+| `chebi` | Working for atoms only | Resolves atoms, monoatomic ions and isotopes to their CHEBI class, offline, from a bundled table. Replaces `id` with the CHEBI ID and sets `name`. Molecules are left unchanged: resolving them would need a live ChEBI or OLS lookup, which is not implemented. |
+| `openclatura` | Working (optional extra) | Derives a systematic IUPAC name locally via [openclatura](https://github.com/lamalab-org/openclatura). Fills `IUPAC_name` if empty, and `name` if it is still a placeholder. Needs the `openclatura` extra and Python 3.11 or later. |
+| `orthonym` | Working (optional extra) | Derives a verified Preferred IUPAC Name locally via [Orthonym](https://github.com/Steinbeck-Lab/Orthonym). Same filling rules as `openclatura`. Needs the `orthonym` extra and a Java runtime. |
+| `nispo` | Working (optional extra) | Derives an IUPAC name locally via [NISPO](https://github.com/oxpig/nispo). Widest coverage, longest names. Same filling rules as `openclatura`. Needs the `nispo` extra. |
+| `wikidata` | Stub | Registered so it can be named, but does nothing yet: it returns the entity unchanged. Planned: resolve Wikidata QIDs by InChIKey via SPARQL. |
+
+Order matters. Enrichers run left to right, and the local namers only fill
+empty slots, so `--enrichers pubchem,openclatura` keeps PubChem's name where
+there is one, while `--enrichers openclatura,pubchem` lets PubChem overwrite
+the local name. The `chebi` enricher changes `id`; when it runs on several
+linked entities (a salt and its ions), the CLI rewrites the references to the
+old IDs afterwards.
+
+Install an optional extra in a checkout with, for example,
+`uv sync --extra openclatura`.
 
 Multiple enrichers run in sequence:
 
@@ -171,7 +183,7 @@ structure, with no network lookup, so it also names compounds that are not in
 any database. Install the optional dependency first:
 
 ```bash
-pip install 'chemrof[openclatura]'
+uv sync --extra openclatura
 ```
 
 Then request it like any other enricher:
@@ -222,7 +234,7 @@ default is to put the higher-quality namers first and the widest-coverage one
 last:
 
 ```bash
-pip install 'chemrof[orthonym,openclatura,nispo]'
+uv sync --extra orthonym --extra openclatura --extra nispo
 chemrof convert "[Cu+2]" --enrichers pubchem,orthonym,openclatura,nispo
 ```
 

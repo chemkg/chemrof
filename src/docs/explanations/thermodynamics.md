@@ -99,7 +99,7 @@ pathway. The slot's comments say so.
 ## 5. Running the enricher
 
 ```bash
-pip install 'chemrof[thermo]'
+uv sync --extra thermo
 chemrof enrich-reactions reactions.yaml
 ```
 

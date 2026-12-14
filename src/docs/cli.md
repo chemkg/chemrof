@@ -185,19 +185,18 @@ computes the structural properties. Pass a comma-separated list:
 
 ```bash
 chemrof convert CCO --enrichers pubchem
-chemrof convert CCO --enrichers pubchem
 chemrof convert "[Fe+3]" --enrichers chebi
 ```
 
 | Source | Status | What it adds |
 |--------|--------|-------------|
-| `pubchem` | Working | Preferred IUPAC name and PubChem CID (via InChIKey lookup) |
+| `pubchem` | Working | PubChem CID, and PubChem's preferred IUPAC name in both `IUPAC_name` and `name` (via InChIKey lookup). Overwrites an existing `name` |
 | `chemont` | Working | Ordered ChemOnt/ClassyFire tree classes in `classified_by` (via local lookup store) |
-| `openclatura` | Working | Systematic `IUPAC_name` derived locally from the structure, no network (via [openclatura](https://github.com/lamalab-org/openclatura); needs `pip install 'chemrof[openclatura]'`) |
-| `orthonym` | Working | Verified Preferred IUPAC Name derived locally (via [Orthonym](https://github.com/Steinbeck-Lab/Orthonym); needs Java and `pip install 'chemrof[orthonym]'`) |
-| `nispo` | Working | `IUPAC_name` derived locally, widest coverage but longer names (via [NISPO](https://github.com/oxpig/nispo); needs `pip install 'chemrof[nispo]'`) |
+| `openclatura` | Working | Systematic `IUPAC_name` derived locally from the structure, no network (via [openclatura](https://github.com/lamalab-org/openclatura); needs `uv sync --extra openclatura`) |
+| `orthonym` | Working | Verified Preferred IUPAC Name derived locally (via [Orthonym](https://github.com/Steinbeck-Lab/Orthonym); needs Java and `uv sync --extra orthonym`) |
+| `nispo` | Working | `IUPAC_name` derived locally, widest coverage but longer names (via [NISPO](https://github.com/oxpig/nispo); needs `uv sync --extra nispo`) |
 | `chebi` | Working (atoms) | For atoms, monoatomic ions and isotopes: replaces `id` with the CHEBI id and sets `name` (offline, from a bundled table). Other entities are left unchanged |
-| `wikidata` | Stub | Will resolve Wikidata QIDs via SPARQL |
+| `wikidata` | Stub | Does nothing yet; returns the entity unchanged |
 
 #### ChemOnt setup and usage
 
@@ -305,7 +304,7 @@ Requires the optional `thermo` extra, and the first run downloads a compound
 cache of several gigabytes:
 
 ```bash
-pip install 'chemrof[thermo]'
+uv sync --extra thermo
 ```
 
 | Option | Default | Meaning |
@@ -394,7 +393,10 @@ of each: 8 entities.
 
 The pH 7.3 forms come from a rule-based predictor (`chemrof.converter.protonation`)
 written to follow Rhea's `chebi_pH7_3_mapping.tsv` (a copy of release 143, the
-last release covering all of ChEBI, is cached in `external/rhea/`). Only the major microspecies
+last release covering all of ChEBI, is cached in `external/rhea/`). With the
+optional `ph73` extra installed (`uv sync --extra ph73`, Python 3.11 or later),
+the rules maintained in [ph73-predict](https://github.com/chemkg/ph73-predict)
+are used instead. See [Generate pH 7.3 forms](how-to/protonation.md). Only the major microspecies
 is generated, not the intermediate charge states, so `conjugate_acid_of` /
 `conjugate_base_of` are asserted only when the two forms are one proton apart.
 
@@ -406,7 +408,9 @@ once saturation is done.
 
 **Names.** Seeds keep their names. A generated entity whose name is still its
 formula is named after a named relative: `L-alanine zwitterion`,
-`rac-lactic acid`, `(R)-lactic acid`, `citric acid(3-)`.
+`rac-lactic acid`, `(R)-lactic acid`, `citric acid(3-)`. Names are derived only from
+directly linked relatives, so some generated entities keep their formula as a
+placeholder name: saturating L-alanine leaves D-alanine as `C3H7NO2`.
 
 **Large stereo families.** A molecule with more than `--max-siblings`
 stereoisomers (default 64) gets only its stereo-agnostic parent, its mirror
@@ -448,6 +452,11 @@ chemrof classify-groupings "CCCCCCCCCCCCCCCC(=O)O"
 chemrof check-groupings
 chemrof check-groupings --verbose   # print every example
 ```
+
+See [Classify a structure](how-to/classify-a-structure.md) and
+[Check grouping definitions](how-to/check-groupings.md) for examples and for
+what the statuses mean. A `chemrof check-invariance` command is being added in
+a separate pull request and is not documented here yet.
 
 ### `chemrof findings`
 

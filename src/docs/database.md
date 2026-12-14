@@ -1,10 +1,11 @@
 # Database
 
-This project is primarily intended to provide a standardized
-[schema](../schema/) for rigorous data modeling of chemical entities.
+The repository holds two kinds of database: a frozen snapshot of exemplar
+ChEMROF instances (below), and DuckDB analysis databases built from semsql
+releases of ChEBI and GO (see [Analysis databases](#analysis-databases-duckdb)).
 
-However, we also include a partial (*very* partial) set of exemplar
-entries in the database, ETL-ed from different sources.
+ChEMROF is primarily a [schema](index.md) for chemical entities. The exemplar
+entries are a partial (*very* partial) set, ETL-ed from different sources.
 
 The database can be found in the
 [database](https://github.com/chemkg/chemrof/tree/main/database)
@@ -29,6 +30,9 @@ and can enrich them from PubChem and ChemOnt; see the
 [converter](converter.md) and [CLI](cli.md) pages.
 
 ## Identifiers
+
+This section describes the identifiers of the 2021–2024 snapshot. Current
+policy is on the [Identifier policy](identifiers.md) page.
 
 Rather than using numeric IDs as in OBO, we aim to use InChi
 strings as identifiers for almost all ChemicalEntity classes (except
@@ -99,3 +103,31 @@ The per-source files are merged into a single
 
 This data can be transformed into a more OBO-like OWL file, see the
 [ontology](ontology.md) page.
+
+## Analysis databases (DuckDB)
+
+For analyses over the whole of ChEBI, the `Makefile` builds DuckDB files from
+the [semsql](https://github.com/INCATools/semantic-sql) SQLite releases of
+ChEBI and GO, and adds the views in `views/`:
+
+```bash
+make database/chebi.ddb     # downloads db/chebi.db (several GB) and db/go.db
+```
+
+| file | built from | contents |
+|---|---|---|
+| `database/go.ddb` | `db/go.db`, `views/semsql-core.sql` | semsql base tables for GO |
+| `database/go-chebi-used.csv` | `database/go.ddb`, `views/go-views.sql` | CHEBI IDs used in GO |
+| `database/chebi.ddb` | `db/chebi.db`, `views/semsql-core.sql`, `views/chebi-views.sql` | ChEBI tables, plus views over its properties (`smiles_string`, `inchi_string`, `mass`, ...), conjugate acid/base links with charges, and the Rhea pH 7.3 mapping (`has_physiological_stable_form`) |
+
+The pH 7.3 mapping comes from the copy of Rhea release 143 in
+`external/rhea/` (see [Protonation and Rhea](background/protonation-rhea.md)).
+`duckdb` must be on the path. The `db/` downloads and the `.ddb` files are not
+committed.
+
+Example query:
+
+```sql
+-- pH 7.3 mapping rows whose target is also the target of another entry
+SELECT * FROM has_physiological_stable_form_non_trivial LIMIT 5;
+```

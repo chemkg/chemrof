@@ -1,4 +1,4 @@
-# Grouping definitions
+# Grouping metaclasses
 
 A chemical grouping class such as "long-chain fatty acid" or "carboxylic acid anion"
 can be written in ChEMROF as **data**: an instance of a grouping metaclass, with no
@@ -23,7 +23,13 @@ classification_examples:
 
 Examples with `known_definition_disagreement: true` record a case where the
 definition and ChEBI disagree. They document a limit of the definition (or an error
-in ChEBI) rather than a test failure.
+in ChEBI) rather than a test failure. An example may also carry
+`upstream_finding: <finding_id>`, pointing to the [upstream finding](upstream-findings.md)
+that explains the disagreement.
+
+The definitions are the declarative successor to the generated programs of
+[C3P](background/c3p.md). To write one, follow
+[Add a grouping definition](how-to/add-grouping-definition.md).
 
 ## Metaclasses
 
@@ -70,5 +76,20 @@ chemrof check-groupings                       # evaluate all classification exam
 chemrof classify-groupings "NCC(=O)O"         # list the groupings glycine belongs to
 ```
 
-`chebi-scratch/groupings/` benchmarks the 121 definitions against ChEBI's own
+See [Check grouping definitions](how-to/check-groupings.md) for what the output
+means. Each definition also has a content-based hash, printed by
+`chemrof grouping-id` (see [Identifier policy](identifiers.md#grouping-classes)).
+
+`chebi-scratch/groupings/` benchmarks 121 of the definitions against ChEBI's own
 classification, with a coverage table and a hand audit of the disagreements.
+
+## What is not done yet
+
+- `MolecularDerivativeGroupingClass` and several other `MoleculeGroupingClass`
+  subclasses in the schema (`MoleculeGroupingClassDefinedByComponents`,
+  `ChemicalSaltGroupingClass`, ...) have no evaluator. Definitions using them are
+  skipped by `check-groupings` and `classify-groupings`.
+- There is no metaclass for classes defined by biosynthetic origin or by a
+  position on a numbered skeleton.
+- SMARTS groupings render to OWL only as `SubClassOf(genus)`, so an OWL reasoner
+  cannot classify molecules into them.
