@@ -522,6 +522,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#chemrof-check-invariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        chemrof check-invariance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chemrof-findings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -790,6 +801,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../representation-invariance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representation Invariance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../upstream-findings/" class="md-nav__link">
         
   
@@ -825,10 +863,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
             
   
   
@@ -846,8 +884,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1200,6 +1238,17 @@
     <span class="md-ellipsis">
       
         chemrof classify-groupings and chemrof check-groupings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chemrof-check-invariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        chemrof check-invariance
       
     </span>
   </a>
@@ -1784,6 +1833,17 @@ chemrof<span class="w"> </span>classify-groupings<span class="w"> </span><span c
 <span class="c1"># Evaluate every definition against its classification examples; exits 1 on a failure</span>
 chemrof<span class="w"> </span>check-groupings
 chemrof<span class="w"> </span>check-groupings<span class="w"> </span>--verbose<span class="w">   </span><span class="c1"># print every example</span>
+</code></pre></div>
+<h3 id="chemrof-check-invariance"><code>chemrof check-invariance</code></h3>
+<p>Check that grouping verdicts do not depend on how a molecule is written (see
+<a href="../representation-invariance/">Representation invariance</a>). Every classification
+example is rewritten (renumbered atoms, Kekulé and aromatic forms, random-rooted
+SMILES, explicit hydrogens, InChI round trip) and the verdict on each variant is
+compared with the verdict on the original. Defaults come from the <code>invariance:</code>
+section of <code>config.yaml</code>. Exits 1 on a failure; InChI round-trip failures are reported
+as <code>weak_fail</code> and do not count.</p>
+<div class="highlight"><pre><span></span><code>chemrof<span class="w"> </span>check-invariance
+chemrof<span class="w"> </span>check-invariance<span class="w"> </span>--grouping<span class="w"> </span>CHEBI:33853<span class="w"> </span>--variants<span class="w"> </span>kekule,explicit_h<span class="w"> </span>--n<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <h3 id="chemrof-findings"><code>chemrof findings</code></h3>
 <p>Record, check and render errors found in upstream resources (see
