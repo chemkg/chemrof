@@ -31,3 +31,28 @@ jobs:
 
       - name: Run test suite
         run: make test
+
+  docs:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Check out repository
+        uses: actions/checkout@v3
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Build documentation (mkdocs --strict)
+        run: make docs-strict
+
+      - name: Run documentation examples
+        run: make test-docs

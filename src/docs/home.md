@@ -1,15 +1,33 @@
-# CHEMROF: Chemical Entities Mixtures Reactions Ontological Framework
+# ChEMROF: Chemical Entities, Materials and Reactions Ontological Framework
 
 GitHub: [chemkg/chemrof](https://github.com/chemkg/chemrof)
 
-This project provides a LinkML schema/datamodel to represent chemical entities and other related entities.
+ChEMROF is a [LinkML](https://linkml.io/linkml) data model for chemical
+entities and the classes that group them, with tools built on it:
 
-It also includes as a proof of concept:
+- a converter from SMILES or InChI to ChEMROF entities, with enrichers that add
+  names and classifications from other sources;
+- a saturator that builds the ChEBI-like family of a molecule (stereoisomers,
+  racemates, salts, pH 7.3 forms) and links its members;
+- declarative definitions of ChEBI grouping classes, which can be evaluated on
+  a structure and compiled to OWL;
+- a registry of errors found in upstream resources, with KGCL change requests.
 
- - small database of entities conforming to the model
- - a translation of this database to an ontology (OWL TBox)
+ChEMROF reuses ChEBI identifiers and aims to make ChEBI's classification layer
+easier to compute with. [The problem](background/problem.md) explains why that
+layer is hard to use and what ChEMROF does about each difficulty.
 
-## Core Datamodel
+## Where to start
+
+| if you want to | read |
+|---|---|
+| install ChEMROF and try it | [Getting started](getting-started.md) |
+| do a specific task | the how-to guides, starting with [Classify a structure](how-to/classify-a-structure.md) |
+| look up a command, class or policy | [CLI](cli.md), [Schema](index.md), [Metaclasses](metaclasses.md), [Identifier policy](identifiers.md) |
+| understand the design | [Classes and metaclasses](motivation.md) |
+| know why the project exists and how it relates to other work | [The problem](background/problem.md), [Talks](background/talks.md), [C3P](background/c3p.md), [Related formalisation work](background/formalisation.md) |
+
+## Core data model
 
 Some example classes and their instances:
 
@@ -22,28 +40,27 @@ Some example classes and their instances:
     - [Enantiomers](https://w3id.org/chemrof/Enantiomer): L-serine
     - [Racemic Mixtures](https://w3id.org/chemrof/RacemicMixture): thalidomide, ...
 
-Note that in a chemical ontology like CHEBI, concepts such as "nickel
-atom" are treated as classes. In this primary chemrof representation,
-they are instances, but can be later translated to OWL classes.
+In a chemical ontology like ChEBI, concepts such as "nickel atom" are
+classes. In ChEMROF they are instances of schema classes, and can be compiled
+to OWL classes.
 
 ## Schema
 
 The schema and overall framework uses [LinkML](https://linkml.io/linkml)
 
- * Browse the schema here: [http://chemkg.github.io/chemrof](http://chemkg.github.io/chemrof)
- * See the yaml source in the [src/schema](https://github.com/chemkg/chemrof/blob/main/src/chemrof/schema) directory
+ * Browse the schema: [Schema reference](index.md)
+ * YAML source: [src/chemrof/schema/chemrof.yaml](https://github.com/chemkg/chemrof/blob/main/src/chemrof/schema/chemrof.yaml)
 
 ### Schema Organization
 
 The main division is between:
 
- * [ChemicalEntity](/ChemicalEntity/) - essentially things you can write a formula/inchi for, and
- * [GroupingClass](/GroupingClass/) - generalizations/sets of chemical entities
+ * [ChemicalEntity](ChemicalEntity.md) - essentially things you can write a formula/inchi for, and
+ * [GroupingClass](GroupingClass.md) - generalizations/sets of chemical entities
 
-This distinction may be hard to grasp if you are coming from an OBO
-realist ontologist philosophical perspective, but this in fact allows
-us to serve a much wider variety of use cases than a strict OBO-style
-approach. At the same time we can generate an OBO-style ontology from this representation
+Both are metaclasses: their instances become OWL classes when the data are
+compiled to an ontology. [Classes and metaclasses](motivation.md) explains why
+this is useful, and [Metaclasses](metaclasses.md) lists what each one compiles to.
 
 ### Example
 
@@ -51,36 +68,40 @@ Enantiomers are mirror-image stereoisomers.
 
 ![img](https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Thalidomide_enantiomers.svg/400px-Thalidomide_enantiomers.svg.png)
 
-The [Enantiomer class](/Enantiomer) represents a chemical entity that has a form (e.g L/D) specified.
+The [Enantiomer class](Enantiomer.md) represents a chemical entity that has a form (e.g L/D) specified.
 
-[Racemic mixtures](/Racemic mixture) are compounds with equal amounts left and right-handed enantiomers. 
+[Racemic mixtures](RacemicMixture.md) are compounds with equal amounts of left- and right-handed enantiomers.
+
+The example data below use the InChI-based IRIs described in
+[URI encoding](uris.md). New data use ChEBI IDs or InChIKey IRIs instead (see
+[Identifier policy](identifiers.md)).
 
 === "Schema"
 
     ```yaml
-    racemic mixture:
+    RacemicMixture:
+      title: racemic mixture
       aliases:
         - racemate
         - racemic mixture of enantiomers
-      is_a: precise chemical mixture
+      is_a: PreciseChemicalMixture
       description: >-
-        a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide
+        a chemical compound that has equal amounts of left- and right-handed
+        enantiomers of a chiral molecule. An example is Thalidomide
       slot_usage:
-        has left enantiomer:
+        has_left_enantiomer:
           required: true
-          range: enantiomer
-        has right enantiomer:
+          range: Enantiomer
+        has_right_enantiomer:
           required: true
-          range: enantiomer
-        chirality agnostic form:
+          range: Enantiomer
+        chirality_agnostic_form:
           recommended: true
           required: false
-          range: molecule
-        IUPAC name:
-          pattern: "^rac-"
+          range: Molecule
       defining_slots:
-        - has left enantiomer
-        - has right enantiomer
+        - has_left_enantiomer
+        - has_right_enantiomer
       exact_mappings:
         - CHEBI:60911
         - NCIT:C103198
@@ -112,7 +133,7 @@ The [Enantiomer class](/Enantiomer) represents a chemical entity that has a form
       chebi_iri: "CHEBI:9513"
       chirality_agnostic_form: "ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29"
       has_left_enantiomer: "ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29%2Ft9-%2Fm0%2Fs1"
-      has_right_enantiomer: "ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%291
+      has_right_enantiomer: "ChemicalEntity:InChI%3D1S%2FC13H10N2O4%2Fc16-10-6-5-9%2811%2817%2914-10%2915-12%2818%297-3-1-2-4-8%287%2913%2815%2919%2Fh1-4%2C9H%2C5-6H2%2C%28H%2C14%2C16%2C17%29%2Ft9-%2Fm1%2Fs1"
     ```
 
 === "OWL (TBox)"
@@ -179,7 +200,3 @@ Currently the main derived artefacts of interest are:
 With care, you also see:
 
  - [OWL](https://github.com/chemkg/chemrof/tree/main/src/chemrof/schema/owl) -- note this should be read as a meta-ontology by OBO people
-
-## Comparison with CHEBI and Wikidata
-
-TODO

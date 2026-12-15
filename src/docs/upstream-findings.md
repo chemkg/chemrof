@@ -119,6 +119,9 @@ The Makefile has `make findings` (validate, then render KGCL).
 
 ## Adding a finding by hand
 
+A longer walk-through, with the column table, is in
+[Record an upstream finding](how-to/add-upstream-finding.md).
+
 1. Add a row to `src/data/findings/<resource>.tsv`. Leave `finding_id` empty and set
    `detected_by` to `manual`. Set `verified` to the date you checked the record.
 2. Write the `explanation` so that it stands alone in a report: what is asserted, why it is

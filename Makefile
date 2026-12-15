@@ -70,12 +70,24 @@ docs:
 docs/index.md: $(SOURCE_FILES) src/docs
 	cp -pr src/docs/*.md docs/ ; \
 	find src/docs -mindepth 1 -type d -exec sh -c 'mkdir -p docs/$$(basename "{}") && cp -pr "{}/"*.md docs/$$(basename "{}")/' \; ; \
-	$(RUN) gen-doc -d docs $<
+	$(RUN) gen-doc -d docs $(SCHEMA_SRC)
 
 
 MKDOCS = $(RUN) mkdocs
 mkd-%:
 	$(MKDOCS) $*
+
+# Regenerate the site sources and fail on any mkdocs warning (run in CI).
+# Removing docs/index.md forces gendoc to copy src/docs again.
+docs-strict:
+	rm -f docs/index.md
+	$(MAKE) gendoc
+	$(MKDOCS) build --strict
+
+# Run the >>> examples embedded in src/docs/**/*.md
+test-docs:
+	$(RUN) pytest tests/test_docs.py
+.PHONY: docs-strict test-docs
 
 
 #project: project1 schema/owl/chemrof.owl.ttl
