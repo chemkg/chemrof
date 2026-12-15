@@ -71,6 +71,48 @@ def _uncharger() -> rdMolStandardize.Uncharger:
     return rdMolStandardize.Uncharger()
 
 
+def standard_form(mol: Chem.Mol) -> Chem.Mol:
+    """The representation grouping definitions are written against.
+
+    SMARTS patterns and properties assume implicit hydrogens and RDKit's aromaticity
+    model. A molecule can arrive written otherwise: Kekulé bonds from a molfile,
+    hydrogens as explicit atoms, aromatic flags from another toolkit. Hydrogens are
+    made implicit and aromaticity is perceived again, so the verdict does not depend
+    on how the molecule was written.
+
+    >>> kekule = Chem.MolFromSmiles("OC1=CC=CC=C1", sanitize=False)
+    >>> Chem.MolToSmiles(standard_form(kekule))
+    'Oc1ccccc1'
+    >>> Chem.MolToSmiles(standard_form(Chem.AddHs(Chem.MolFromSmiles("[NH3+]CC(=O)O"))))
+    '[NH3+]CC(=O)O'
+    """
+    return perceive_aromaticity(Chem.RemoveHs(mol))
+
+
+def perceive_aromaticity(mol: Chem.Mol) -> Chem.Mol:
+    """A copy of *mol* with aromaticity perceived afresh by RDKit's model.
+
+    Aromatic flags already set are discarded first (they may come from another
+    model). The hydrogen counts of the Kekulé form are then fixed on the atoms: an
+    aromatic nitrogen whose hydrogen is left implicit loses it on re-perception, as
+    the ``[nH]`` of adenine would, and the molecule can no longer be sanitized.
+
+    >>> m = perceive_aromaticity(Chem.MolFromSmiles("Nc1ncnc2[nH]cnc12"))
+    >>> Chem.MolToSmiles(m)
+    'Nc1ncnc2[nH]cnc12'
+    >>> Chem.MolToSmiles(Chem.MolFromSmiles(Chem.MolToSmiles(m)))  # still a valid molecule
+    'Nc1ncnc2[nH]cnc12'
+    """
+    m = Chem.Mol(mol)
+    Chem.Kekulize(m, clearAromaticFlags=True)
+    for atom in m.GetAtoms():
+        atom.SetNumExplicitHs(atom.GetTotalNumHs())
+        atom.SetNoImplicit(True)
+    m.UpdatePropertyCache()
+    Chem.SetAromaticity(m)
+    return m
+
+
 def neutral_parent(mol: Chem.Mol) -> Chem.Mol:
     """Neutralise *mol* by adding or removing protons where possible.
 
@@ -105,8 +147,11 @@ def metaclass_of(definition: dict) -> str:
 class GroupingRegistry:
     """A set of grouping definitions that can classify molecules."""
 
-    def __init__(self, definitions: Iterable[dict]):
+    def __init__(self, definitions: Iterable[dict], cache: bool = True):
         self.definitions: dict[str, dict] = {}
+        #: Reuse verdicts for molecules with the same canonical SMILES. Turn off to
+        #: evaluate each representation afresh (see chemrof.grouping.invariance).
+        self.cache = cache
         for d in definitions:
             if metaclass_of(d) not in METACLASSES:
                 raise ValueError(f"{d['id']}: unsupported metaclass {d['type']}")
@@ -114,9 +159,9 @@ class GroupingRegistry:
         self._cache: dict[tuple[str, str], bool] = {}
 
     @classmethod
-    def from_directory(cls, directory: Path) -> "GroupingRegistry":
+    def from_directory(cls, directory: Path, cache: bool = True) -> "GroupingRegistry":
         """Load every ``<Metaclass>-<name>.yaml`` file for a supported metaclass."""
-        return cls(load_definitions(directory))
+        return cls(load_definitions(directory), cache=cache)
 
     def classes(self) -> list[str]:
         """IDs of molecule grouping classes (counted groups excluded)."""
@@ -129,11 +174,18 @@ class GroupingRegistry:
         mol = Chem.MolFromSmiles(smiles)
         if mol is None:
             raise ValueError(f"cannot parse SMILES: {smiles}")
+        return self.is_member_mol(class_id, mol)
+
+    def is_member_mol(self, class_id: str, mol: Chem.Mol) -> bool:
+        """Decide whether *mol* is a member of *class_id*, however it is written (see :func:`standard_form`)."""
+        mol = standard_form(mol)
         return self._member(class_id, mol, Chem.MolToSmiles(mol))
 
     def _member(self, class_id: str, mol: Chem.Mol, key: str) -> bool:
         if class_id in ROOT_CLASSES:
             return True
+        if not self.cache:
+            return self._evaluate(self._definition(class_id), mol, key)
         if (class_id, key) not in self._cache:
             self._cache[(class_id, key)] = self._evaluate(self._definition(class_id), mol, key)
         return self._cache[(class_id, key)]

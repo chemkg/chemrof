@@ -68,7 +68,10 @@ computes them with RDKit:
 ```bash
 chemrof check-groupings                       # evaluate all classification examples
 chemrof classify-groupings "NCC(=O)O"         # list the groupings glycine belongs to
+chemrof check-invariance                      # verdicts must not depend on how a molecule is written
 ```
+
+See [Representation invariance](representation-invariance.md).
 
 `chebi-scratch/groupings/` benchmarks the 121 definitions against ChEBI's own
 classification, with a coverage table and a hand audit of the disagreements.

@@ -807,6 +807,80 @@ def check_groupings(
         raise typer.Exit(code=1)
 
 
+@app.command(name="check-invariance")
+def check_invariance(
+    definitions: Path = typer.Option(
+        Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP,
+    ),
+    grouping: Optional[list[str]] = typer.Option(
+        None, "--grouping", "-g", help="Check only this grouping class (repeatable).",
+    ),
+    variants: Optional[str] = typer.Option(
+        None, "--variants",
+        help="Comma-separated variant kinds: renumber, kekule, aromatic, random_smiles, explicit_h, inchi.",
+    ),
+    n: Optional[int] = typer.Option(None, "--n", help="Random renumberings and random SMILES per molecule."),
+    seed: Optional[int] = typer.Option(None, "--seed", help="Seed for the random variants."),
+    sample: Optional[int] = typer.Option(
+        None, "--sample", help="Check a reproducible sample of this many examples (default: all).",
+    ),
+    config: Optional[Path] = typer.Option(
+        None, "--config", "-c",
+        help="Config file whose 'invariance:' section sets the defaults (default: ./config.yaml if present).",
+    ),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Print every variant, not only failures."),
+):
+    """Check that grouping verdicts do not depend on how a molecule is written.
+
+    Each classification example is rewritten (atoms renumbered, Kekulé and aromatic
+    forms, random-rooted SMILES, explicit hydrogens, InChI round trip) and the
+    verdict on each variant is compared with the verdict on the original. Prints
+    one line per failure (grouping, molecule, variant, both verdicts) and a summary
+    by variant kind. Exits non-zero on a failure; InChI round-trip failures are
+    reported apart (weak_fail) and do not count, since InChI normalises tautomers
+    and charges.
+
+    Example:
+
+        chemrof check-invariance --grouping CHEBI:33853 --variants kekule,explicit_h
+    """
+    from collections import Counter
+
+    from rdkit import RDLogger
+
+    from chemrof.grouping.evaluate import GroupingRegistry
+    from chemrof.grouping.invariance import InvarianceConfig, check_invariance as run_check
+
+    RDLogger.DisableLog("rdApp.*")  # InChI round trips warn about every lost stereocentre
+    if config is None and Path("config.yaml").exists():
+        config = Path("config.yaml")
+    settings = InvarianceConfig.load(
+        config, n=n, seed=seed, variants=tuple(variants.split(",")) if variants else None,
+    )
+    registry = GroupingRegistry.from_directory(definitions, cache=False)
+    unknown = set(grouping or []) - set(registry.definitions)
+    if unknown:
+        raise typer.BadParameter(f"no grouping definition for {', '.join(sorted(unknown))}")
+    rows = run_check(registry, settings, set(grouping) if grouping else None, sample)
+    for r in rows:
+        if verbose or r["status"] != "pass":
+            typer.echo(
+                f"{r['status']}\t{r['class_id']}\t{r['class_name']}\t{r['example_entity']}\t"
+                f"{r['example_name']}\t{r['variant']}\toriginal={r['original_member']}\t"
+                f"variant={r['variant_member']}\t{r['variant_smiles']}"
+            )
+    statuses = ("pass", "FAIL", "weak_fail", "expected_fail")
+    by_kind = Counter((r["variant_kind"], r["status"]) for r in rows)
+    typer.echo("variant\t" + "\t".join(statuses))
+    for kind in settings.variants:
+        typer.echo(kind + "\t" + "\t".join(str(by_kind[(kind, s)]) for s in statuses))
+    totals = Counter(r["status"] for r in rows)
+    examples = len({(r["class_id"], r["example_entity"], r["smiles"]) for r in rows})
+    typer.echo(f"{len(rows)} variants of {examples} examples: " + ", ".join(f"{totals[s]} {s}" for s in statuses))
+    if totals["FAIL"]:
+        raise typer.Exit(code=1)
+
+
 # ---------------------------------------------------------------------------
 # Upstream findings (src/docs/upstream-findings.md)
 # ---------------------------------------------------------------------------
