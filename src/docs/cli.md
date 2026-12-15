@@ -455,8 +455,22 @@ chemrof check-groupings --verbose   # print every example
 
 See [Classify a structure](how-to/classify-a-structure.md) and
 [Check grouping definitions](how-to/check-groupings.md) for examples and for
-what the statuses mean. A `chemrof check-invariance` command is being added in
-a separate pull request and is not documented here yet.
+what the statuses mean.
+
+### `chemrof check-invariance`
+
+Check that grouping verdicts do not depend on how a molecule is written (see
+[Representation invariance](representation-invariance.md)). Every classification
+example is rewritten (renumbered atoms, Kekulé and aromatic forms, random-rooted
+SMILES, explicit hydrogens, InChI round trip) and the verdict on each variant is
+compared with the verdict on the original. Defaults come from the `invariance:`
+section of `config.yaml`. Exits 1 on a failure; InChI round-trip failures are reported
+as `weak_fail` and do not count.
+
+```bash
+chemrof check-invariance
+chemrof check-invariance --grouping CHEBI:33853 --variants kekule,explicit_h --n 2
+```
 
 ### `chemrof findings`
 

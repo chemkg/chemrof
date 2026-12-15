@@ -74,10 +74,12 @@ computes them with RDKit:
 ```bash
 chemrof check-groupings                       # evaluate all classification examples
 chemrof classify-groupings "NCC(=O)O"         # list the groupings glycine belongs to
+chemrof check-invariance                      # verdicts must not depend on how a molecule is written
 ```
 
 See [Check grouping definitions](how-to/check-groupings.md) for what the output
-means. Each definition also has a content-based hash, printed by
+means, and [Representation invariance](representation-invariance.md) for
+why verdicts must not depend on how a molecule is written. Each definition also has a content-based hash, printed by
 `chemrof grouping-id` (see [Identifier policy](identifiers.md#grouping-classes)).
 
 `chebi-scratch/groupings/` benchmarks 121 of the definitions against ChEBI's own

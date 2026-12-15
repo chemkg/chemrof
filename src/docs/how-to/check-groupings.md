@@ -62,16 +62,95 @@ detector (`chemrof findings detect-groupings`) turns some of them into
 
 ## check-invariance
 
-!!! note "Not yet merged"
-    The representation-invariance check is being added in a separate pull
-    request ([#120](https://github.com/chemkg/chemrof/pull/120)) and is not on
-    `main` yet. This section will document `chemrof check-invariance` once that
-    pull request is merged.
+Whether a molecule belongs to a grouping class must not depend on how the
+molecule is written. `chemrof check-invariance` rewrites every classification
+example in several ways and checks that the verdict on each rewritten form
+equals the verdict on the original. The full sweep takes a few seconds:
 
-The property it tests: whether a molecule belongs to a grouping class must not
-depend on how the molecule is written. Atom order, Kekulé versus aromatic
-form, explicit versus implicit hydrogens, and the choice among equivalent
-SMILES strings should all give the same verdict. The
+```bash
+chemrof check-invariance
+```
+
+```text
+variant	pass	FAIL	weak_fail	expected_fail
+renumber	3770	0	0	0
+kekule	754	0	0	0
+aromatic	754	0	0	0
+random_smiles	3770	0	0	0
+explicit_h	754	0	0	0
+inchi	692	0	54	0
+10548 variants of 754 examples: 10494 pass, 0 FAIL, 54 weak_fail, 0 expected_fail
+```
+
+Above the summary it prints one tab-separated line per failure: the status, the
+grouping, the example, the variant kind, both verdicts and the variant SMILES.
+
+| variant kind | the molecule is rewritten as |
+|---|---|
+| `renumber` | the same graph with its atoms in a random order (`n` times) |
+| `kekule` | the Kekulé form, with aromatic flags cleared |
+| `aromatic` | the form with aromaticity perceived again |
+| `random_smiles` | a random-rooted, non-canonical SMILES, parsed again (`n` times) |
+| `explicit_h` | the graph with hydrogens as explicit atoms |
+| `inchi` | a round trip through InChI |
+
+| status | meaning |
+|---|---|
+| `pass` | the variant gets the original's verdict |
+| `FAIL` | a variant other than `inchi` changed the verdict; the command exits 1 |
+| `weak_fail` | only the InChI round trip changed it. InChI normalises tautomers and charges, so a zwitterion can come back as its neutral form; these do not count as failures |
+| `expected_fail` | a change listed under `expected_failures` in `config.yaml`, each with a note |
+
+To narrow the check while working on one definition, name the grouping and the
+variants, and lower `n`:
+
+```bash
+chemrof check-invariance --grouping CHEBI:33853 --variants kekule,explicit_h --n 2
+chemrof check-invariance --sample 100 --seed 7     # a reproducible random sample of examples
+chemrof check-invariance --verbose                 # print every variant, not only failures
+```
+
+The defaults come from the `invariance:` section of `config.yaml`; any option
+given on the command line overrides it, and `--config FILE` reads another file:
+
+```yaml
+invariance:
+  variants: [renumber, kekule, aromatic, random_smiles, explicit_h, inchi]
+  n: 5            # random renumberings and random SMILES per molecule
+  seed: 42
+  sample: 60      # examples checked by the default pytest run
+  expected_failures: []   # {class_id, example_entity, variant, note}
+```
+
+The default `pytest` run (`tests/test_invariance.py`) checks a sample of
+`sample` examples; `just check-invariance` runs the full sweep. The same check
+from Python, for one grouping:
+
+```pycon
+>>> from collections import Counter
+>>> from pathlib import Path
+>>> from chemrof.grouping.evaluate import GroupingRegistry, load_definitions
+>>> from chemrof.grouping.invariance import InvarianceConfig, check_invariance
+>>> registry = GroupingRegistry(load_definitions(Path("src/data/examples/valid")), cache=False)
+>>> config = InvarianceConfig.load(Path("config.yaml"), variants=("kekule", "explicit_h"), n=2)
+>>> rows = check_invariance(registry, config, class_ids={"CHEBI:33853"})
+>>> Counter(r["status"] for r in rows)
+Counter({'pass': 12})
+
+```
+
+The registry must be built with `cache=False`. With the cache on, variants that
+share a canonical SMILES would reuse the original's verdict and the check would
+test nothing.
+
+### What to do about a FAIL
+
+A FAIL is a bug in the evaluator or in a definition, not in ChEBI. Common
+causes are SMARTS patterns that assume aromatic flags (they miss the Kekulé
+form) and degree queries such as `D` that count explicit hydrogen atoms. If the
+change cannot be avoided, add it to `expected_failures` with a note explaining
+why. [Representation invariance](../representation-invariance.md) describes how
+the evaluator puts every input into a standard form, and
 [Related formalisation work](../background/formalisation.md#where-formal-verification-could-go-next)
-page explains why this matters and how the same property has been proved for
-canonical SMILES and Morgan fingerprints in Lean.
+how the same property has been proved for canonical SMILES and Morgan
+fingerprints in Lean.
