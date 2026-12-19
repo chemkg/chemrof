@@ -95,6 +95,21 @@ def characteristic_chain(mol: Chem.Mol) -> Optional[frozenset[int]]:
     return next(iter(components))
 
 
+def _longest_chain_carbon_number(mol: Chem.Mol) -> Optional[int]:
+    """Carbons in the largest acyl carbon skeleton, or None with no acyl group.
+
+    Unlike ``carbon_number`` this stays defined when a molecule has several acyl
+    groups on separate skeletons, as a cysteinyl-glycine conjugate of a C20 acid has.
+
+    >>> _longest_chain_carbon_number(Chem.MolFromSmiles("CCCCCC(SCC(N)C(=O)NCC(=O)O)CCCCC(=O)O"))
+    11
+    >>> _longest_chain_carbon_number(Chem.MolFromSmiles("CCO")) is None
+    True
+    """
+    anchors = {match[0] for match in mol.GetSubstructMatches(_acyl_pattern())}
+    return max((len(_carbon_component(mol, a)) for a in anchors), default=None)
+
+
 def _chain_bond_count(mol: Chem.Mol, bond_type: Chem.BondType) -> Optional[int]:
     chain = characteristic_chain(mol)
     if chain is None:
@@ -134,6 +149,33 @@ def _is_branched(mol: Chem.Mol) -> Optional[bool]:
     return False
 
 
+def _heterocyclic_ring_system_size(mol: Chem.Mol) -> int:
+    """Rings in the largest ring system (rings joined by a shared atom) that has a ring heteroatom.
+
+    ChEBI's heterobicyclic, heterotricyclic, ... classes count the rings of one ring
+    system, not of the whole molecule: a pyridyl group next to a tetracyclic lactone does
+    not make the molecule pentacyclic.
+
+    >>> _heterocyclic_ring_system_size(Chem.MolFromSmiles("c1ccc2[nH]ccc2c1"))  # indole
+    2
+    >>> _heterocyclic_ring_system_size(Chem.MolFromSmiles("c1ccc(cc1)-c1ccncc1"))  # 4-phenylpyridine
+    1
+    >>> _heterocyclic_ring_system_size(Chem.MolFromSmiles("C1CCC2CCCCC2C1"))  # decalin: no heteroatom
+    0
+    """
+    rings = [set(r) for r in mol.GetRingInfo().AtomRings()]
+    systems: list[tuple[set[int], int]] = []
+    for ring in rings:
+        atoms, n = set(ring), 1
+        for other in [s for s in systems if s[0] & atoms]:
+            systems.remove(other)
+            atoms |= other[0]
+            n += other[1]
+        systems.append((atoms, n))
+    hetero = [n for atoms, n in systems if any(mol.GetAtomWithIdx(i).GetAtomicNum() != 6 for i in atoms)]
+    return max(hetero, default=0)
+
+
 def _bond_count(mol: Chem.Mol, bond_type: Chem.BondType) -> int:
     return sum(
         1
@@ -150,12 +192,14 @@ PROPERTIES: dict[str, Callable[[Chem.Mol], PropertyValue]] = {
     "chemrof:heteroatom_count": lambda m: sum(1 for a in m.GetAtoms() if a.GetAtomicNum() not in (1, 6)),
     "chemrof:ring_count": rdMolDescriptors.CalcNumRings,
     "chemrof:aromatic_ring_count": rdMolDescriptors.CalcNumAromaticRings,
+    "chemrof:heterocyclic_ring_system_size": _heterocyclic_ring_system_size,
     "chemrof:elemental_charge": Chem.GetFormalCharge,
     "chemrof:carbon_carbon_double_bond_count": lambda m: _bond_count(m, Chem.BondType.DOUBLE),
     "chemrof:carbon_carbon_triple_bond_count": lambda m: _bond_count(m, Chem.BondType.TRIPLE),
     # characteristic chain
     "chemrof:carbon_number": _carbon_number,
     "chemrof:carbon_number_parity": _carbon_number_parity,
+    "chemrof:longest_chain_carbon_number": _longest_chain_carbon_number,
     "chemrof:is_branched": _is_branched,
     "chemrof:carbon_carbon_double_bond_number": lambda m: _chain_bond_count(m, Chem.BondType.DOUBLE),
     "chemrof:carbon_carbon_triple_bond_number": lambda m: _chain_bond_count(m, Chem.BondType.TRIPLE),

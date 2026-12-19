@@ -147,9 +147,10 @@ Classes whose definitions are known not to match ChEBI's intent are excluded in 
 biogenetic terpenoid classes, the three approximate classes, and the classes where ChEBI's own
 convention varies. Their disagreements say nothing about ChEBI.
 
-On the current benchmark set, the definitions have 212 known disagreements with ChEBI. Of these,
-104 are negatives the definition accepts, 11 of which are in excluded classes. That leaves
-**93 SUSPECTED MISSING_IS_A findings**. All 93 were still absent from the 2026-12-03 ChEBI build.
+On the current benchmark set, the definitions have 276 known disagreements with ChEBI. Of these,
+140 are negatives the definition accepts, 14 of which are in excluded classes. That leaves
+**126 SUSPECTED MISSING_IS_A findings** (93 from the first 121 definitions, 33 from the 40 added
+for the blind test of new leaf entries). All were still absent from the 2026-12-03 ChEBI build.
 About a fifth of the hand-audited disagreements turned out to be definition errors (see below),
 so expect some of these to be wrong too.
 
@@ -159,6 +160,16 @@ The detector also writes `upstream_finding: <finding_id>` into each
 on the molecule, or on a class above it (`affected_records`).
 
 ## Seed findings
+
+- **Blind-test parents** (`topic: blind-test-parents`): writing grouping definitions for the
+  ChEBI parents of 22 entries new in release 258 (`chebi-scratch/new-entries/rules/`) turned up
+  15 errors, re-checked against the release 258 flat files. Two concern the new entries
+  themselves: oprozomib is a diether but has three ether linkages, and resolvin E3(1−) lacks
+  icosanoid anion and long-chain fatty acid anion (its acid lacks icosanoid). Two concern the
+  parent classes: acetamides' members contradict its definition, and 1,3-thiazolecarboxamide has
+  no definition. The rest are members wrongly placed under those parent classes (a benzylamine
+  as an aromatic amine, an SF5 compound as an organofluorine compound, thromboxane's oxetane as
+  an epoxide, and others).
 
 - **Heme** (from PR #106/#107): 7 missing is_a links to ferroheme/ferriheme; a missing heme c
   class; the wrong side chain on ferriheme a3; heme b carrying ferroheme b's structure; and the

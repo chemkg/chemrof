@@ -1,0 +1,109 @@
+# Similarity vote plus grouping definitions plus the stereo-parent rule.
+# Generated from the repository config.yaml; only add.neighbours and add.grouping_parents differ.
+identifiers:
+  extra_prefixes:
+    xsd: http://www.w3.org/2001/XMLSchema#
+  molecule:
+    prefix: chemrof.inchikey
+    namespace: https://w3id.org/chemrof/inchikey/
+    inchikey: standard
+    qualifier_separator: .
+    qualifiers:
+      zwitterion: zwitterion
+      racemate: racemate
+    collision_fallback_namespace: https://w3id.org/chemrof/ChemicalEntity/
+  grouping:
+    prefix: chemrof.grouping
+    namespace: https://w3id.org/chemrof/grouping/
+    id_mode: stable_id
+    references: id
+    preserve_id_prefixes:
+    - CHEBI
+    include_metaclass: true
+    hash:
+      version: g1
+      algorithm: sha256
+      encoding: base32
+      length: 20
+      lowercase: true
+      domain_tag: chemrof-grouping
+    slots:
+      reference:
+      - genus
+      - counted_group
+      - conjugate_base_of
+      - conjugate_acid_of
+      - zwitterion_of
+      reference_set:
+      - intersection_of_classes
+      - union_of_classes
+      - subtype_of
+      number:
+      - min_value
+      - max_value
+      iri:
+      - on_property
+      - value_datatype
+      string:
+      - smarts_string
+      value:
+      - value
+      nested_set:
+      - differentiae
+      excluded:
+      - id
+      - type
+      - name
+      - description
+      - classification_examples
+      - cxsmiles_string
+      - definition_hash
+      - exact_match
+      - replaced_by
+      - aliases
+      - comments
+      - see_also
+add:
+  generators:
+  - stereo
+  - salt
+  - protonation
+  max_rounds: 1
+  max_siblings: 8
+  fingerprint:
+    radius: 2
+    n_bits: 2048
+  neighbours:
+    vote: true
+    k: 10
+    min_similarity: 0.35
+    min_stars: 3
+    match_charge_sign: true
+    weight_power: 2.0
+    min_vote_share: 0.25
+    max_parents: 3
+    match_fragment_count: true
+    stereo_parent: true
+    stereo_parent_only: true
+    generated_stereo_parent: false
+  duplicates:
+    first_block: true
+    include_generated_forms: true
+  llm:
+    enabled: false
+    provider: anthropic
+    model: claude-sonnet-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 1024
+  groupings: src/data/examples/valid
+  grouping_parents: true
+  grouping_parent_prefixes:
+  - CHEBI
+  namers:
+  - reference
+  - derived
+  - llm
+  - iupac
+  grouping_parent_exclude:
+  - CHEBI:25409
+  - CHEBI:26935
