@@ -1056,9 +1056,10 @@ any link ChEBI has since added is dropped.</p>
 <p>Classes whose definitions are known not to match ChEBI's intent are excluded in the policy:
 biogenetic terpenoid classes, the three approximate classes, and the classes where ChEBI's own
 convention varies. Their disagreements say nothing about ChEBI.</p>
-<p>On the current benchmark set, the definitions have 212 known disagreements with ChEBI. Of these,
-104 are negatives the definition accepts, 11 of which are in excluded classes. That leaves
-<strong>93 SUSPECTED MISSING_IS_A findings</strong>. All 93 were still absent from the 2026-12-03 ChEBI build.
+<p>On the current benchmark set, the definitions have 276 known disagreements with ChEBI. Of these,
+140 are negatives the definition accepts, 14 of which are in excluded classes. That leaves
+<strong>126 SUSPECTED MISSING_IS_A findings</strong> (93 from the first 121 definitions, 33 from the 40 added
+for the blind test of new leaf entries). All were still absent from the 2026-12-03 ChEBI build.
 About a fifth of the hand-audited disagreements turned out to be definition errors (see below),
 so expect some of these to be wrong too.</p>
 <p>The detector also writes <code>upstream_finding: &lt;finding_id&gt;</code> into each
@@ -1067,10 +1068,23 @@ so expect some of these to be wrong too.</p>
 on the molecule, or on a class above it (<code>affected_records</code>).</p>
 <h2 id="seed-findings">Seed findings<a class="headerlink" href="#seed-findings" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Heme</strong> (from PR #106/#107): 7 missing is_a links to ferroheme/ferriheme; a missing heme c
+<li>
+<p><strong>Blind-test parents</strong> (<code>topic: blind-test-parents</code>): writing grouping definitions for the
+  ChEBI parents of 22 entries new in release 258 (<code>chebi-scratch/new-entries/rules/</code>) turned up
+  15 errors, re-checked against the release 258 flat files. Two concern the new entries
+  themselves: oprozomib is a diether but has three ether linkages, and resolvin E3(1−) lacks
+  icosanoid anion and long-chain fatty acid anion (its acid lacks icosanoid). Two concern the
+  parent classes: acetamides' members contradict its definition, and 1,3-thiazolecarboxamide has
+  no definition. The rest are members wrongly placed under those parent classes (a benzylamine
+  as an aromatic amine, an SF5 compound as an organofluorine compound, thromboxane's oxetane as
+  an epoxide, and others).</p>
+</li>
+<li>
+<p><strong>Heme</strong> (from PR #106/#107): 7 missing is_a links to ferroheme/ferriheme; a missing heme c
   class; the wrong side chain on ferriheme a3; heme b carrying ferroheme b's structure; and the
   ontology release dropping SMILES backslashes. These now generate
-  <code>src/data/change_requests/chebi/heme.kgcl</code>, which replaces the hand-written file.</li>
+  <code>src/data/change_requests/chebi/heme.kgcl</code>, which replaces the hand-written file.</p>
+</li>
 <li><strong>Grouping audit</strong> (from PR #109): the hand audit of 127 disagreements found ChEBI wrong or
   incomplete in about 61% of them. <strong>The per-item judgements of that audit were not preserved</strong>:
   only the totals and the cases named in <code>chebi-scratch/groupings/</code> survive. So the 61% figure
