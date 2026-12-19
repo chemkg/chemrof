@@ -1063,3 +1063,75 @@ def grouping_id(
         if canonical:
             row.append(json.dumps(forms[d["id"]], sort_keys=True, separators=(",", ":")))
         typer.echo("\t".join(row))
+
+
+@app.command(name="add")
+def add(
+    structures: Optional[list[str]] = typer.Argument(
+        None, help="SMILES, InChI or molfile paths. Omit and use --input for a batch."),
+    input_file: Optional[Path] = typer.Option(
+        None, "--input", "-i",
+        help="TSV with a header: 'label' and 'structure' (SMILES, InChI, or a molfile path "
+             "relative to the TSV); other columns ignored."),
+    reference: Path = typer.Option(
+        ..., "--reference", "-r",
+        help="Directory of ChEBI flat files (compounds, structures, chemical_data, relation .tsv.gz) "
+             "to check duplicates and place against."),
+    exclude: Optional[Path] = typer.Option(
+        None, "--exclude", help="File of ChEBI ids (one per line) to drop from the reference."),
+    config: Optional[Path] = typer.Option(
+        None, "--config", "-c",
+        help="Config file whose 'add:' and 'identifiers:' sections set the policies "
+             "(default: ./config.yaml if present, else built-in defaults)."),
+    llm: Optional[bool] = typer.Option(
+        None, "--llm/--no-llm", help="Override add.llm.enabled (LLM-proposed name and definition)."),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Write YAML here instead of stdout."),
+):
+    """Propose a ChEMROF record for each new structure.
+
+    Validates the structure, computes its descriptors, generates related forms,
+    checks it and its forms for duplicates by InChIKey, assigns an id through
+    the identifier policy, places it (grouping definitions and similarity-voted
+    parents), names it and drafts a definition.
+
+    Example:
+
+        chemrof add "CCC(=O)[O-]" -r chebi/flat_files
+    """
+    from chemrof.add.llm import AnthropicLLM
+    from chemrof.add.pipeline import add_structure
+    from chemrof.add.policy import AddPolicy
+    from chemrof.add.reference import ReferenceSet
+    from chemrof.grouping.evaluate import GroupingRegistry
+    from chemrof.identifier_policy import IdentifierPolicy
+
+    if config is None and Path("config.yaml").exists():
+        config = Path("config.yaml")
+    policy = AddPolicy.load(config, **{"llm.enabled": llm})
+    idp = IdentifierPolicy.load(config)
+    items: list[tuple[str, str]] = [(s, s) for s in structures or []]
+    if input_file is not None:
+        import csv
+
+        with open(input_file) as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                structure = row.get("structure") or row["smiles"]
+                if (input_file.parent / structure).is_file():
+                    structure = str(input_file.parent / structure)
+                items.append((row["label"], structure))
+    if not items:
+        raise typer.BadParameter("give structures as arguments or with --input")
+    excluded = Path(exclude).read_text().split() if exclude else []
+    ref = ReferenceSet.from_chebi_flat_files(reference, exclude=excluded)
+    registry = GroupingRegistry.from_directory(Path(policy.groupings)) if policy.groupings else None
+    client = AnthropicLLM(policy.llm) if policy.llm.enabled else None
+    records = []
+    for label, structure in items:
+        record = {"label": label, **add_structure(structure, ref, policy, idp, registry, client)}
+        records.append(record)
+        typer.echo(f"{label}\t{record['status']}\t{record['entity'].get('id')}\t{record['name']}", err=True)
+    text = yaml.safe_dump(records, sort_keys=False, allow_unicode=True)
+    if output:
+        output.write_text(text)
+    else:
+        typer.echo(text)

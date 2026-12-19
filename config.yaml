@@ -92,4 +92,43 @@ invariance:
   # Real limitations only, each with a note: {class_id, example_entity, variant, note}
   expected_failures: []
 
+# Curation policy for `chemrof add` (defaults illustrated). Read by
+# chemrof.add.policy; gen-project ignores this section.
+add:
+  generators: [stereo, salt, protonation]   # saturate generators; add tautomer to enumerate tautomers
+  max_rounds: 1                     # generations away from the input
+  max_siblings: 8                   # stereoisomers enumerated before falling back to the mirror family
+  fingerprint:
+    radius: 2
+    n_bits: 2048
+  neighbours:
+    vote: true                      # false: no similarity vote; placement by rules only
+    k: 10
+    min_similarity: 0.35
+    min_stars: 3
+    match_charge_sign: true
+    weight_power: 2.0
+    min_vote_share: 0.25
+    max_parents: 3
+    match_fragment_count: true
+    stereo_parent: true
+    stereo_parent_only: true
+    generated_stereo_parent: false   # true fixed T11 but displaced good parents on 9 other chiral entries
+  duplicates:
+    first_block: true
+    include_generated_forms: true
+  llm:
+    enabled: false
+    provider: anthropic
+    model: claude-sonnet-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 1024
+    # temperature: 0.0               # sent only if set; newer models reject it
+  groupings: src/data/examples/valid
+  grouping_parents: false           # propose the most specific grouping classes as parents
+  grouping_parent_prefixes: [CHEBI] # ... only these (chemrof helper classes are not proposed)
+  # ... never these: definitions that did not fit ChEBI's biogenetic intent
+  # (chebi-scratch/groupings/coverage.md)
+  grouping_parent_exclude: [CHEBI:25409, CHEBI:26935]   # monoterpenoid, tetraterpenoid
+  namers: [reference, derived, llm, iupac]
 ...
