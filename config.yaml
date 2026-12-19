@@ -102,6 +102,7 @@ add:
     radius: 2
     n_bits: 2048
   neighbours:
+    vote: true                      # false: no similarity vote; placement by rules only
     k: 10
     min_similarity: 0.35
     min_stars: 3
@@ -124,5 +125,10 @@ add:
     max_tokens: 1024
     # temperature: 0.0               # sent only if set; newer models reject it
   groupings: src/data/examples/valid
+  grouping_parents: false           # propose the most specific grouping classes as parents
+  grouping_parent_prefixes: [CHEBI] # ... only these (chemrof helper classes are not proposed)
+  # ... never these: definitions that did not fit ChEBI's biogenetic intent
+  # (chebi-scratch/groupings/coverage.md)
+  grouping_parent_exclude: [CHEBI:25409, CHEBI:26935]   # monoterpenoid, tetraterpenoid
   namers: [reference, derived, llm, iupac]
 ...

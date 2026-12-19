@@ -181,3 +181,44 @@ def test_generated_stereo_parent(ref: ReferenceSet, policy: AddPolicy):
     parent = rec["proposed_parents"][0]
     assert parent["source"].startswith("generated stereo-agnostic form")
     assert parent["inchikey"] == "WLAMNBDJUVNPJU-UHFFFAOYSA-N"
+
+
+@pytest.fixture
+def registry():
+    from chemrof.grouping.evaluate import GroupingRegistry
+
+    return GroupingRegistry([
+        {"id": "CHEBI:11", "type": "GroupingBySmarts", "name": "short-chain fatty acid", "genus": "CHEBI:23367",
+         "smarts_string": "[CH2][CX3](=O)[OX2H1]"},
+        {"id": "chemrof:Acid", "type": "GroupingBySmarts", "name": "acid helper", "genus": "CHEBI:23367",
+         "smarts_string": "[CX3](=O)[OX2H1]"},
+    ])
+
+
+@pytest.mark.parametrize("vote,grouping_parents,sources", [
+    (True, False, {"neighbour vote"}),
+    (False, True, {"grouping definition"}),
+    (False, False, set()),
+])
+def test_placement_sources(ref: ReferenceSet, registry, vote, grouping_parents, sources):
+    """Similarity voting and grouping-definition parents are switched independently."""
+    policy = AddPolicy.model_validate({"groupings": None, "grouping_parents": grouping_parents,
+                                       "neighbours": {"min_similarity": 0.2, "vote": vote}})
+    rec = add_structure("CCCCC(=O)O", ref, policy, registry=registry)  # pentanoic acid
+    assert {p["source"] for p in rec["proposed_parents"]} == sources
+    assert bool(rec["neighbours"]) == vote
+    if grouping_parents:  # the helper class is a member but has no CHEBI id, so it is not proposed
+        assert [p["id"] for p in rec["proposed_parents"]] == ["CHEBI:11"]
+
+
+def test_grouping_parent_exclude(ref: ReferenceSet, registry):
+    policy = AddPolicy.model_validate({"groupings": None, "grouping_parents": True, "neighbours": {"vote": False},
+                                       "grouping_parent_exclude": ["CHEBI:11"]})
+    assert add_structure("CCCCC(=O)O", ref, policy, registry=registry)["proposed_parents"] == []
+
+
+def test_stereo_parent_wins_over_groupings(ref: ReferenceSet, registry):
+    """With stereo_parent_only, a stereo-agnostic form in the reference is the only parent."""
+    policy = AddPolicy.model_validate({"groupings": None, "grouping_parents": True, "neighbours": {"vote": False}})
+    rec = add_structure("C[C@@H](N)C(=O)O", ref, policy, registry=registry)  # D-alanine
+    assert [p["id"] for p in rec["proposed_parents"]] == ["CHEBI:2"]

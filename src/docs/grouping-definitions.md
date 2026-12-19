@@ -62,8 +62,10 @@ The properties named in definitions are ChEMROF slots. `src/chemrof/grouping/pro
 computes them with RDKit:
 
 - whole molecule: `carbon_atom_count`, `heteroatom_count`, `ring_count`,
-  `aromatic_ring_count`, `elemental_charge`, `carbon_carbon_double_bond_count`,
-  `carbon_carbon_triple_bond_count`
+  `aromatic_ring_count`, `heterocyclic_ring_system_size` (rings in the largest ring system
+  with a ring heteroatom), `elemental_charge`, `carbon_carbon_double_bond_count`,
+  `carbon_carbon_triple_bond_count`, `longest_chain_carbon_number` (carbons in the largest
+  acyl carbon skeleton; defined when there are several)
 - characteristic (acyl) chain: `carbon_number`, `carbon_number_parity`, `is_branched`,
   `carbon_carbon_double_bond_number`, `carbon_carbon_triple_bond_number`. The chain is
   the carbon skeleton bonded to the carbonyl carbon of a carboxylic acid, carboxylate,

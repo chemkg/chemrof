@@ -12,6 +12,12 @@ Any subset can be overridden; unknown keys are an error.
 
 >>> AddPolicy.model_validate({"neighbours": {"k": 5}}).neighbours.k
 5
+
+Rules-only placement: no similarity vote, grouping classes proposed as parents.
+
+>>> p = AddPolicy.model_validate({"neighbours": {"vote": False}, "grouping_parents": True})
+>>> p.neighbours.vote, p.grouping_parents, p.grouping_parent_prefixes
+(False, True, ['CHEBI'])
 >>> AddPolicy.model_validate({"neighbors": {}})
 Traceback (most recent call last):
 ...
@@ -45,6 +51,9 @@ class FingerprintPolicy(_Strict):
 class NeighbourPolicy(_Strict):
     """How similar reference molecules vote for parents."""
 
+    #: similar reference molecules vote for parents; false leaves placement to rules
+    #: (grouping definitions and the stereo-parent rule)
+    vote: bool = True
     #: neighbours considered per query
     k: int = 10
     #: Tanimoto below this does not vote
@@ -106,6 +115,12 @@ class AddPolicy(_Strict):
     llm: LLMPolicy = LLMPolicy()
     #: directory of grouping definitions used for classification
     groupings: Optional[str] = "src/data/examples/valid"
+    #: propose the most specific grouping classes the structure satisfies as parents
+    grouping_parents: bool = False
+    #: ... only those whose id has one of these prefixes (helper classes are not proposed)
+    grouping_parent_prefixes: list[str] = Field(default_factory=lambda: ["CHEBI"])
+    #: ... never these (definitions known not to fit the class, e.g. biogenetic classes)
+    grouping_parent_exclude: list[str] = Field(default_factory=list)
     #: namers tried in order; the first that gives a name wins (``llm`` only if llm.enabled)
     #: reference: the name of an exact duplicate; derived: from a named conjugate,
     #: stereo parent or zwitterion partner; llm: the LLM proposal; iupac: openclatura

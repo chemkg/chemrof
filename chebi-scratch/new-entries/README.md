@@ -272,6 +272,146 @@ Full detail is in `records.comparison.tsv`, and the records themselves are in
    RDKit. The reference loader now falls back to the molfile, which turned
    two "no parent" results into correct ones (T08, T14).
 
+## Follow-up: placement by rules alone
+
+Question: if ChEMROF had grouping definitions for every class these entries need, how many
+would deterministic rules place correctly, with no similarity voting? Files are in `rules/`;
+`rules/results.md` has the full per-entry table.
+
+### What was added
+
+- **40 grouping definitions** for the ChEBI parents of the 22 entries that had none
+  (`parents_todo.py` lists all 51 parent links: 49 distinct parents, of which 4 are molecules,
+  i.e. stereo-agnostic or functional parents, and 5 were already defined). Plus 3 helper ChEBI
+  classes they refer to (icosanoid, hydroperoxyicosapentaenoic acid, β-D-glucosiduronic acid) and
+  3 counted groups (ether linkage, α-peptide linkage, hydroperoxy group). All use the existing
+  metaclasses: 32 `GroupingBySmarts`, 3 `GroupingByGenusAndGroupCount`, 2
+  `GroupingByGenusAndRangeRestriction`, 2 `GroupingByGenusAndDifferentiae`, 3
+  `AcidAnionGroupingClass`, 1 `GroupingByIntersection`.
+- **Two new computed properties** (schema slots + `properties.py`), because no existing one could
+  express the class:
+  - `heterocyclic_ring_system_size`, for *organic heterotetracyclic compound* (rings are counted
+    per ring system, not per molecule);
+  - `longest_chain_carbon_number`, for *icosanoid*: `carbon_number` is undefined when a molecule
+    has two acyl skeletons, as eoxin D4 (a cysteinylglycine conjugate) has.
+- **Policy switches** in the `add:` section of `config.yaml`, all off or empty by default except
+  the exclusion list:
+  - `neighbours.vote` turns similarity voting on or off;
+  - `grouping_parents` proposes the most specific grouping classes as parents;
+  - `grouping_parent_prefixes` (default `[CHEBI]`) keeps chemrof helper classes out;
+  - `grouping_parent_exclude` (default: monoterpenoid and tetraterpenoid, the two definitions that
+    did not fit in `../groupings/coverage.md`).
+- **Examples and benchmark.** Every definition has positive and negative classification
+  examples, drawn by `../groupings/benchmark.py --write-examples` from **release 250**
+  (`export_rel250.py`), so no blind-test entry can be an example. Recall against ChEBI is ≥ 0.9
+  for 34 of the 43 ChEBI classes (`groupings_benchmark.tsv`). The weakest is *icosanoid*
+  (0.42): ChEBI also files esters, amides and drug analogues there. *icosanoid anion* is 0.97.
+
+### Runs
+
+Same input, reference (rel250) and scoring (`compare.py`) as before; no LLM.
+
+| run | config | placement from |
+|---|---|---|
+| similarity | `config.yaml` (the earlier run, re-run on this branch: identical) | similarity vote + stereo-parent rule |
+| **rules** | `rules/config_rules.yaml` | grouping definitions + stereo-parent rule |
+| groupings only | `rules/config_groupings_only.yaml` | grouping definitions |
+| combined | `rules/config_combined.yaml` | all three |
+
+The stereo-parent rule is deterministic: an existing entry with the same InChIKey first block
+and no stereo becomes the only parent. It uses no similarity.
+
+### Results
+
+| run | exact | more specific | more general | wrong | none | all ChEBI parents found | ChEBI parent links found | proposals ChEBI does not make (true / convention / wrong) |
+|---|---|---|---|---|---|---|---|---|
+| similarity | 13 | 3 | 1 | 3 | 2 | 10/22 | 18/51 | 13 (judged in the table above) |
+| **rules** | **20** | 0 | 1 | 1 | 0 | **19/22** | **48/51** | 41 (13 / 28 / 0) |
+| groupings only | 17 | 0 | 4 | 1 | 0 | 16/22 | 45/51 | 45 (17 / 28 / 0) |
+| combined | 19 | 2 | 1 | 0 | 0 | 20/22 | 49/51 | 51 (10 / 28 / 13 votes not judged) |
+
+Entry columns give the best verdict over each entry's proposals. "All ChEBI parents found" means
+every ChEBI parent was proposed or a class below it was. I judged every rule-proposed parent ChEBI
+does not make (`rules/adjudication.tsv`): **true** means the structure meets the class definition
+and ChEBI does not assert it; **convention** means it is true by the definition text but ChEBI
+does not classify such entities there. Most conventions are functional-group classes for ions,
+salts and the CoA part of acyl-CoAs (e.g. *secondary alcohol* for an anion). No rule proposal was
+chemically wrong.
+
+The three entries rules do not get exactly right:
+
+- **T05** Nα-acetyl-L-arginine zwitterion: *amino-acid zwitterion* is missed. The existing
+  *amino acid* definition counts amine nitrogens, and this molecule has only an amide nitrogen
+  and a guanidino group. ChEBI counts it as an amino acid.
+- **T06** oprozomib: *diether* is missed, correctly. It has three ether linkages (two methyl
+  ethers and the epoxide), so ChEBI's parent is wrong (finding recorded).
+- **T11** (S,S)-darolutamide: ChEBI's parent is the stereo-agnostic molecule it created in the
+  same release. Rules give that molecule's classes (more general). Proposing the generated
+  stereo-agnostic form is `generated_stereo_parent`, which stays off for the reasons above.
+
+### How much to read into 20/22
+
+- **The definitions were written for these entries' parents**, knowing what the parents were.
+  So this measures whether ChEBI's classes can be written as rules and whether the rules then
+  place new entries correctly. It does not measure coverage. Before this work, 5 of the 49
+  parents had definitions; coverage is the real gap.
+- Each definition was written from ChEBI's definition text and tuned only against the rel250
+  benchmark, with three exceptions prompted by test-entry results:
+  - the longest-chain property (eoxin D4, T10);
+  - excluding acetal oxygens from *ether* (the CoA ribose, T02; ChEBI does not call glycosides
+    ethers);
+  - the default `grouping_parent_exclude` (*monoterpenoid* on T18, already known not to fit).
+
+  Without them the rules run scored 19 exact, 2 wrong and 1 more general.
+- Rules propose many more parents than ChEBI asserts: about 4.2 per entry, against 2.3 for ChEBI.
+  About two thirds of the extras are ChEBI conventions, not errors. If ChEMROF wants to match
+  ChEBI's practice, "no functional-group classes for ions and salts" can be a policy option.
+
+### Findings
+
+Writing and benchmarking these definitions turned up errors in ChEBI. Two kinds were recorded in
+`src/data/findings/chebi.tsv`, with KGCL in
+`src/data/change_requests/chebi/blind-test-parents.kgcl`:
+
+- **15 by hand** (`topic: blind-test-parents`, PROBABLE), each re-checked against the release
+  258 flat files. They are listed in the PR description.
+- **33 SUSPECTED MISSING_IS_A** from `chemrof findings detect-groupings` on the new definitions'
+  negative examples (e.g. (2E)-pentenoyl-CoA is not a *trans-2-enoyl-CoA* in ChEBI). Icosanoid,
+  primary amino compound and acetamides are excluded in the detector policy, as approximate or
+  convention-bound.
+
+### Where this moves in chebi-next
+
+chebi-next (cmungall/chebi-next PR #1) will hold grouping definitions and findings. These files
+would move:
+
+| here (chemrof) | chebi-next |
+|---|---|
+| the 46 new `src/data/examples/valid/*.yaml` definitions | `curation/groupings/<branch>/<slug>.yaml` (with a `type:` line) |
+| new rows in `src/data/findings/chebi.tsv`, the detector exclusions in `policy.yaml` | `curation/findings/` |
+| `src/data/change_requests/chebi/blind-test-parents.kgcl` | generated there from the findings |
+
+The evaluator, the two new properties and their schema slots, and the `chemrof add` policy
+switches are code and schema, so they stay in chemrof.
+
+### Reproduce
+
+```bash
+E=chebi-scratch/new-entries
+uv run python $E/parents_todo.py $E/data
+uv run python $E/export_rel250.py $E/data/rel250 $E/data/rel250/export
+uv run python chebi-scratch/groupings/benchmark.py src/data/examples/valid $E/data/rel250/export \
+    -o $E/groupings_benchmark.tsv --only <the new CHEBI ids>   # add --write-examples for new files
+for c in rules groupings_only combined; do
+  uv run chemrof add -i $E/blind_input.tsv -r $E/data/rel250 --exclude $E/exclude.txt --no-llm \
+      -c $E/rules/config_$c.yaml -o $E/rules/records_$c.yaml
+  uv run python $E/compare.py $E/rules/records_$c.yaml $E/data
+done
+uv run chemrof add -i $E/blind_input.tsv -r $E/data/rel250 --exclude $E/exclude.txt --no-llm -o $E/rules/records_similarity.yaml
+uv run python $E/compare.py $E/rules/records_similarity.yaml $E/data
+uv run python $E/rules/report.py
+```
+
 ## Reproduce
 
 ```bash

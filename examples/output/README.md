@@ -229,6 +229,46 @@ min_value: 2
 name: polyol
 
 ```
+## GroupingBySmarts-hydrochloride
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:64700
+  expected_member: true
+  name: trimethylamine hydrochloride
+  smiles_string: CN(C)C.Cl
+- example_entity: CHEBI:73759
+  expected_member: true
+  name: 1,2-dimethylhydrazine dihydrochloride
+  smiles_string: CNNC.Cl.Cl
+- example_entity: CHEBI:30255
+  expected_member: false
+  name: "sulfidocarbonate(\u20221\u2212)"
+  smiles_string: '[C-]=S'
+- example_entity: CHEBI:18721
+  expected_member: false
+  name: 3-chloropropane-1,2-diol
+  smiles_string: OCC(O)CCl
+- example_entity: CHEBI:156302
+  expected_member: true
+  known_definition_disagreement: true
+  name: (aminooxy)acetic acid hemihydrochloride
+  smiles_string: Cl.NOCC(=O)O.NOCC(=O)O
+- example_entity: CHEBI:201457
+  expected_member: false
+  known_definition_disagreement: true
+  name: Blasticidin S Hydrochloride
+  smiles_string: CN(CCC(N)CC(=O)NC1C=CC(n2ccc(N)nc2=O)OC1C(=O)O)C(=N)N.Cl
+  upstream_finding: chemrof.finding:5uipkjjvql
+description: 'A salt of hydrochloric acid with an organic base: a free chloride or
+  HCl component alongside an organic component that has a basic nitrogen (not a quaternary
+  one: the chloride of a quaternary cation is not a hydrochloride).'
+genus: CHEBI:50860
+id: CHEBI:36807
+name: hydrochloride
+smarts_string: '[Cl;D0;+0,-1].[#6]~[#7;!$([#7+;H0])]'
+
+```
 ## GroupingByGenusAndGroupCount-hydroxy_monocarboxylic_acid
 ### Input
 ```yaml
@@ -498,6 +538,45 @@ id: CHEBI:28965
 max_value: 2
 min_value: 2
 name: dicarboxylic acid dianion
+
+```
+## GroupingBySmarts-tertiary_amino_compound
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:18139
+  expected_member: true
+  name: trimethylamine
+  smiles_string: CN(C)C
+- example_entity: CHEBI:140560
+  expected_member: true
+  name: N-Ethyl-N-methyl-1,2-ethanediamine
+  smiles_string: CCN(C)CCN
+- example_entity: CHEBI:85259
+  expected_member: false
+  name: diethylamine
+  smiles_string: CCNCC
+- example_entity: CHEBI:39478
+  expected_member: false
+  name: buta-1,3-diene
+  smiles_string: C=CC=C
+- example_entity: CHEBI:185135
+  expected_member: true
+  known_definition_disagreement: true
+  name: 1-(1,2-Diphosphanylethyl)pyrrolidin-2-one
+  smiles_string: O=C1CCCN1C(P)CP
+- example_entity: CHEBI:81979
+  expected_member: false
+  known_definition_disagreement: true
+  name: Trietazine
+  smiles_string: CCNc1nc(Cl)nc(N(CC)CC)n1
+  upstream_finding: chemrof.finding:ngeyo6tmdz
+description: A compound with a non-aromatic amine nitrogen (not an amide, imide or
+  N-heteroatom nitrogen) carrying three carbon substituents.
+genus: CHEBI:50860
+id: CHEBI:50996
+name: tertiary amino compound
+smarts_string: '[NX3H0;!$(N[#6]=[O,S,N]);!$(N~[!#6;!#1]);!a]([#6])([#6])[#6]'
 
 ```
 ## GroupingByGenusAndGroupCount-nucleotide
@@ -772,6 +851,45 @@ genus: CHEBI:33704
 id: CHEBI:15705
 name: L-alpha-amino acid
 smarts_string: '[#6][C@H]([NX3;!$(N[#6]=[O,S,N])])C(=O)[OX2H1]'
+
+```
+## GroupingBySmarts-sulfoxide
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:28262
+  expected_member: true
+  name: dimethyl sulfoxide
+  smiles_string: CS(C)=O
+- example_entity: CHEBI:8475
+  expected_member: true
+  name: propanethial <em>S</em>-oxide
+  smiles_string: CCC=S=O
+- example_entity: CHEBI:17790
+  expected_member: false
+  name: methanol
+  smiles_string: CO
+- example_entity: CHEBI:16133
+  expected_member: false
+  name: cyclopentanol
+  smiles_string: OC1CCCC1
+- example_entity: CHEBI:91021
+  expected_member: true
+  known_definition_disagreement: true
+  name: <em>S</em>-propyl propanethiosulfinate
+  smiles_string: CCCSS(=O)CCC
+- example_entity: CHEBI:227766
+  expected_member: false
+  known_definition_disagreement: true
+  name: Cyclosulfoxicurvularin
+  smiles_string: C[C@H]1CCCC2C(C(=O)c3c(O)cc(O)cc3CC(=O)O1)C(O)(C(=O)O)CS2=O
+  upstream_finding: chemrof.finding:qo4ifmt3ts
+description: A compound with an R2S=O group (R = carbon, drawn as S=O or as the charge-separated
+  [S+][O-]) or an R2C=S=O group (a sulfine).
+genus: CHEBI:50860
+id: CHEBI:22063
+name: sulfoxide
+smarts_string: '[#6]~[$([SX3](=[OX1])([#6])[#6]),$([SX3+]([OX1-])([#6])[#6]),$([SX2](=[OX1])=[#6])]'
 
 ```
 ## GroupingByGenusAndGroupCount-monocarboxylic_acid
@@ -1399,6 +1517,43 @@ name: hydroxy group
 type: chemrof:FunctionalGroup
 
 ```
+## AcidAnionGroupingClass-icosanoid_anion
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:194408
+  expected_member: true
+  name: "10(11)-epoxy-12-hydroxy-(14<i>Z</i>)-icosenoate(1\u2212)"
+  smiles_string: CCCCC/C=C\CC(O)C1OC1CCCCCCCCC(=O)[O-]
+- example_entity: CHEBI:194409
+  expected_member: true
+  name: "14(15)-epoxy-12-hydroxy-(10<i>E</i>)-icosenoate(1\u2212)"
+  smiles_string: CCCCCC1OC1CC(O)/C=C/CCCCCCCCC(=O)[O-]
+- example_entity: CHEBI:174846
+  expected_member: false
+  name: 5-Hexyltetrahydro-2-furanoctanoic acid
+  smiles_string: CCCCCCC1CCC(CCCCCCCC(=O)O)O1
+- example_entity: CHEBI:180274
+  expected_member: false
+  name: (17<i>Z</i>)-icosenoic acid
+  smiles_string: CC/C=C\CCCCCCCCCCCCCCCC(=O)O
+- example_entity: CHEBI:32420
+  expected_member: true
+  known_definition_disagreement: true
+  name: gadoleate
+  smiles_string: CCCCCCCCCC/C=C\CCCCCCCC(=O)[O-]
+- example_entity: CHEBI:747287
+  expected_member: false
+  known_definition_disagreement: true
+  name: 8-iso-prostaglandin A1(1-)
+  smiles_string: CCCCC[C@H](O)/C=C/[C@H]1C=CC(=O)[C@H]1CCCCCCC(=O)[O-]
+  upstream_finding: chemrof.finding:innfnafw64
+conjugate_base_of: CHEBI:23899
+description: The conjugate base of an icosanoid.
+id: CHEBI:62937
+name: icosanoid anion
+
+```
 ## GroupingBySmarts-organic_phosphate
 ### Input
 ```yaml
@@ -1435,6 +1590,40 @@ genus: CHEBI:50860
 id: CHEBI:25703
 name: organic phosphate
 smarts_string: '[PX4](=O)([OX2,OX1-])([OX2,OX1-])[OX2][#6]'
+
+```
+## GroupingBySmarts-monochlorobenzenes
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:28097
+  expected_member: true
+  name: chlorobenzene
+  smiles_string: Clc1ccccc1
+- example_entity: CHEBI:47083
+  expected_member: true
+  name: 2-chlorophenol
+  smiles_string: Oc1ccccc1Cl
+- example_entity: CHEBI:47870
+  expected_member: false
+  name: (methylthio)acetic acid
+  smiles_string: CSCC(=O)O
+- example_entity: CHEBI:228990
+  expected_member: false
+  name: 2-Methanol tetrahydropyran
+  smiles_string: OCC1CCCCO1
+- example_entity: CHEBI:93856
+  expected_member: false
+  known_definition_disagreement: true
+  name: 2-(tert-butylamino)-1-(2-chlorophenyl)ethanol
+  smiles_string: CC(C)(C)NCC(O)c1ccccc1Cl
+  upstream_finding: chemrof.finding:xtonyacwcy
+description: A compound with a benzene ring not fused to another aromatic ring that
+  carries exactly one chlorine.
+genus: CHEBI:50860
+id: CHEBI:83403
+name: monochlorobenzenes
+smarts_string: Cl[c;!$(c(:a)(:a):a)]1[c;!$(c(:a)(:a):a);!$(cCl)][c;!$(c(:a)(:a):a);!$(cCl)][c;!$(c(:a)(:a):a);!$(cCl)][c;!$(c(:a)(:a):a);!$(cCl)][c;!$(c(:a)(:a):a);!$(cCl)]1
 
 ```
 ## Protein-insulin
@@ -1618,6 +1807,44 @@ differentiae:
 genus: CHEBI:24632
 id: CHEBI:35189
 name: sesquiterpene
+
+```
+## GroupingBySmarts-acetamides
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:87370
+  expected_member: true
+  name: <em>N</em>-ethylacetamide
+  smiles_string: CCNC(C)=O
+- example_entity: CHEBI:35414
+  expected_member: true
+  name: "<em>N</em>-monoacetylalkane-\u03B1,\u03C9-diamine"
+  smiles_string: CC(=O)NCCCN
+- example_entity: CHEBI:195165
+  expected_member: false
+  name: 2-Thioxotetrahydro-1,3-oxazole
+  smiles_string: S=C1NCCO1
+- example_entity: CHEBI:18554
+  expected_member: false
+  name: (2<i>Z</i>)-hexenal
+  smiles_string: CCC/C=C\C=O
+- example_entity: CHEBI:27856
+  expected_member: true
+  known_definition_disagreement: true
+  name: acetamide
+  smiles_string: CC(N)=O
+- example_entity: CHEBI:226343
+  expected_member: false
+  known_definition_disagreement: true
+  name: Trichocyclodipeptide C
+  smiles_string: CC(=O)NCCC[C@@H]1NC(=O)[C@H](CCCNC(=O)C=C(C)CCOC(C)=O)NC1=O
+description: 'A compound RNHC(=O)CH3: an acetyl group on a nitrogen carrying one carbon
+  substituent and one hydrogen.'
+genus: CHEBI:50860
+id: CHEBI:22160
+name: acetamides
+smarts_string: '[CH3][CX3](=[OX1])[NX3H1][#6]'
 
 ```
 ## GroupingByGenusAndGroupCount-tricarboxylic_acid_trianion
@@ -1870,6 +2097,34 @@ id: chemrof:TricarboxylicAcidAnion
 name: tricarboxylic acid anion
 
 ```
+## AcidAnionGroupingClass-hydroperoxyicosapentaenoate
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:134056
+  expected_member: true
+  name: (5<i>Z</i>,9<i>E</i>,11<i>Z</i>,14<i>Z</i>,17<i>Z</i>)-8-hydroperoxyicosapentaenoate
+  smiles_string: CC/C=C\C/C=C\C/C=C\C=C\C(C/C=C\CCCC(=O)[O-])OO
+- example_entity: CHEBI:145815
+  expected_member: true
+  name: "5-hydroperoxy-(6<i>E</i>,8<i>Z</i>,11<i>Z</i>,14<i>Z</i>,17<i>Z</i>)-icosapentaenoate(1\u2212\
+    )"
+  smiles_string: CC/C=C\C/C=C\C/C=C\C/C=C\C=C\C(CCCC(=O)[O-])OO
+- example_entity: CHEBI:78909
+  expected_member: false
+  name: 12-HPEPE
+  smiles_string: CC/C=C\C/C=C\CC(/C=C/C=C\C/C=C\CCCC(=O)O)OO
+- example_entity: CHEBI:138565
+  expected_member: false
+  name: (5<i>Z</i>,8<i>Z</i>,11<i>Z</i>,14<i>Z</i>,16<i>E</i>,18<i>R</i>)-18-hydroperoxyicosapentaenoic
+    acid
+  smiles_string: CC[C@H](/C=C/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)O)OO
+conjugate_base_of: CHEBI:138392
+description: The conjugate base of a hydroperoxyicosapentaenoic acid.
+id: CHEBI:131876
+name: hydroperoxyicosapentaenoate
+
+```
 ## AtomCation-sodium
 ### Input
 ```yaml
@@ -2076,6 +2331,45 @@ name: secondary alcohol
 smarts_string: '[OX2H1][CX4H1]([#6])[#6]'
 
 ```
+## GroupingBySmarts-aromatic_amine
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:38616
+  expected_member: true
+  name: pyrimidin-4-amine
+  smiles_string: Nc1ccncn1
+- example_entity: CHEBI:87539
+  expected_member: true
+  name: 1,5-diaminotetrazole
+  smiles_string: Nc1nnnn1N
+- example_entity: CHEBI:136519
+  expected_member: false
+  name: <em>n</em>-butyl isocyanate
+  smiles_string: CCCCN=C=O
+- example_entity: CHEBI:89540
+  expected_member: false
+  name: methyl propenyl ketone
+  smiles_string: CC=CC(C)=O
+- example_entity: CHEBI:173335
+  expected_member: true
+  known_definition_disagreement: true
+  name: 4-Hydroxybenzylamine
+  smiles_string: NCc1ccc(O)cc1
+- example_entity: CHEBI:40526
+  expected_member: false
+  known_definition_disagreement: true
+  name: 9-methyladenine
+  smiles_string: Cn1cnc2c(N)ncnc21
+  upstream_finding: chemrof.finding:7xzxdeqcpt
+description: A compound with a non-aromatic amine nitrogen (not an amide, imide or
+  N-heteroatom nitrogen) bonded directly to an aromatic ring atom.
+genus: CHEBI:50860
+id: CHEBI:33860
+name: aromatic amine
+smarts_string: '[NX3;!$(N[#6]=[O,S,N]);!$(N~[!#6;!#1]);!a]-a'
+
+```
 ## GroupingBySmarts-ribonucleotide
 ### Input
 ```yaml
@@ -2241,6 +2535,40 @@ smiles_string: C=CC1=C(C)C2=Cc3c([C@@H](O)CC/C=C(\C)CC/C=C(\C)CCC=C(C)C)c(C)c4[n
 type: chemrof:NetUnchargedMolecule
 
 ```
+## GroupingBySmarts-enamide
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:28619
+  expected_member: true
+  name: acrylamide
+  smiles_string: C=CC(N)=O
+- example_entity: CHEBI:51759
+  expected_member: true
+  name: methacrylamide
+  smiles_string: C=C(C)C(N)=O
+- example_entity: CHEBI:85259
+  expected_member: false
+  name: diethylamine
+  smiles_string: CCNCC
+- example_entity: CHEBI:35687
+  expected_member: false
+  name: butan-2-ol
+  smiles_string: CCC(C)O
+- example_entity: CHEBI:216322
+  expected_member: false
+  known_definition_disagreement: true
+  name: Spirobrocazine C
+  smiles_string: O=C1N[C@@]2(Cc3ccccc3O2)C(=O)N/C1=C\c1ccccc1O
+  upstream_finding: chemrof.finding:xj3y3rarb5
+description: 'An alpha,beta-unsaturated carboxamide: a C=C double bond (not aromatic)
+  conjugated with an amide C=O.'
+genus: CHEBI:50860
+id: CHEBI:51751
+name: enamide
+smarts_string: '[C]=[C][CX3](=[OX1])[NX3]'
+
+```
 ## IsomeraseReaction-glucose_isomerase
 ### Input
 ```yaml
@@ -2397,6 +2725,84 @@ is_organic: false
 name: water
 smiles_string: O
 type: chemrof:Molecule
+
+```
+## GroupingBySmarts-nitrile
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:38472
+  expected_member: true
+  name: acetonitrile
+  smiles_string: CC#N
+- example_entity: CHEBI:137685
+  expected_member: true
+  name: glycolonitrile
+  smiles_string: N#CCO
+- example_entity: CHEBI:145240
+  expected_member: false
+  name: 2-methylpyrrolidine
+  smiles_string: CC1CCCN1
+- example_entity: CHEBI:180388
+  expected_member: false
+  name: delta-hexenoic acid
+  smiles_string: C=CCCCC(=O)O
+- example_entity: CHEBI:16698
+  expected_member: true
+  known_definition_disagreement: true
+  name: cyanamide
+  smiles_string: N#CN
+- example_entity: CHEBI:111288
+  expected_member: false
+  known_definition_disagreement: true
+  name: 2-phenyl-5-(1-piperidinyl)-4-triazolecarbonitrile
+  smiles_string: N#Cc1nn(-c2ccccc2)nc1N1CCCCC1
+  upstream_finding: chemrof.finding:dinnybw4jr
+description: A compound RC#N in which R is carbon.
+genus: CHEBI:50860
+id: CHEBI:18379
+name: nitrile
+smarts_string: '[#6][CX2]#[NX1]'
+
+```
+## GroupingBySmarts-diamino_1_3_5_triazine
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:38071
+  expected_member: true
+  name: 1,3,5-triazine-2,4-diamine
+  smiles_string: Nc1ncnc(N)n1
+- example_entity: CHEBI:28646
+  expected_member: true
+  name: ammeline
+  smiles_string: Nc1nc(N)nc(O)n1
+- example_entity: CHEBI:182770
+  expected_member: false
+  name: 3,6-Dihydro-2H-pyran-2-one
+  smiles_string: O=C1CC=CCO1
+- example_entity: CHEBI:88863
+  expected_member: false
+  name: (<i>E</i>)-3-octene
+  smiles_string: CC/C=C/CCCC
+- example_entity: CHEBI:145551
+  expected_member: true
+  known_definition_disagreement: true
+  name: ethametsulfuron
+  smiles_string: CCOc1nc(NC)nc(NC(=O)NS(=O)(=O)c2ccccc2C(=O)O)n1
+- example_entity: CHEBI:107859
+  expected_member: false
+  known_definition_disagreement: true
+  name: 3-(methoxymethyl)-2-benzofurancarboxylic acid [4-amino-6-(2-methylanilino)-1,3,5-triazin-2-yl]methyl
+    ester
+  smiles_string: COCc1c(C(=O)OCc2nc(N)nc(Nc3ccccc3C)n2)oc2ccccc12
+  upstream_finding: chemrof.finding:hcr34sck7m
+description: A 1,3,5-triazine with amino groups (primary, secondary or tertiary amine
+  nitrogens) on exactly two of its three ring carbons.
+genus: CHEBI:50860
+id: CHEBI:38170
+name: diamino-1,3,5-triazine
+smarts_string: '[NX3;!$(N[#6]=[O,S,N]);!$(N~[!#6;!#1]);!a]-c1nc(-[NX3;!$(N[#6]=[O,S,N]);!$(N~[!#6;!#1]);!a])n[c;!$(c-[NX3;!$(N[#6]=[O,S,N]);!$(N~[!#6;!#1]);!a])]n1'
 
 ```
 ## GroupingByGenusAndPropertyValue-branched_chain_fatty_acid
@@ -2621,6 +3027,44 @@ smiles_string: CC1=C(CCC(=O)O)C2=[N+]3C1=Cc1c(C)c(C(C)S)c4[n]1[Fe-2]31[n]3c(c(C)
 type: chemrof:NetUnchargedMolecule
 
 ```
+## GroupingBySmarts-organofluorine_compound
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:191412
+  expected_member: true
+  name: 2-aminoacetyl fluoride
+  smiles_string: NCC(=O)F
+- example_entity: CHEBI:38866
+  expected_member: true
+  name: tetrafluoroethene
+  smiles_string: FC(F)=C(F)F
+- example_entity: CHEBI:18721
+  expected_member: false
+  name: 3-chloropropane-1,2-diol
+  smiles_string: OCC(O)CCl
+- example_entity: CHEBI:229308
+  expected_member: false
+  name: Methylacrylonitrile
+  smiles_string: C=C(C)C#N
+- example_entity: CHEBI:192483
+  expected_member: true
+  known_definition_disagreement: true
+  name: BAY-826
+  smiles_string: Cc1cc(C)c(-n2ccn3nc(-c4cccnc4)cc23)cc1NC(=O)c1cc(C#N)cc(S(F)(F)(F)(F)F)c1
+- example_entity: CHEBI:91578
+  expected_member: false
+  known_definition_disagreement: true
+  name: 2-amino-4-[4-(2-bromo-4,5-difluorophenoxy)anilino]-4-oxobutanoic acid
+  smiles_string: NC(CC(=O)Nc1ccc(Oc2cc(F)c(F)cc2Br)cc1)C(=O)O
+  upstream_finding: chemrof.finding:yztelchcpx
+description: A compound with at least one carbon-fluorine bond.
+genus: CHEBI:50860
+id: CHEBI:37143
+name: organofluorine compound
+smarts_string: '[#6]F'
+
+```
 ## GroupingByGenusAndRangeRestriction-medium_chain_fatty_acyl_coa
 ### Input
 ```yaml
@@ -2704,6 +3148,45 @@ subtype_of:
 - CHEBI:37554
 
 ```
+## GroupingBySmarts-benzimidazoles
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:228724
+  expected_member: true
+  name: 1H-benzo[d]imidazole-2-thiol
+  smiles_string: S=c1nc2ccccc2n1
+- example_entity: CHEBI:194592
+  expected_member: true
+  name: 2-Amino-1-methylbenzimidazole
+  smiles_string: Cn1c(N)nc2ccccc21
+- example_entity: CHEBI:43799
+  expected_member: false
+  name: butan-1-amine
+  smiles_string: CCCCN
+- example_entity: CHEBI:143332
+  expected_member: false
+  name: 1-hydroxy-1,2,4-triazole
+  smiles_string: On1cncn1
+- example_entity: CHEBI:36623
+  expected_member: true
+  known_definition_disagreement: true
+  name: 4<em>H</em>-benzimidazole
+  smiles_string: C1=CCC2=NC=NC2=C1
+- example_entity: CHEBI:107961
+  expected_member: false
+  known_definition_disagreement: true
+  name: 3-methyl-1-(3-propan-2-yloxypropylamino)-4-pyrido[1,2-a]benzimidazolecarbonitrile
+  smiles_string: Cc1cc(NCCCOC(C)C)n2c(nc3ccccc32)c1C#N
+  upstream_finding: chemrof.finding:sn2yulf2se
+description: A compound with a benzene ring fused to an imidazole ring (the imidazole
+  may be partly saturated or carry an oxo group, as in benzimidazol-2-ones).
+genus: CHEBI:50860
+id: CHEBI:22715
+name: benzimidazoles
+smarts_string: '[#6]1~[#7]~c2ccccc2~[#7]~1'
+
+```
 ## GroupingByGenusAndRangeRestriction-monounsaturated_fatty_acid
 ### Input
 ```yaml
@@ -2780,6 +3263,34 @@ genus: CHEBI:24278
 id: CHEBI:22798
 name: beta-D-glucoside
 smarts_string: '[#6][OX2][C@@H]1O[C@H](C[OX2])[C@@H]([OX2])[C@H]([OX2])[C@H]1[OX2]'
+
+```
+## GroupingBySmarts-2_bromocarboxylic_acid
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:64206
+  expected_member: true
+  name: bromochloroacetic acid
+  smiles_string: O=C(O)C(Cl)Br
+- example_entity: CHEBI:90124
+  expected_member: true
+  name: dibromoacetic acid
+  smiles_string: O=C(O)C(Br)Br
+- example_entity: CHEBI:30768
+  expected_member: false
+  name: propionic acid
+  smiles_string: CCC(=O)O
+- example_entity: CHEBI:138669
+  expected_member: false
+  name: "<em>N</em>-methyl-\u03B2-alanine"
+  smiles_string: CNCCC(=O)O
+description: A carboxylic acid in which the carbon bearing the carboxy group carries
+  a bromine.
+genus: CHEBI:33575
+id: CHEBI:134367
+name: 2-bromocarboxylic acid
+smarts_string: Br[CX4][CX3](=[OX1])[OX2H1]
 
 ```
 ## AcidAnionGroupingClass-acyl_coa_oxoanion
@@ -3001,6 +3512,56 @@ name: carboxylic ester
 smarts_string: '[CX3;$(C[#6]),$([CH1])](=O)[OX2][#6]'
 
 ```
+## MolecularComponentGroupingClass-alpha_peptide_linkage
+### Input
+```yaml
+description: An amide bond joining the carbonyl of one alpha-amino-acid residue to
+  the alpha-amino nitrogen of the next. Counted on the nitrogen of the first residue,
+  so each linkage is counted once.
+id: chemrof:AlphaPeptideLinkage
+name: alpha-peptide linkage
+smarts_string: '[NX3,NX4+][CX4][CX3](=[OX1])[NX3][CX4][CX3]=[OX1]'
+
+```
+## GroupingBySmarts-methyl_sulfide
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:231886
+  expected_member: true
+  name: ethyl methyl sulfide
+  smiles_string: CCSC
+- example_entity: CHEBI:49019
+  expected_member: true
+  name: 3-methylthiopropanol
+  smiles_string: CSCCCO
+- example_entity: CHEBI:140437
+  expected_member: false
+  name: 3-methylamino-1,2-propanediol
+  smiles_string: CNCC(O)CO
+- example_entity: CHEBI:16668
+  expected_member: false
+  name: hypotaurine
+  smiles_string: NCCS(=O)O
+- example_entity: CHEBI:38534
+  expected_member: true
+  known_definition_disagreement: true
+  name: 1-(methylsulfanyl)acetaldoxime
+  smiles_string: CSC(C)=NO
+- example_entity: CHEBI:179052
+  expected_member: false
+  known_definition_disagreement: true
+  name: 1,2-Bis(methylthio)ethane
+  smiles_string: CSCCSC
+  upstream_finding: chemrof.finding:yxhloogz7w
+description: 'An aliphatic sulfide with a methyl group on the sulfur: CH3-S-C, where
+  the other carbon is not aromatic and not an acyl or thioacyl carbon.'
+genus: CHEBI:50860
+id: CHEBI:86315
+name: methyl sulfide
+smarts_string: '[CH3][SX2][C;!$(C=[O,S,N])]'
+
+```
 ## GroupingBySmarts-glyceride
 ### Input
 ```yaml
@@ -3032,6 +3593,33 @@ genus: CHEBI:50860
 id: CHEBI:47778
 name: glyceride
 smarts_string: '[$([CX3](=O)([#6])O[CH2][CH1]([OX2])[CH2][OX2]),$([CX3](=O)([#6])O[CH1]([CH2][OX2])[CH2][OX2])]'
+
+```
+## GroupingBySmarts-organic_trisulfide
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:4614
+  expected_member: true
+  name: Dimethyl trisulfide
+  smiles_string: CSSSC
+- example_entity: CHEBI:173584
+  expected_member: true
+  name: Ethyl methyl trisulfide
+  smiles_string: CCSSSC
+- example_entity: CHEBI:48362
+  expected_member: false
+  name: but-1-ene
+  smiles_string: C=CCC
+- example_entity: CHEBI:28217
+  expected_member: false
+  name: acrylonitrile
+  smiles_string: C=CC#N
+description: A compound of structure R1SSSR2 in which R1 and R2 are organic groups.
+genus: CHEBI:50860
+id: CHEBI:78493
+name: organic trisulfide
+smarts_string: '[#6][SX2][SX2][SX2][#6]'
 
 ```
 ## GroupingBySmarts-aldehyde
@@ -3070,6 +3658,47 @@ genus: CHEBI:50860
 id: CHEBI:17478
 name: aldehyde
 smarts_string: '[$([CX3H1](=O)[#6]),$([CX3H2]=O)]'
+
+```
+## GroupingByGenusAndGroupCount-diether
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:42263
+  expected_member: true
+  name: 1,2-dimethoxyethane
+  smiles_string: COCCOC
+- example_entity: CHEBI:44836
+  expected_member: true
+  name: 2-(2-methoxyethoxy)ethanol
+  smiles_string: COCCOCCO
+- example_entity: CHEBI:46788
+  expected_member: false
+  name: 2-ethoxyethanol
+  smiles_string: CCOCCO
+- example_entity: CHEBI:46807
+  expected_member: false
+  name: diethylene glycol
+  smiles_string: OCCOCCO
+- example_entity: CHEBI:48341
+  expected_member: true
+  known_definition_disagreement: true
+  name: dimethoxymethane
+  smiles_string: COCOC
+- example_entity: CHEBI:195270
+  expected_member: false
+  known_definition_disagreement: true
+  name: Ethanol, 2-(2-butoxyethoxy)-
+  smiles_string: CCCCOCCOCCO
+  upstream_finding: chemrof.finding:vkostq7flr
+counted_group: chemrof:EtherLinkage
+description: An ether with exactly two ether linkages. Epoxide and other cyclic ether
+  oxygens count as ether linkages.
+genus: CHEBI:25698
+id: CHEBI:46786
+max_value: 2
+min_value: 2
+name: diether
 
 ```
 ## GroupingByGenusAndRangeRestriction-c27_steroid
@@ -3438,6 +4067,41 @@ id: chemrof:DicarboxylicAcidAnion
 name: dicarboxylic acid anion
 
 ```
+## GroupingByIntersection-hydroxy_polyunsaturated_fatty_acid_anion
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:67152
+  expected_member: true
+  name: (2<i>Z</i>)-2-hydroxypenta-2,4-dienoate
+  smiles_string: C=C/C=C(\O)C(=O)[O-]
+- example_entity: CHEBI:132026
+  expected_member: true
+  name: "20-HETrE(1\u2212)"
+  smiles_string: O=C([O-])CCC/C=C\C/C=C\C/C=C\CCCCCCCCO
+- example_entity: CHEBI:16724
+  expected_member: false
+  name: 4-hydroxybutyrate
+  smiles_string: O=C([O-])CCCO
+- example_entity: CHEBI:32383
+  expected_member: false
+  name: 6-hydroxyhexanoate
+  smiles_string: O=C([O-])CCCCCO
+- example_entity: CHEBI:37319
+  expected_member: false
+  known_definition_disagreement: true
+  name: 2-hydroxypenta-2,4-dienoate
+  smiles_string: '[H]C(C=C)=C(O)C(=O)[O-]'
+  upstream_finding: chemrof.finding:udklabtvb7
+description: A polyunsaturated fatty acid anion that is also a hydroxy fatty acid
+  anion.
+id: CHEBI:131871
+intersection_of_classes:
+- CHEBI:59835
+- CHEBI:76567
+name: hydroxy polyunsaturated fatty acid anion
+
+```
 ## GroupingByGenusAndDifferentiae-bile_acid
 ### Input
 ```yaml
@@ -3657,6 +4321,83 @@ name: carboxy group
 smarts_string: '[CX3](=O)[OX2H1]'
 
 ```
+## GroupingBySmarts-secondary_carboxamide
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:85304
+  expected_member: true
+  name: <em>N</em>-(butanoyl)ethanolamine
+  smiles_string: CCCC(=O)NCCO
+- example_entity: CHEBI:88824
+  expected_member: true
+  name: <em>N</em>-acetylcadaverine
+  smiles_string: CC(=O)NCCCCCN
+- example_entity: CHEBI:30347
+  expected_member: false
+  name: ethylenediamine
+  smiles_string: NCCN
+- example_entity: CHEBI:173655
+  expected_member: false
+  name: 2,4,6-Trithiaheptane
+  smiles_string: CSCSCSC
+- example_entity: CHEBI:178206
+  expected_member: false
+  known_definition_disagreement: true
+  name: Lactoylcysteine
+  smiles_string: CC(O)C(=O)N[C@@H](CS)C(=O)O
+  upstream_finding: chemrof.finding:54nyjdarq7
+description: A carboxamide RC(=O)NHR1 in which R is carbon or hydrogen and R1 is carbon.
+  Imide nitrogens (bonded to two acyl groups) are excluded.
+genus: CHEBI:50860
+id: CHEBI:140325
+name: secondary carboxamide
+smarts_string: '[CX3;$([CH1]),$(C[#6])](=[OX1])[NX3H1;!$(N([CX3]=[OX1])[CX3]=[OX1])][#6]'
+
+```
+## GroupingByGenusAndDifferentiae-hydroperoxyicosapentaenoic_acid
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:78909
+  expected_member: true
+  name: 12-HPEPE
+  smiles_string: CC/C=C\C/C=C\CC(/C=C/C=C\C/C=C\CCCC(=O)O)OO
+- example_entity: CHEBI:138565
+  expected_member: true
+  name: (5<i>Z</i>,8<i>Z</i>,11<i>Z</i>,14<i>Z</i>,16<i>E</i>,18<i>R</i>)-18-hydroperoxyicosapentaenoic
+    acid
+  smiles_string: CC[C@H](/C=C/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)O)OO
+- example_entity: CHEBI:37331
+  expected_member: false
+  name: (<i>E</i>)-penta-2,4-dienoic acid
+  smiles_string: C=C/C=C/C(=O)O
+- example_entity: CHEBI:38358
+  expected_member: false
+  name: (2<i>E</i>,4<i>E</i>)-hexa-2,4-dienoic acid
+  smiles_string: C/C=C/C=C/C(=O)O
+- example_entity: CHEBI:165266
+  expected_member: false
+  known_definition_disagreement: true
+  name: 15S-HpEPE
+  smiles_string: CC/C=C\CC(/C=C/C=C\C/C=C\C/C=C\CCCC(=O)O)OO
+  upstream_finding: chemrof.finding:bx4qv55uvl
+description: A polyunsaturated fatty acid with a C20 chain, five C=C double bonds
+  in the chain and at least one hydroperoxy group.
+differentiae:
+- max_value: 20
+  min_value: 20
+  on_property: chemrof:carbon_number
+- max_value: 5
+  min_value: 5
+  on_property: chemrof:carbon_carbon_double_bond_number
+- counted_group: CHEBI:29792
+  min_value: 1
+genus: CHEBI:26208
+id: CHEBI:138392
+name: hydroperoxyicosapentaenoic acid
+
+```
 ## MoleculeGroupingClass-ferroheme
 ### Input
 ```yaml
@@ -3730,6 +4471,85 @@ id: CHEBI:17996
 name: chloride
 symbol: Cl
 type: chemrof:AtomAnion
+
+```
+## GroupingBySmarts-pyrimidone
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:15901
+  expected_member: true
+  name: 5,6-dihydrouracil
+  smiles_string: O=C1CCNC(=O)N1
+- example_entity: CHEBI:39624
+  expected_member: true
+  name: 1-methylcytosine
+  smiles_string: Cn1ccc(N)nc1=O
+- example_entity: CHEBI:15347
+  expected_member: false
+  name: acetone
+  smiles_string: CC(C)=O
+- example_entity: CHEBI:193942
+  expected_member: false
+  name: 2-Buten-1-ol
+  smiles_string: C/C=C/CO
+- example_entity: CHEBI:55502
+  expected_member: true
+  known_definition_disagreement: true
+  name: 2-amino-4-hydroxypyrimidine
+  smiles_string: Nc1nccc(O)n1
+- example_entity: CHEBI:233227
+  expected_member: false
+  known_definition_disagreement: true
+  name: 7-(2'-oxo-heptyl)-1,<em>N</em><small><sup>2</small></sup>-ethenoguanine
+  smiles_string: CCCCCC(=O)Cc1cnc2nc3ncnc3c(=O)n12
+  upstream_finding: chemrof.finding:j5hsrj72d2
+description: A pyrimidine (six-membered ring with nitrogens at positions 1 and 3)
+  carrying one or more oxo groups on ring carbons.
+genus: CHEBI:50860
+id: CHEBI:38337
+name: pyrimidone
+smarts_string: '[#6;$([#6]1(=[OX1])~[#7]~[#6]~[#6]~[#6]~[#7]~1),$([#6]1(=[OX1])~[#7]~[#6]~[#7]~[#6]~[#6]~1),$([#6]1(=[OX1])~[#6]~[#7]~[#6]~[#7]~[#6]~1)]'
+
+```
+## GroupingBySmarts-beta_d_glucosiduronic_acid
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:87248
+  expected_member: true
+  name: ethyl glucuronide
+  smiles_string: CCO[C@@H]1O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]1O
+- example_entity: CHEBI:64681
+  expected_member: true
+  name: "phenol <em>O</em>-(\u03B2-<small>D</small>-glucuronide)"
+  smiles_string: O=C(O)[C@H]1O[C@@H](Oc2ccccc2)[C@H](O)[C@@H](O)[C@@H]1O
+- example_entity: CHEBI:218584
+  expected_member: false
+  name: Chloroiodomethane
+  smiles_string: ClCI
+- example_entity: CHEBI:38226
+  expected_member: false
+  name: 1,2-dithiolane
+  smiles_string: C1CSSC1
+- example_entity: CHEBI:187384
+  expected_member: true
+  known_definition_disagreement: true
+  name: 3,4,5-trihydroxy-6-[2-methoxy-5-(3,5,7-trihydroxy-3,4-dihydro-2H-1-benzopyran-2-yl)phenoxy]oxane-2-carboxylic
+    acid
+  smiles_string: COc1ccc(C2Oc3cc(O)cc(O)c3CC2O)cc1OC1OC(C(=O)O)C(O)C(O)C1O
+- example_entity: CHEBI:87986
+  expected_member: false
+  known_definition_disagreement: true
+  name: "<em>p</em>-tolyl \u03B2-<small>D</small>-glucuronide"
+  smiles_string: Cc1ccc(O[C@@H]2O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]2O)cc1
+  upstream_finding: chemrof.finding:ardqqb2yku
+description: 'A beta-D-glucopyranosiduronic acid: beta-D-glucuronic acid joined through
+  its anomeric carbon to an O, N or S of another group.'
+genus: CHEBI:50860
+id: CHEBI:15341
+name: beta-D-glucosiduronic acid
+smarts_string: '[#6][O,N,S;!R][C@@H]1O[C@H](C(=[OX1])[OX2H1])[C@@H]([OX2])[C@H]([OX2])[C@H]1[OX2]'
 
 ```
 ## Reaction-methionine_adenosyltransferase
@@ -4240,6 +5060,77 @@ intersection_of_classes:
 name: ketose
 
 ```
+## GroupingByGenusAndGroupCount-tripeptide
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:74538
+  expected_member: true
+  name: Leu-Gly-Gly
+  smiles_string: CC(C)C[C@H](N)C(=O)NCC(=O)NCC(=O)O
+- example_entity: CHEBI:164041
+  expected_member: true
+  name: Gly-Thr-Gly
+  smiles_string: C[C@@H](O)[C@H](NC(=O)CN)C(=O)NCC(=O)O
+- example_entity: CHEBI:18139
+  expected_member: false
+  name: trimethylamine
+  smiles_string: CN(C)C
+- example_entity: CHEBI:40618
+  expected_member: false
+  name: aminoguanidine
+  smiles_string: N=C(N)NN
+- example_entity: CHEBI:43532
+  expected_member: true
+  known_definition_disagreement: true
+  name: "<em>N</em>-({4-[(1<i>S</i>)-4-(2,4-diamino-6-hydroxypyrimidin-5-yl)-1-(2,2,2-trifluoro-1,1-dihydroxyethyl)butyl]phenyl}carbonyl)-<small>L</small>-\u03B3\
+    -glutamyl-\u03B3-glutamylglutamic acid"
+  smiles_string: '[H]OC(=O)C([H])([H])C([H])([H])[C@]([H])(C(=O)O[H])N([H])C(=O)C([H])([H])C([H])([H])[C@]([H])(C(=O)O[H])N([H])C(=O)C([H])([H])C([H])([H])[C@@]([H])(C(=O)O[H])N([H])C(=O)c1c([H])c([H])c([C@]([H])(C([H])([H])C([H])([H])C([H])([H])c2c(O[H])nc(N([H])[H])nc2N([H])[H])C(O[H])(O[H])C(F)(F)F)c([H])c1[H]'
+- example_entity: CHEBI:225581
+  expected_member: false
+  known_definition_disagreement: true
+  name: Preubetaiadin B
+  smiles_string: CC(C)[C@@]12SS[C@]3(C(=O)N1C)[C@@H](O)C1([C@]45c6ccccc6N[C@H]4N4C(=O)[C@@]6(CO)SSSS[C@@]4(C(=O)N6C)[C@H]5O)c4ccccc4N[C@@H]1N3C2=O
+  upstream_finding: chemrof.finding:lcqk5xnb7g
+counted_group: chemrof:AlphaPeptideLinkage
+description: 'A peptide of three alpha-amino-acid residues: exactly two alpha-peptide
+  linkages. Linkages through side chains (as the gamma-glutamyl of glutathione) are
+  not counted, and the C-terminal residue may be modified (an amide, ester, aldehyde
+  or ketone).'
+genus: CHEBI:50860
+id: CHEBI:47923
+max_value: 2
+min_value: 2
+name: tripeptide
+
+```
+## GroupingBySmarts-haloacetic_acid
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:30775
+  expected_member: true
+  name: fluoroacetic acid
+  smiles_string: O=C(O)CF
+- example_entity: CHEBI:74571
+  expected_member: true
+  name: iodoacetic acid
+  smiles_string: O=C(O)CI
+- example_entity: CHEBI:23716
+  expected_member: false
+  name: difluoroacetic acid
+  smiles_string: O=C(O)C(F)F
+- example_entity: CHEBI:18091
+  expected_member: false
+  name: asparagusic acid
+  smiles_string: O=C(O)C1CSSC1
+description: 'Acetic acid in which one methyl hydrogen is replaced by a halogen: X-CH2-COOH.'
+genus: CHEBI:25384
+id: CHEBI:16277
+name: haloacetic acid
+smarts_string: '[F,Cl,Br,I][CH2][CX3](=[OX1])[OX2H1]'
+
+```
 ## NetUnchargedMolecule-ferroheme_a
 ### Input
 ```yaml
@@ -4451,6 +5342,18 @@ smiles_string: C[NH3+]
 type: chemrof:MolecularCation
 
 ```
+## MolecularComponentGroupingClass-ether_linkage
+### Input
+```yaml
+description: A non-aromatic oxygen bonded to two carbons, neither of which is an acyl,
+  imidoyl or thioacyl carbon (so ester and lactone oxygens are not counted) nor an
+  acetal-type carbon bonded to a second O or N (so glycosidic and sugar ring oxygens
+  are not counted, as ChEBI does not class glycosides and nucleosides as ethers).
+id: chemrof:EtherLinkage
+name: ether linkage
+smarts_string: '[OX2;!a]([#6;!$([#6]=[O,S,N]);!$([CX4]([OX2])[#8X2,#7X3])])[#6;!$([#6]=[O,S,N]);!$([CX4]([OX2])[#8X2,#7X3])]'
+
+```
 ## GroupingBySmarts-steroid
 ### Input
 ```yaml
@@ -4651,6 +5554,46 @@ id: CHEBI:15889
 name: sterol
 
 ```
+## GroupingBySmarts-imidazoles
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:113454
+  expected_member: true
+  name: 1-methyl-1<em>H</em>-imidazole
+  smiles_string: Cn1ccnc1
+- example_entity: CHEBI:190967
+  expected_member: true
+  name: 1,2-dimethylimidazole
+  smiles_string: Cc1nccn1C
+- example_entity: CHEBI:198819
+  expected_member: false
+  name: Dimethyl pentasulfide
+  smiles_string: CSSSSSC
+- example_entity: CHEBI:229338
+  expected_member: false
+  name: dimethyl-Cyanamide
+  smiles_string: CN(C)C#N
+- example_entity: CHEBI:194841
+  expected_member: true
+  known_definition_disagreement: true
+  name: Imidazo[2,1-b]thiazol-6-ylmethanol
+  smiles_string: OCc1cn2ccsc2n1
+- example_entity: CHEBI:99962
+  expected_member: false
+  known_definition_disagreement: true
+  name: N-[(2R,3S,6S)-2-(hydroxymethyl)-6-[2-oxo-2-(4-phenyl-1-piperazinyl)ethyl]-3,6-dihydro-2H-pyran-3-yl]-1-methyl-4-imidazolesulfonamide
+  smiles_string: Cn1cnc(S(=O)(=O)N[C@H]2C=C[C@H](CC(=O)N3CCN(c4ccccc4)CC3)O[C@H]2CO)c1
+  upstream_finding: chemrof.finding:ks5rd4mfxm
+description: A compound with an imidazole ring (five-membered ring with nitrogens
+  at positions 1 and 3, aromatic or partly or fully hydrogenated) that is not fused
+  to another ring.
+genus: CHEBI:50860
+id: CHEBI:24780
+name: imidazoles
+smarts_string: '[#7;R1]1~[#6;R1]~[#7;R1]~[#6;R1]~[#6;R1]~1'
+
+```
 ## Isotope-protium
 ### Input
 ```yaml
@@ -4706,6 +5649,46 @@ subtype_of:
 - CHEBI:37554
 value: 'false'
 value_datatype: xsd:boolean
+
+```
+## GroupingBySmarts-piperidines
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:186840
+  expected_member: true
+  name: 2-Methylpiperidine
+  smiles_string: CC1CCCCN1
+- example_entity: CHEBI:229435
+  expected_member: true
+  name: 2-Piperidinemethanamine
+  smiles_string: NCC1CCCCN1
+- example_entity: CHEBI:35411
+  expected_member: false
+  name: "alkane-\u03B1,\u03C9-diamine"
+  smiles_string: NCCCN
+- example_entity: CHEBI:165516
+  expected_member: false
+  name: heptan-4-ol
+  smiles_string: CCCC(O)CCC
+- example_entity: CHEBI:30912
+  expected_member: true
+  known_definition_disagreement: true
+  name: 1-piperideine-2-carboxylic acid
+  smiles_string: O=C(O)C1=NCCCC1
+- example_entity: CHEBI:111405
+  expected_member: false
+  known_definition_disagreement: true
+  name: '[7-(difluoromethyl)-5-(4-methoxyphenyl)-3-pyrazolo[1,5-a]pyrimidinyl]-(1-piperidinyl)methanone'
+  smiles_string: COc1ccc(-c2cc(C(F)F)n3ncc(C(=O)N4CCCCC4)c3n2)cc1
+  upstream_finding: chemrof.finding:aesvjj7w7o
+description: 'A compound with a piperidine ring: a saturated six-membered ring of
+  five carbons and one nitrogen (ring carbons may carry exocyclic double bonds, such
+  as oxo groups).'
+genus: CHEBI:50860
+id: CHEBI:26151
+name: piperidines
+smarts_string: '[N;!a]1-[C;!a]-[C;!a]-[C;!a]-[C;!a]-[C;!a]-1'
 
 ```
 ## GroupingByGenusAndRangeRestriction-aromatic_compound
@@ -4932,6 +5915,88 @@ name: ribonucleoside 5'-triphosphate
 smarts_string: '[n,N;R][CH1]1O[CH1](COP(=O)([OX2H1])OP(=O)([OX2H1])OP(=O)([OX2H1])[OX2H1])[CH1][CH1]1[OX2]'
 
 ```
+## GroupingByGenusAndRangeRestriction-ethanols
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:16236
+  expected_member: true
+  name: ethanol
+  smiles_string: CCO
+- example_entity: CHEBI:28200
+  expected_member: true
+  name: 2-chloroethanol
+  smiles_string: OCCCl
+- example_entity: CHEBI:143408
+  expected_member: false
+  name: 3-aminopropan-1-ol
+  smiles_string: NCCCO
+- example_entity: CHEBI:28905
+  expected_member: false
+  name: prop-2-yn-1-ol
+  smiles_string: C#CCO
+- example_entity: CHEBI:41218
+  expected_member: false
+  known_definition_disagreement: true
+  name: mercaptoethanol
+  smiles_string: OCCS
+  upstream_finding: chemrof.finding:gcichqepoj
+description: 'A primary alcohol with a two-carbon skeleton: ethanol or a derivative
+  in which hydrogens are replaced by non-carbon substituents.'
+genus: CHEBI:15734
+id: CHEBI:23982
+max_value: 2
+min_value: 2
+name: ethanols
+on_property: chemrof:carbon_atom_count
+
+```
+## GroupingByGenusAndDifferentiae-icosanoid
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:176390
+  expected_member: true
+  name: Hydroperoxy-eicosadienoic acid
+  smiles_string: CCCCCCCCCCCCCCCC=CC=C(OO)C(=O)O
+- example_entity: CHEBI:186663
+  expected_member: true
+  name: Auricolic acid
+  smiles_string: CC/C=C\CCC(O)C/C=C\CCCCCCCCCC(=O)O
+- example_entity: CHEBI:16958
+  expected_member: false
+  name: "\u03B2-alanine"
+  smiles_string: NCCC(=O)O
+- example_entity: CHEBI:47870
+  expected_member: false
+  name: (methylthio)acetic acid
+  smiles_string: CSCC(=O)O
+- example_entity: CHEBI:134479
+  expected_member: true
+  known_definition_disagreement: true
+  name: (<i>Z</i>)-icos-13-enoic acid
+  smiles_string: CCCCCC/C=C\CCCCCCCCCCCC(=O)O
+- example_entity: CHEBI:76992
+  expected_member: false
+  known_definition_disagreement: true
+  name: 2-hydroxyarachidic acid
+  smiles_string: CCCCCCCCCCCCCCCCCCC(O)C(=O)O
+description: 'A carboxylic acid whose largest acyl carbon skeleton has 20 carbons
+  and that has at least one heteroatom besides the two carboxy oxygens (an oxidised
+  or conjugated C20 acid). An approximation: ChEBI defines icosanoids biogenetically,
+  as signalling molecules arising from oxidation of C20 essential fatty acids, so
+  chain-shortened (dinor, tetranor) metabolites are missed.'
+differentiae:
+- max_value: 20
+  min_value: 20
+  on_property: chemrof:longest_chain_carbon_number
+- min_value: 3
+  on_property: chemrof:heteroatom_count
+genus: CHEBI:33575
+id: CHEBI:23899
+name: icosanoid
+
+```
 ## GroupingByGenusAndGroupCount-triol
 ### Input
 ```yaml
@@ -4969,6 +6034,76 @@ id: CHEBI:27136
 max_value: 3
 min_value: 3
 name: triol
+
+```
+## GroupingBySmarts-epoxide
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:18718
+  expected_member: true
+  name: epibromohydrin
+  smiles_string: BrCC1CO1
+- example_entity: CHEBI:37144
+  expected_member: true
+  name: epichlorohydrin
+  smiles_string: ClCC1CO1
+- example_entity: CHEBI:53505
+  expected_member: false
+  name: 2-methoxypropane
+  smiles_string: COC(C)C
+- example_entity: CHEBI:49106
+  expected_member: false
+  name: oxepane
+  smiles_string: C1CCCOCC1
+- example_entity: CHEBI:193522
+  expected_member: true
+  known_definition_disagreement: true
+  name: "(\u2212)-cyclopenine"
+  smiles_string: CN1C(=O)c2ccccc2NC(=O)[C@]12O[C@@H]2c1ccccc1
+description: A cyclic ether whose oxygen is in a three-membered ring with two carbons.
+genus: CHEBI:25698
+id: CHEBI:32955
+name: epoxide
+smarts_string: '[OX2;r3]1[#6][#6]1'
+
+```
+## GroupingBySmarts-organobromine_compound
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:47232
+  expected_member: true
+  name: bromoethane
+  smiles_string: CCBr
+- example_entity: CHEBI:47105
+  expected_member: true
+  name: 1-bromopropane
+  smiles_string: CCCBr
+- example_entity: CHEBI:193945
+  expected_member: false
+  name: 4-Mercapto-2-butanol
+  smiles_string: CC(O)CCS
+- example_entity: CHEBI:74571
+  expected_member: false
+  name: iodoacetic acid
+  smiles_string: O=C(O)CI
+- example_entity: CHEBI:52517
+  expected_member: true
+  known_definition_disagreement: true
+  name: 1-bromoindole
+  smiles_string: Brn1ccc2ccccc21
+- example_entity: CHEBI:140203
+  expected_member: false
+  known_definition_disagreement: true
+  name: 3-bromo-4-hydroxybenzoate
+  smiles_string: O=C([O-])c1ccc(O)c(Br)c1
+  upstream_finding: chemrof.finding:3mjcujmrwt
+description: A compound with at least one carbon-bromine bond.
+genus: CHEBI:50860
+id: CHEBI:37141
+name: organobromine compound
+smarts_string: '[#6]Br'
 
 ```
 ## Monosaccharide-N_acetyl_D_glucosamine
@@ -5097,6 +6232,39 @@ id: CHEBI:33316
 name: helium(2+)
 symbol: He
 type: chemrof:AtomCation
+
+```
+## GroupingBySmarts-1_3_thiazolecarboxamide
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:45999
+  expected_member: true
+  name: (1<i>R</i>)-1,4-anhydro-1-(4-carbamoyl-1,3-thiazol-2-yl)-<small>D</small>-ribitol
+  smiles_string: NC(=O)c1csc([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)n1
+- example_entity: CHEBI:167672
+  expected_member: true
+  name: TAK-580
+  smiles_string: C[C@@H](NC(=O)c1ncnc(N)c1Cl)c1ncc(C(=O)Nc2cc(C(F)(F)F)c(Cl)cn2)s1
+- example_entity: CHEBI:193942
+  expected_member: false
+  name: 2-Buten-1-ol
+  smiles_string: C/C=C/CO
+- example_entity: CHEBI:193945
+  expected_member: false
+  name: 4-Mercapto-2-butanol
+  smiles_string: CC(O)CCS
+- example_entity: CHEBI:101139
+  expected_member: false
+  known_definition_disagreement: true
+  name: N-[(5R,6R,9R)-5-methoxy-3,6,9-trimethyl-2-oxo-11-oxa-3,8-diazabicyclo[10.4.0]hexadeca-1(12),13,15-trien-14-yl]-1,3-benzothiazole-2-carboxamide
+  smiles_string: CO[C@H]1CN(C)C(=O)c2ccc(NC(=O)c3nc4ccccc4s3)cc2OC[C@@H](C)NC[C@H]1C
+  upstream_finding: chemrof.finding:vlwvfy2mvn
+description: A carboxamide whose acyl carbon is attached to a ring carbon of a 1,3-thiazole.
+genus: CHEBI:50860
+id: CHEBI:48890
+name: 1,3-thiazolecarboxamide
+smarts_string: '[NX3][CX3](=[OX1])[c;$(c1nccs1),$(c1cscn1),$(c1cncs1)]'
 
 ```
 ## GroupingByIntersection-aldose
@@ -5434,6 +6602,45 @@ name: phosphatidylcholine
 smarts_string: C[N+](C)(C)CCOP(~O)(~O)OC[CH1](O[CX3](=O)[#6])CO[CX3](=O)[#6]
 
 ```
+## GroupingBySmarts-difluorobenzene
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:38583
+  expected_member: true
+  name: 1,2-difluorobenzene
+  smiles_string: Fc1ccccc1F
+- example_entity: CHEBI:38584
+  expected_member: true
+  name: 1,3-difluorobenzene
+  smiles_string: Fc1cccc(F)c1
+- example_entity: CHEBI:229332
+  expected_member: false
+  name: 2-ethoxy-Butane
+  smiles_string: CCOC(C)CC
+- example_entity: CHEBI:193610
+  expected_member: false
+  name: 1-Piperidinecarboxaldehyde
+  smiles_string: O=CN1CCCCC1
+- example_entity: CHEBI:94793
+  expected_member: true
+  known_definition_disagreement: true
+  name: pimasertib
+  smiles_string: O=C(NC[C@H](O)CO)c1ccncc1Nc1ccc(I)cc1F
+- example_entity: CHEBI:94506
+  expected_member: false
+  known_definition_disagreement: true
+  name: 4-[[5-amino-1-[(2,6-difluorophenyl)-oxomethyl]-1,2,4-triazol-3-yl]amino]benzenesulfonamide
+  smiles_string: Nc1nc(Nc2ccc(S(N)(=O)=O)cc2)nn1C(=O)c1c(F)cccc1F
+  upstream_finding: chemrof.finding:zstzatrfs4
+description: A compound with a benzene ring not fused to another aromatic ring that
+  carries exactly two fluorines (ortho, meta or para).
+genus: CHEBI:50860
+id: CHEBI:38582
+name: difluorobenzene
+smarts_string: '[F;$(F[c;!$(c(:a)(:a):a)]1[c;!$(c(:a)(:a):a)](F)[c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a);!$(cF)]1),$(F[c;!$(c(:a)(:a):a)]1[c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a)](F)[c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a);!$(cF)]1),$(F[c;!$(c(:a)(:a):a)]1[c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a)](F)[c;!$(c(:a)(:a):a);!$(cF)][c;!$(c(:a)(:a):a);!$(cF)]1)]'
+
+```
 ## ChemicalElement-berkelium
 ### Input
 ```yaml
@@ -5443,6 +6650,72 @@ inchi_string: InChI=1S/Bk
 name: berkelium
 smiles_string: '[Bk]'
 symbol: Bk
+
+```
+## GroupingBySmarts-1_2_benzoquinones
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:17253
+  expected_member: true
+  name: 1,2-benzoquinone
+  smiles_string: O=C1C=CC=CC1=O
+- example_entity: CHEBI:34387
+  expected_member: true
+  name: 4-Bromo-3,5-cyclohexadiene-1,2-dione
+  smiles_string: O=C1C=CC(Br)=CC1=O
+- example_entity: CHEBI:88830
+  expected_member: false
+  name: carbamodithioic acid
+  smiles_string: NC(=S)S
+- example_entity: CHEBI:132363
+  expected_member: false
+  name: 3-amino-4-iodopyridine
+  smiles_string: Nc1cnccc1I
+description: '1,2-benzoquinone or a C-substituted derivative: a six-membered carbocycle
+  with two adjacent ring C=O groups and two ring C=C bonds.'
+genus: CHEBI:50860
+id: CHEBI:132123
+name: 1,2-benzoquinones
+smarts_string: O=C1C(=O)C=CC=C1
+
+```
+## GroupingBySmarts-primary_amino_compound
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:16830
+  expected_member: true
+  name: methylamine
+  smiles_string: CN
+- example_entity: CHEBI:15862
+  expected_member: true
+  name: ethylamine
+  smiles_string: CCN
+- example_entity: CHEBI:46791
+  expected_member: false
+  name: methoxymethanol
+  smiles_string: COCO
+- example_entity: CHEBI:29202
+  expected_member: false
+  name: isocyanic acid
+  smiles_string: N=C=O
+- example_entity: CHEBI:40889
+  expected_member: true
+  known_definition_disagreement: true
+  name: 4,5-dihydro-1,3-thiazol-2-amine
+  smiles_string: NC1=NCCS1
+- example_entity: CHEBI:45658
+  expected_member: false
+  known_definition_disagreement: true
+  name: <em>S</em>-methylcysteine
+  smiles_string: CSC[C@H](N)C(=O)O
+description: A compound with an amine nitrogen (not an amide, imide or N-heteroatom
+  nitrogen) carrying one carbon substituent and two hydrogens. The carbon may be aromatic.
+genus: CHEBI:50860
+id: CHEBI:50994
+name: primary amino compound
+smarts_string: '[NX3H2;!$(N[#6]=[O,S,N]);!$(N~[!#6;!#1])][#6]'
 
 ```
 ## GroupingBySmarts-acyl_coa
@@ -5487,6 +6760,46 @@ empirical_formula: Na2CO3
 id: CHEBI:29377
 name: sodium carbonate
 type: chemrof:ChemicalSalt
+
+```
+## GroupingByGenusAndGroupCount-ether
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:87489
+  expected_member: true
+  name: 3-ethoxy-1-propanol
+  smiles_string: CCOCCCO
+- example_entity: CHEBI:34573
+  expected_member: true
+  name: Bis(2-chloroethyl)ether
+  smiles_string: ClCCOCCCl
+- example_entity: CHEBI:230334
+  expected_member: false
+  name: 1-Pentene
+  smiles_string: C=CCCC
+- example_entity: CHEBI:39480
+  expected_member: false
+  name: buta-1,2-diene
+  smiles_string: C=C=CC
+- example_entity: CHEBI:16616
+  expected_member: true
+  known_definition_disagreement: true
+  name: 2-methylpropanal <em>O</em>-methyloxime
+  smiles_string: '[H]C(=NOC)C(C)C'
+- example_entity: CHEBI:226635
+  expected_member: false
+  known_definition_disagreement: true
+  name: 7-methoxy-2,3,6-trimethylchromone
+  smiles_string: COc1cc2oc(C)c(C)c(=O)c2cc1C
+  upstream_finding: chemrof.finding:vshlbgvwr4
+counted_group: chemrof:EtherLinkage
+description: An organic compound with at least one ether linkage, R-O-R where neither
+  R is hydrogen or an acyl group.
+genus: CHEBI:50860
+id: CHEBI:25698
+min_value: 1
+name: ether
 
 ```
 ## GroupingByGenusAndPropertyValue-acyl_coa_4minus
@@ -5619,6 +6932,46 @@ id: CHEBI:35381
 name: monosaccharide
 
 ```
+## GroupingBySmarts-l_cysteine_derivative
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:45658
+  expected_member: true
+  name: <em>S</em>-methylcysteine
+  smiles_string: CSC[C@H](N)C(=O)O
+- example_entity: CHEBI:156209
+  expected_member: true
+  name: <em>S</em>-ethyl-<small>L</small>-cysteine
+  smiles_string: CCSC[C@H](N)C(=O)O
+- example_entity: CHEBI:166590
+  expected_member: false
+  name: 4-(Methylthio)-1-butanol
+  smiles_string: CSCCCCO
+- example_entity: CHEBI:34031
+  expected_member: false
+  name: 1,1-dichloroethene
+  smiles_string: C=C(Cl)Cl
+- example_entity: CHEBI:95019
+  expected_member: true
+  known_definition_disagreement: true
+  name: (2S)-2-amino-3-(2-boronoethylthio)propanoic acid
+  smiles_string: N[C@H](CSCCB(O)O)C(=O)O
+- example_entity: CHEBI:31637
+  expected_member: false
+  known_definition_disagreement: true
+  name: Fudosteine
+  smiles_string: N[C@@H](CSCCCO)C(=O)O
+  upstream_finding: chemrof.finding:zvf6hhh6lh
+description: A compound containing an L-cysteine unit (R configuration at the alpha
+  carbon, sulfur on the beta carbon) modified at the amino, carboxy or thiol group.
+  L-cysteine itself is excluded only by ChEBI's naming; the definition admits it.
+genus: CHEBI:50860
+id: CHEBI:83824
+name: L-cysteine derivative
+smarts_string: '[#7][C@@H]([CH2][#16])[CX3]=[OX1]'
+
+```
 ## ZwitterionGroupingClass-amino_acid_zwitterion
 ### Input
 ```yaml
@@ -5696,6 +7049,40 @@ name: long-chain fatty acid
 on_property: chemrof:carbon_number
 
 ```
+## GroupingBySmarts-cyclopropanecarboxylate_ester
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:34572
+  expected_member: true
+  name: allethrin
+  smiles_string: C=CCC1=C(C)C(OC(=O)C2C(C=C(C)C)C2(C)C)CC1=O
+- example_entity: CHEBI:39404
+  expected_member: true
+  name: (<i>E</i><i>Z</i>)-(1<i>R</i>)-empenthrin
+  smiles_string: C#CC(OC(=O)[C@@H]1C(C=C(C)C)C1(C)C)C(C)=CCC
+- example_entity: CHEBI:27750
+  expected_member: false
+  name: ethyl acetate
+  smiles_string: CCOC(C)=O
+- example_entity: CHEBI:193664
+  expected_member: false
+  name: Methyl 4-(methylthio)butyrate
+  smiles_string: COC(=O)CCCSC
+- example_entity: CHEBI:232355
+  expected_member: false
+  known_definition_disagreement: true
+  name: meperfluthrin
+  smiles_string: '[H][C@]1(C=C(Cl)Cl)C(C)(C)[C@]1([H])C(=O)OCc1c(F)c(F)c(COC)c(F)c1F'
+  upstream_finding: chemrof.finding:sbhqa4ppti
+description: A carboxylic ester whose acyl carbon is attached to a cyclopropane ring
+  carbon.
+genus: CHEBI:33308
+id: CHEBI:50351
+name: cyclopropanecarboxylate ester
+smarts_string: '[#6][OX2][CX3](=[OX1])[CX4;r3]'
+
+```
 ## GroupingBySmarts-ribonucleoside
 ### Input
 ```yaml
@@ -5746,6 +7133,45 @@ id: CHEBI:15377
 is_organic: false
 name: water
 type: chemrof:NeutralMolecule
+
+```
+## GroupingBySmarts-pyridines
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:32547
+  expected_member: true
+  name: 4-methylpyridine
+  smiles_string: Cc1ccncc1
+- example_entity: CHEBI:87440
+  expected_member: true
+  name: 3-pyridinol
+  smiles_string: Oc1cccnc1
+- example_entity: CHEBI:32879
+  expected_member: false
+  name: propane
+  smiles_string: CCC
+- example_entity: CHEBI:16696
+  expected_member: false
+  name: 3-methylthiopropylamine
+  smiles_string: CSCCCN
+- example_entity: CHEBI:195502
+  expected_member: true
+  known_definition_disagreement: true
+  name: 3-hydroxy-2,3-dihydropyridin-2-one
+  smiles_string: O=C1N=CC=CC1O
+- example_entity: CHEBI:166501
+  expected_member: false
+  known_definition_disagreement: true
+  name: 3-Acetylpyridine
+  smiles_string: CC(=O)c1cccnc1
+  upstream_finding: chemrof.finding:fvuxoixlzr
+description: A compound with a pyridine ring (aromatic six-membered ring of five carbons
+  and one nitrogen) that is not fused to another ring.
+genus: CHEBI:50860
+id: CHEBI:26421
+name: pyridines
+smarts_string: '[n;R1]1[c;R1][c;R1][c;R1][c;R1][c;R1]1'
 
 ```
 ## GroupingByIntersection-aldopentose
@@ -5812,6 +7238,45 @@ genus: CHEBI:37739
 id: CHEBI:16038
 name: phosphatidylethanolamine
 smarts_string: '[NX3,NX4H1+,NX4H2+,NX4H3+][CH2][CH2]OP(~O)(~O)OC[CH1](O[CX3](=O)[#6])CO[CX3](=O)[#6]'
+
+```
+## GroupingBySmarts-monomethoxybenzene
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:16579
+  expected_member: true
+  name: anisole
+  smiles_string: COc1ccccc1
+- example_entity: CHEBI:141702
+  expected_member: true
+  name: 2-methylanisole
+  smiles_string: COc1ccccc1C
+- example_entity: CHEBI:48087
+  expected_member: false
+  name: but-1-yne
+  smiles_string: C#CCC
+- example_entity: CHEBI:50311
+  expected_member: false
+  name: 1,2-oxazolidine
+  smiles_string: C1CNOC1
+- example_entity: CHEBI:191431
+  expected_member: true
+  known_definition_disagreement: true
+  name: Methyl-10-gingerol
+  smiles_string: CCCCCCCCCC(O)CC(=O)CCc1ccc(OC)c(OC)c1
+- example_entity: CHEBI:193712
+  expected_member: false
+  known_definition_disagreement: true
+  name: 4-ethenyl-2-methoxybenzene-1,3-diol
+  smiles_string: C=Cc1ccc(O)c(OC)c1O
+  upstream_finding: chemrof.finding:vsecz4ougg
+description: A compound with a benzene ring not fused to another aromatic ring that
+  carries exactly one methoxy group.
+genus: CHEBI:50860
+id: CHEBI:25235
+name: monomethoxybenzene
+smarts_string: '[CH3][OX2][c;!$(c(:a)(:a):a)]1[c;!$(c(:a)(:a):a);!$(c[OX2][CH3])][c;!$(c(:a)(:a):a);!$(c[OX2][CH3])][c;!$(c(:a)(:a):a);!$(c[OX2][CH3])][c;!$(c(:a)(:a):a);!$(c[OX2][CH3])][c;!$(c(:a)(:a):a);!$(c[OX2][CH3])]1'
 
 ```
 ## GroupingByGenusAndRangeRestriction-c19_steroid
@@ -6075,6 +7540,32 @@ subtype_of:
 - chemrof:LinearFattyAcylCoA
 
 ```
+## AcidAnionGroupingClass-beta_d_glucosiduronate
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:132962
+  expected_member: true
+  name: "acetaminophen <em>O</em>-\u03B2-<small>D</small>-glucosiduronate"
+  smiles_string: CC(=O)Nc1ccc(O[C@@H]2O[C@H](C(=O)[O-])[C@@H](O)[C@H](O)[C@H]2O)cc1
+- example_entity: CHEBI:133006
+  expected_member: true
+  name: "2-methoxyacetaminophen glucuronide(1\u2212)"
+  smiles_string: COc1cc(O[C@@H]2O[C@H](C(=O)[O-])[C@@H](O)[C@H](O)[C@H]2O)ccc1NC(C)=O
+- example_entity: CHEBI:87248
+  expected_member: false
+  name: ethyl glucuronide
+  smiles_string: CCO[C@@H]1O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]1O
+- example_entity: CHEBI:64681
+  expected_member: false
+  name: "phenol <em>O</em>-(\u03B2-<small>D</small>-glucuronide)"
+  smiles_string: O=C(O)[C@H]1O[C@@H](Oc2ccccc2)[C@H](O)[C@@H](O)[C@@H]1O
+conjugate_base_of: CHEBI:15341
+description: The conjugate base of a beta-D-glucosiduronic acid (carboxy group deprotonated).
+id: CHEBI:83411
+name: beta-D-glucosiduronate
+
+```
 ## GroupingByGenusAndDifferentiae-monoterpenoid
 ### Input
 ```yaml
@@ -6170,6 +7661,47 @@ intersection_of_classes:
 - CHEBI:15693
 - CHEBI:18133
 name: aldohexose
+
+```
+## GroupingByGenusAndRangeRestriction-organic_heterotetracyclic_compound
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:3363
+  expected_member: true
+  name: canthin-6-one
+  smiles_string: O=c1ccc2nccc3c4ccccc4n1c23
+- example_entity: CHEBI:3930
+  expected_member: true
+  name: cryptolepine
+  smiles_string: Cn1c2c3ccccc3nc-2cc2ccccc21
+- example_entity: CHEBI:46924
+  expected_member: false
+  name: 1,3-dioxane
+  smiles_string: C1COCOC1
+- example_entity: CHEBI:166561
+  expected_member: false
+  name: 1-Methylpiperazine
+  smiles_string: CN1CCNCC1
+- example_entity: CHEBI:174977
+  expected_member: true
+  known_definition_disagreement: true
+  name: Quinacridone
+  smiles_string: O=c1c2ccccc2nc2cc3c(=O)c4ccccc4nc3cc12
+- example_entity: CHEBI:116184
+  expected_member: false
+  known_definition_disagreement: true
+  name: 7'-amino-1',3'-dimethyl-2,2',4'-trioxo-6'-spiro[1H-indole-3,5'-pyrano[2,3-d]pyrimidine]carbonitrile
+  smiles_string: Cn1c2c(c(=O)n(C)c1=O)C1(C(=O)Nc3ccccc31)C(C#N)=C(N)O2
+  upstream_finding: chemrof.finding:ppxaptbyfn
+description: An organic compound whose largest ring system with a ring heteroatom
+  has exactly four rings.
+genus: CHEBI:50860
+id: CHEBI:38163
+max_value: 4
+min_value: 4
+name: organic heterotetracyclic compound
+on_property: chemrof:heterocyclic_ring_system_size
 
 ```
 ## GroupingBySmarts-glucoside
@@ -6375,6 +7907,50 @@ type: chemrof:SmallMolecule
 water_solubility: 909.0
 
 ```
+## MolecularComponentGroupingClass-hydroperoxy_group
+### Input
+```yaml
+description: An -OOH group on carbon.
+id: CHEBI:29792
+name: hydroperoxy group
+smarts_string: '[OX2H1][OX2][#6]'
+
+```
+## GroupingBySmarts-trans_2_enoyl_coa
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:28706
+  expected_member: true
+  name: <i>trans</i>-hex-2-enoyl-CoA
+  smiles_string: CCC/C=C/C(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+- example_entity: CHEBI:27537
+  expected_member: true
+  name: <i>trans</i>-oct-2-enoyl-CoA
+  smiles_string: CCCCC/C=C/C(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+- example_entity: CHEBI:179298
+  expected_member: false
+  name: N-Mononitrosopiperazine
+  smiles_string: O=NN1CCNCC1
+- example_entity: CHEBI:194598
+  expected_member: false
+  name: 1-Acetylpiperazine
+  smiles_string: CC(=O)N1CCNCC1
+- example_entity: CHEBI:86441
+  expected_member: false
+  known_definition_disagreement: true
+  name: (2<i>E</i>)-pentenoyl-CoA
+  smiles_string: CC/C=C/C(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O
+  upstream_finding: chemrof.finding:mwffz4etnl
+description: An acyl-CoA whose acyl group has a C2=C3 double bond with the main chain
+  trans to the thioester carbonyl (2E). When C3 carries a methyl and a longer chain,
+  the longer chain must be trans.
+genus: CHEBI:17984
+id: CHEBI:50998
+name: trans-2-enoyl-CoA
+smarts_string: '[$([#6;!$([CH3])]),$([CH3][CX3H1])]/[CX3]=[CX3]/[CX3](=[OX1])[SX2]'
+
+```
 ## MonoatomicIon-copper2
 ### Input
 ```yaml
@@ -6393,6 +7969,45 @@ description: A carboxy group whose alpha carbon carries an amino group. Counted 
 id: chemrof:AlphaAminoAcidMotif
 name: alpha-amino acid motif
 smarts_string: '[CX3](=O)([OX2H1])[CX4][NX3;!$(N[#6]=[O,S,N])]'
+
+```
+## GroupingBySmarts-secondary_amino_compound
+### Input
+```yaml
+classification_examples:
+- example_entity: CHEBI:85259
+  expected_member: true
+  name: diethylamine
+  smiles_string: CCNCC
+- example_entity: CHEBI:169127
+  expected_member: true
+  name: 2-(methylamino)acetaldehyde
+  smiles_string: CNCC=O
+- example_entity: CHEBI:46788
+  expected_member: false
+  name: 2-ethoxyethanol
+  smiles_string: CCOCCO
+- example_entity: CHEBI:30358
+  expected_member: false
+  name: neopentane
+  smiles_string: CC(C)(C)C
+- example_entity: CHEBI:76324
+  expected_member: true
+  known_definition_disagreement: true
+  name: <em>N</em>-nitrosopiperidine
+  smiles_string: O=NN1CCCCC1
+- example_entity: CHEBI:137454
+  expected_member: false
+  known_definition_disagreement: true
+  name: isonitramine
+  smiles_string: O[C@@H]1CCCC[C@]12CCCNC2
+  upstream_finding: chemrof.finding:wro2dzn67c
+description: A compound with a non-aromatic amine nitrogen (not an amide, imide or
+  N-heteroatom nitrogen) carrying two carbon substituents and one hydrogen.
+genus: CHEBI:50860
+id: CHEBI:50995
+name: secondary amino compound
+smarts_string: '[NX3H1;!$(N[#6]=[O,S,N]);!$(N~[!#6;!#1]);!a]([#6])[#6]'
 
 ```
 ## GroupingBySmarts-phosphatidyl_l_serine

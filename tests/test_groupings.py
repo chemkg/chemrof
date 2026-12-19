@@ -115,6 +115,9 @@ def test_unsupported_metaclass():
         ("chemrof:heteroatom_count", "CCCC", 0),
         ("chemrof:carbon_carbon_double_bond_count", "c1ccccc1C=C", 1),
         ("chemrof:aromatic_ring_count", "c1ccc2ccccc2c1", 2),
+        ("chemrof:heterocyclic_ring_system_size", "c1ccc2ccccc2c1", 0),
+        ("chemrof:longest_chain_carbon_number", "OC(=O)CNC(=O)C(N)CSC(CCCC)CCC(=O)O", 8),
+        ("chemrof:heterocyclic_ring_system_size", "O=c1cc(-c2cccnc2)oc2c1C1CCC3CCCCC3C1O2", 4),
     ],
 )
 def test_compute_property(prop, smiles, value):

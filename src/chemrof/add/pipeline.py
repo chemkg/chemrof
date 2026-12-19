@@ -264,7 +264,7 @@ def vote_parents(mol: Chem.Mol, key: str, ref: ReferenceSet, policy: AddPolicy,
         mol, k=npol.k, min_similarity=npol.min_similarity, radius=fp.radius, n_bits=fp.n_bits,
         min_stars=npol.min_stars, charge_sign=sign if npol.match_charge_sign else None,
         fragments=len(rdmolops.GetMolFrags(mol)) if npol.match_fragment_count else None,
-        exclude_keys=[key])
+        exclude_keys=[key]) if npol.vote else []
     votes: dict[str, float] = {}
     support: dict[str, list[str]] = {}
     total = 0.0
@@ -292,6 +292,24 @@ def vote_parents(mol: Chem.Mol, key: str, ref: ReferenceSet, policy: AddPolicy,
     neighbour_rows = [{"id": n.id, "name": n.name, "similarity": n.similarity,
                        "parents": [ref.name(p) for p in n.parents]} for n in neighbours]
     return proposed, neighbour_rows
+
+
+def grouping_parents(groupings: dict, parents: list[dict], ref: ReferenceSet, policy: AddPolicy) -> list[dict]:
+    """Add the most specific grouping classes to *parents*, then drop redundant ancestors.
+
+    >>> ref = ReferenceSet.from_records([], {"CHEBI:2": "acid", "CHEBI:3": "fatty acid"}, [("CHEBI:3", "CHEBI:2")])
+    >>> g = {"all": ["CHEBI:2", "CHEBI:3", "chemrof:X"], "most_specific": ["CHEBI:3", "chemrof:X"]}
+    >>> [p["name"] for p in grouping_parents(g, [], ref, AddPolicy(grouping_parents=True))]
+    ['fatty acid']
+    """
+    prefixes = tuple(f"{p}:" for p in policy.grouping_parent_prefixes)
+    have = {p["id"] for p in parents}
+    proposed = parents + [{"id": g, "name": ref.name(g), "share": 1.0, "source": "grouping definition",
+                           "supported_by": []}
+                          for g in groupings["most_specific"]
+                          if g.startswith(prefixes) and g not in have and g not in policy.grouping_parent_exclude]
+    keep = set(ref.most_specific(p["id"] for p in proposed))
+    return [p for p in proposed if p["id"] in keep]
 
 
 # -- 7, 8: names and definition -------------------------------------------------
@@ -412,6 +430,9 @@ def add_structure(raw: str, ref: ReferenceSet, policy: AddPolicy,
     groupings = classify_groupings(props["smiles"], registry, ref)
     parents, neighbours = vote_parents(mol, key, ref, policy, dup_input)
     npol = policy.neighbours
+    stereo_only = npol.stereo_parent_only and any(p["source"] == "stereo-agnostic form" for p in parents)
+    if policy.grouping_parents and not stereo_only:
+        parents = grouping_parents(groupings, parents, ref, policy)
     if npol.generated_stereo_parent and not any(p["source"] == "stereo-agnostic form" for p in parents):
         agnostic = [r for r in form_rows if "stereo-agnostic parent" in r["relation"]]
         if agnostic:
