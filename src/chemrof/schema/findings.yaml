@@ -71,6 +71,7 @@ classes:
       - detected_by
       - verified
       - report_status
+      - status_reason
       - report_url
       - local_adoption
       - topic
@@ -156,6 +157,8 @@ slots:
     range: ReportStatusEnum
     required: true
     description: Where the upstream report stands.
+  status_reason:
+    description: Why the finding has its report status. Required when it is WITHDRAWN.
   report_url:
     range: uri
     description: Link to the upstream ticket or thread, once one is filed.
@@ -216,6 +219,10 @@ enums:
         description: The resource has corrected the record; re-fetch to confirm.
       DECLINED:
         description: The resource reviewed the report and kept the record.
+      WITHDRAWN:
+        description: >-
+          ChEMROF no longer holds the finding, for example because the definition it rests on
+          was corrected. It is kept for the record and never reported; see status_reason.
   LocalAdoptionEnum:
     description: What ChEMROF does about a finding (after DisMech's adoption status).
     permissible_values:

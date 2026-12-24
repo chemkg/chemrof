@@ -66,7 +66,7 @@ class TsvPolicy(_Strict):
 class KgclPolicy(_Strict):
     output_dir: str = "src/data/change_requests"
     min_confidence: str = "PROBABLE"
-    closed_statuses: list[str] = Field(default_factory=lambda: ["FIXED", "DECLINED"])
+    closed_statuses: list[str] = Field(default_factory=lambda: ["FIXED", "DECLINED", "WITHDRAWN"])
 
 
 class GroupingDetectorPolicy(_Strict):
@@ -207,7 +207,7 @@ def merge(existing: list[dict], new: list[dict], policy: FindingsPolicy) -> tupl
     >>> merged[0]["report_status"], merged[0]["confidence"], merged[0]["verified"], added, updated
     ('REPORTED', 'PROBABLE', '2026-12-12', 1, 1)
     """
-    keep = ("report_status", "report_url", "local_adoption", "confidence")
+    keep = ("report_status", "status_reason", "report_url", "local_adoption", "confidence")
     by_id = {f["finding_id"]: f for f in existing}
     added = updated = 0
     for f in new:
@@ -260,6 +260,8 @@ def validate_finding(finding: dict, policy: FindingsPolicy, resource: Optional[s
         problems.append(f"defect_type {finding.get('defect_type')} is not in the policy")
     if finding.get("cause") and finding["cause"] not in policy.causes:
         problems.append(f"cause {finding['cause']} is not in the policy")
+    if finding.get("report_status") == "WITHDRAWN" and not finding.get("status_reason"):
+        problems.append("a withdrawn finding needs a status_reason")
     expected = finding_id(finding, policy)
     if finding.get("finding_id") != expected:
         problems.append(f"finding_id {finding.get('finding_id')} does not match its content (expected {expected})")

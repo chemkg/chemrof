@@ -47,7 +47,8 @@ local status that is separate from the upstream request.
 | `affected_records` | other records the defect affects, e.g. members of a misplaced class |
 | `detected_by` | the check and version (`grouping_missing_is_a@1; definition=CHEBI:33575#g1…`), or `manual` |
 | `verified` | date the source record was last checked and still showed the defect |
-| `report_status` | `NOT_REPORTED`, `REPORTED`, `ACKNOWLEDGED`, `FIXED`, `DECLINED` |
+| `report_status` | `NOT_REPORTED`, `REPORTED`, `ACKNOWLEDGED`, `FIXED`, `DECLINED`, or `WITHDRAWN` when ChEMROF no longer holds the finding |
+| `status_reason` | Why it has that status; required for `WITHDRAWN` |
 | `report_url` | the upstream ticket, once filed |
 | `local_adoption` | what ChEMROF does about it: `NOT_STARTED`, `WORKAROUND`, `COMPLETE`, `NOT_APPLICABLE` |
 | `topic` | groups findings into one change-request file |
