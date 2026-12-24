@@ -1,0 +1,30 @@
+# Settings of the grouping autoresearch run. Fixed for the length of a run (see program.md).
+chebi_db: ~/.data/oaklib/chebi.db      # semsql build of ChEBI, the label source
+cache_dir: autoresearch/cache          # derived data, not committed
+definitions_dir: src/data/examples/valid
+predicate_library: src/chemrof/grouping/predicates.py
+schema: src/chemrof/schema/chemrof.yaml
+
+label_prefix: CHEBI                    # classes with this prefix are scored
+root_class: CHEBI:23367                # molecular entity: undefined classes are sampled below it
+is_a: rdfs:subClassOf
+smiles_property: chemrof:smiles_string
+inchikey_property: chemrof:inchi_key_string
+definition_property: IAO:0000115
+
+seed: 20261222
+heldout_fraction: 0.5
+sample_size: 100                       # undefined ChEBI grouping classes added to the benchmark
+sample_min_members: 20                 # ... each with at least this many member structures
+
+shards: 12
+workers: 6                             # leave cores for everything else on the machine
+nice: 10
+run_hours: 8
+
+stars: [1, 2, 3]                       # ChEBI curation levels that are scored; [3] scores fully curated entries only
+star_property: oio:inSubset
+star_objects: {"obo:chebi/1_STAR": 1, "obo:chebi/2_STAR": 2, "obo:chebi/3_STAR": 3}
+
+score_against: reviewed                # reviewed | chebi: the labels the keep rule uses. The other score is logged too
+run: 3                                 # number of the current run; names run-<n>.yaml and the run column of results.tsv

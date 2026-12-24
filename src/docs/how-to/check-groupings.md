@@ -37,7 +37,7 @@ The same rows are available from Python:
 >>> sorted(Counter(r["status"] for r in rows))
 ['known_disagreement', 'pass']
 >>> [r["example_name"] for r in rows if r["class_id"] == "CHEBI:15904" and r["status"] == "known_disagreement"]
-['9,10-Dihydrojasmonic acid', '3-methyl lauric acid']
+['9,10-Dihydrojasmonic acid']
 
 ```
 

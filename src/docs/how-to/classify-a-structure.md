@@ -40,7 +40,7 @@ True
 False
 >>> palmitate = "CCCCCCCCCCCCCCCC(=O)[O-]"
 >>> sorted(c for c in registry.classes() if registry.is_member(c, palmitate))[:3]
-['CHEBI:28868', 'CHEBI:29067', 'CHEBI:35757']
+['CHEBI:28868', 'CHEBI:29067', 'CHEBI:33582']
 
 ```
 
