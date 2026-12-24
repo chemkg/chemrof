@@ -61,6 +61,9 @@ a salt of a permanent ion *with a component that is a xanthene*. Removing it fro
 
 - **Since then** a component matches only as it is, not also by its neutral parent ([REVIEW.md](REVIEW.md)). 38 memberships left; the counts below are from before that.
 
+- **Also since then**, salts of permanent organic *anions* count as salts of permanent ions, and an acid counts as making a salt only with something it can protonate. 22 and 5 entries
+  changed kind. Iron coordination entity takes in both kinds of salt: its cyanide complexes used to count as ordinary salts.
+
 ## Consequences
 
 Compared with the definitions after the charge scopes. Counts are class memberships.

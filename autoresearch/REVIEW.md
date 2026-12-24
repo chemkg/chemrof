@@ -1,6 +1,8 @@
-# Follow-up to the first code review
+# Follow-up to the code reviews
 
-2026-12-24, ChEBI release 255. The review of the pull request made five claims without running any code. Each was reproduced with the evaluator and RDKit first.
+2026-12-24, ChEBI release 255. Up to "Scores" this page is about the first review; the second has a section at the end.
+
+The first review of the pull request made five claims without running any code. Each was reproduced with the evaluator and RDKit first.
 **Four hold and are fixed. The isoflavonoid one is right about the labels, but the definition keeps its reading and now says so.** As before, agents did all of this and no chemist has checked it.
 
 | claim | reproduced | outcome |
@@ -62,7 +64,7 @@ So ChEBI's filing was followed. The labels are unchanged, because definitions mu
 - 38 more turn on the same fused-ring convention as isoflavonoid, in 16 classes, most in benzimidazoles (7), pyridines (6) and spiro compound (5). They deserve the same question first.
 - The 6.6% is not an error rate. The sample takes far more from the cases where ChEBI and a definition disagree.
 
-## Scores
+## Scores after the first review
 
 Same labels in both columns (11,981, with 14 new blind reviews of newly accepted salts). 259 structural classes.
 
@@ -81,3 +83,22 @@ Same labels in both columns (11,981, with 14 new blind reviews of newly accepted
 
 297 entries have a changed verdict. Per class, with examples: `review_consequences.tsv`. The three fixed definitions were changed after seeing which labels they missed, so their reviewed scores are not independent evidence. For the salts,
 12 of 12 newly accepted ones were then judged members by a reviewer who saw only the class text and the structure.
+
+## Second review
+
+Three further claims about how salts are recognised, again made without running code. All three hold.
+
+| claim | reproduced | fix |
+|---|---|---|
+| salts of permanent organic anions count as ordinary salts | yes: sodium tetraphenylborate; 22 ChEBI entries | either sign counts. Borates, and complexes such as ferrocyanide, which contain carbon and so are organic here |
+| a strong acid makes a salt without a base | yes: acetic acid with HCl; 5 ChEBI entries | something must be able to take the proton. For a strong acid that includes N-oxides, carboxylates and sulfilimines |
+| the base pattern matches nitro and nitrone nitrogens | yes: nitrobenzene; no hydrochloride in ChEBI rests on one | the nitrogen must be uncharged |
+
+- **Betaine hydrochlorides stay out of hydrochloride.** The reviewer was unsure about them. ChEBI has four whose proton is only on the acid group, and lists none under hydrochloride. The one at 3 stars, (R)-oleoylcarnitine hydrochloride,
+  is filed as a quaternary ammonium salt and an organic chloride salt. The definitions agree with that.
+- **Memberships:** 64 join (18 listed by ChEBI) and 3 leave (1 listed), in seven classes. Most are metal cyanide salts and borates joining organic molecular entity and carbon group molecular entity, which take in salts of permanent ions;
+  ChEBI does not list the cyanides there.
+- **Scores:** reviewed F1 0.982 and ChEBI F1 0.544, both unchanged. 786 labels are contradicted, one more than before: the pyronin B–FeCl3 complex under iron coordination entity, which ChEBI lists and the label leaves out.
+- **One scope is worded differently.** Iron coordination entity now takes in ordinary salts and salts of permanent ions. Its cyanide complexes moved to the second kind, which left too few cases to decide the first by threshold, so an
+  override keeps it: seven ordinary salts are 3-star members.
+- **Left as it is:** one component that is acid and base at once, such as an amino acid, still makes a salt of any second component. That covers eight ChEBI entries, among them co-crystals of proline.

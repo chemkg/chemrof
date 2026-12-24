@@ -21,7 +21,7 @@ Per class: `final.tsv`; totals: `final.yaml`; every try of the loop: `results.ts
 
 **How to read these numbers**
 
-- **A mean hides single errors.** The definitions contradict 785 reviewed labels in 162 classes, all listed in `src/data/reviewed_labels/disagreements.tsv`; 783 of them have not been examined one by one.
+- **A mean hides single errors.** The definitions contradict 786 reviewed labels in 162 classes, all listed in `src/data/reviewed_labels/disagreements.tsv`; 784 of them have not been examined one by one.
 - **The reviewer and the author of the definitions are the same AI model.** They may share misreadings, which no score here would show.
 - **Scores from different steps below do not use the same labels.** Labels were added and conventions settled along the way. Each step compares like with like.
 - **Part of the reviewed score is by construction.** Labels follow the recorded charge and salt scopes, and the definitions were made to follow them too. For salts the whole
