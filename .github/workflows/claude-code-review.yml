@@ -58,7 +58,7 @@ jobs:
             See the changes with `git diff HEAD^1 HEAD`, starting with `--stat`. Skip
             generated files and data tables by adding these paths to the command:
 
-                -- . ':!*.tsv' ':!schema' ':!src/chemrof/schema' ':!examples/output' ':!ontology/*.owl' ':!database' ':!external' ':!chebi-scratch/*.yaml' ':!chebi-scratch/*.mol' ':!src/data/reviewed_labels/sampling_definitions.yaml' ':!src/data/change_requests/*.kgcl' ':!uv.lock'
+                -- . ':!*.tsv' ':!schema' ':!src/chemrof/schema/*/*' ':!examples/output' ':!ontology/*.owl' ':!database' ':!external' ':!chebi-scratch/*.yaml' ':!chebi-scratch/*.mol' ':!src/data/reviewed_labels/sampling_definitions.yaml' ':!src/data/change_requests/*.kgcl' ':!uv.lock'
 
             If the result is still large, diff one directory at a time, and leave experiment
             code outside `src` and `tests` until last. When a point depends on a data table,
@@ -72,8 +72,8 @@ jobs:
             new `smarts_string` patterns; then a sample of the rest. Say in the summary what
             you did not read.
 
-            Diff `src/chemrof/schema/chemrof.yaml` and `src/chemrof/schema/findings.yaml`
-            separately: they are the only schema sources edited by hand.
+            Every YAML file directly in `src/chemrof/schema` is a schema source edited by hand, so
+            read all changes there first. Only its subdirectories are generated.
 
             Look at, in this order:
             1. Schema and metaclass changes: whether classes, slots, inheritance and OWL
