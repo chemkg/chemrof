@@ -17,6 +17,7 @@ answer against it.
 | code | `src/chemrof/reviewed_labels.py`, `autoresearch/labels.py` |
 | check the files | `chemrof labels validate` |
 | re-derive verdicts after changing a convention | `chemrof labels derive` |
+| labels the current definitions contradict | `disagreements.tsv`, written by `chemrof labels disagreements` |
 | score with it | `just ar-eval out.tsv --reviewed` |
 
 ## Sample
@@ -53,6 +54,14 @@ depends on. Scores use `resolved_verdict`, which is derived from `verdict` and t
 - Where several conventions apply, one that puts the molecule out is enough.
 - `EXCLUDED` labels rest on origin or use and are left out of the structural score. `UNDECIDED` ones are not settled by
   any setting, usually because stereochemistry is missing.
+
+## Labels a definition gets wrong
+
+`disagreements.tsv` lists every decided label that the current definition contradicts, in both directions. A test fails if the list is out of date, so a change
+that creates or removes one shows in its diff. `handling` is `KEPT` where the definition is right on purpose and the policy file gives the reason
+(`kept_disagreements`), and `OPEN` everywhere else: known, but not examined one by one. An `OPEN` row can be a fault of the definition or of the label.
+
+A score does not show these. It is a weighted mean, and a contradicted label often stands for only a few molecules.
 
 ## Checking labels as a chemist
 

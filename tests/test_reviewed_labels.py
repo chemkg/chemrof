@@ -5,7 +5,8 @@ from typer.testing import CliRunner
 
 from chemrof.cli.main import app
 from chemrof.conventions import CONVENTIONS, DERIVED_OPTIONS, ConventionSettings
-from chemrof.reviewed_labels import LabelPolicy, columns, derive, read_answers, read_labels, resolve, validate_labels, weighted_counts, write_labels
+from chemrof.grouping.evaluate import GroupingRegistry
+from chemrof.reviewed_labels import LabelPolicy, columns, derive, disagreements, judged_structures, read_answers, read_labels, resolve, validate_labels, weighted_counts, write_labels
 
 STRATA = ["AGREED_MEMBER", "APPARENT_FALSE_POSITIVE", "APPARENT_FALSE_NEGATIVE"]
 
@@ -121,3 +122,25 @@ def test_every_open_question_has_an_answer_for_every_option(policy):
 def test_committed_labels_are_valid():
     result = CliRunner().invoke(app, ["labels", "validate"])
     assert result.exit_code == 0, result.output
+
+
+def test_the_list_of_contradicted_labels_is_current(policy):
+    """A definition that contradicts a label must say so in disagreements.tsv; run `chemrof labels disagreements` if this fails."""
+    judged = judged_structures(read_answers(policy.answers), ConventionSettings.load("config.yaml"))
+    found = disagreements(read_labels(policy.labels), judged, GroupingRegistry.from_directory("src/data/examples/valid"), policy)
+    assert found == read_labels(policy.disagreements)
+
+
+def test_disagreements_kept_on_purpose_still_occur(policy):
+    listed = {(r["class_id"], r["molecule"]): r for r in read_labels(policy.disagreements)}
+    for c, kept in policy.kept_disagreements.items():
+        for m in kept.molecules:
+            assert listed[c, m]["handling"] == "KEPT" and listed[c, m]["note"] == kept.reason
+
+
+def test_disagreements_are_found_in_both_directions(policy, label):
+    registry = GroupingRegistry([{"id": "CHEBI:30879", "type": "GroupingBySmarts", "genus": "CHEBI:23367", "smarts_string": "[OX2H1]"}])
+    rows = [{**label, "resolved_verdict": v, "molecule": m, "smiles": s} for m, s, v in (
+        ("right", "CCO", "IN"), ("wrongly accepted", "CO", "OUT"), ("wrongly rejected", "CC", "IN"), ("undecided", "CC", "UNDECIDED"))]
+    found = disagreements(rows, {}, registry, policy)
+    assert [(r["molecule"], r["definition_verdict"], r["handling"]) for r in found] == [("wrongly accepted", "IN", "OPEN"), ("wrongly rejected", "OUT", "OPEN")]

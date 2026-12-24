@@ -2,6 +2,8 @@
 ---
 labels: src/data/reviewed_labels/chebi.tsv
 answers: src/data/reviewed_labels/chebi_conventions.tsv
+# Generated: every decided label the current definitions contradict (`chemrof labels disagreements`).
+disagreements: src/data/reviewed_labels/disagreements.tsv
 source: ChEBI
 
 # The definitions the strata were drawn from (commit c0953b29), kept so that stratum sizes can be recomputed.
@@ -41,6 +43,15 @@ class_guidance:
     The class covers neuraminic acid (5-amino-3,5-dideoxy-D-glycero-D-galacto-non-2-ulosonic acid), its N- and
     O-substituted derivatives (sialic acids) and their glycosides, including oligosaccharides that contain a neuraminic
     acid residue. The parent text 'a monosaccharide derivative' does not limit it to monosaccharides.
+
+# Labels a definition contradicts on purpose, with the reason. Everything else in the generated list is marked OPEN.
+kept_disagreements:
+  CHEBI:50753:
+    molecules: [CHEBI:9643, CHEBI:178576]
+    reason: >-
+      Rotenoid or coumaronochromone: the 3-aryl ring is joined to the pyran ring by a further ring. The label applies the general
+      convention that fused rings count. ChEBI files rotenoids, pterocarpans and coumestans in classes beside isoflavonoid, not
+      under it, and lists none of its 54 curated (3-star) compounds of this kind as one.
 
 # Classes whose definition rests on biosynthetic origin, occurrence or use. With
 # conventions.origin_or_use: separate_track they are reported in a separate track.

@@ -77,6 +77,24 @@ classes:
       - reviewer
       - reviewed_on
 
+  LabelDisagreement:
+    description: >-
+      A decided label that the current definition of its class contradicts. The list is generated, so that a
+      definition with a high score cannot hide which labels it gets wrong.
+    slots:
+      - class_id
+      - class_label
+      - molecule
+      - molecule_label
+      - resolved_verdict
+      - definition_verdict
+      - confidence
+      - resolved_by
+      - stratum
+      - split
+      - handling
+      - note
+
 slots:
   class_id: {required: true, description: The grouping class.}
   class_label: {description: Name of the class in the source resource.}
@@ -90,6 +108,9 @@ slots:
   resolved_by: {description: "The settings that decided it, as key=option; empty when no convention applied."}
   option: {required: true, description: An option of the convention's setting (chemrof.conventions).}
   answer: {required: true, range: AnswerEnum}
+  definition_verdict: {range: AnswerEnum, description: What the current definition says.}
+  handling: {range: HandlingEnum}
+  note: {description: "For a disagreement that is kept on purpose, why."}
   judged_smiles: {required: true, description: "The structure judged; the canonical tautomer where the option calls for it."}
   source_label:
     required: true
@@ -167,6 +188,10 @@ enums:
       OUT:
       EXCLUDED: {description: Left out of the structural score by a setting.}
       UNDECIDED: {description: No setting decides it.}
+  HandlingEnum:
+    permissible_values:
+      KEPT: {description: "The disagreement was looked at and the definition is kept as it is. The note says why."}
+      OPEN: {description: "Known from the comparison but not examined one by one. Either side may be wrong."}
   AnswerEnum:
     permissible_values:
       IN:

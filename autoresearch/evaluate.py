@@ -34,9 +34,9 @@ from rdkit import Chem, RDLogger
 
 from chemrof.grouping.evaluate import GroupingRegistry, load_definitions, metaclass_of
 from chemrof.grouping.predicates import PREDICATES, local_name
-from chemrof.charge_scope import CHARGE_FORMS, COMPOSITIONS, covers, entity_form, read_scopes
+from chemrof.charge_scope import CHARGE_FORMS, COMPOSITIONS, covers, entity_form, principal_form, read_scopes
 from chemrof.conventions import ConventionSettings
-from chemrof.reviewed_labels import LabelPolicy, WeightedCounts, derive, read_answers, read_labels, weighted_counts
+from chemrof.reviewed_labels import LabelPolicy, WeightedCounts, derive, judged_structures, read_answers, read_labels, weighted_counts
 from prepare import HERE, ROOT, cache_dir, load_config
 
 REFERENCES = ("genus", "counted_group", "conjugate_base_of", "conjugate_acid_of", "zwitterion_of", "component_in_class")
@@ -93,13 +93,19 @@ def tier(definition: dict | None) -> int | None:
     return max([1] + [PREDICATES[p].tier for p in predicates_used(definition)])
 
 
+@lru_cache(maxsize=1)
+def engine() -> str:
+    """The code every verdict depends on, whichever definitions are in force."""
+    return "".join((ROOT / "src/chemrof" / f).read_text() for f in ("charge_scope.py", "grouping/evaluate.py", "grouping/properties.py"))
+
+
 def logic_hash(class_id: str, definitions: dict[str, dict], library: str) -> str:
-    """A key for a class's verdicts: the logic it depends on, and the library if it uses it."""
+    """A key for a class's verdicts: the logic it depends on, the code that evaluates it, and the library if it uses it."""
     used = sorted(closure(class_id, definitions))
     logic = [{k: v for k, v in definitions[c].items() if k not in NOT_LOGIC} for c in used]
     if any(predicates_used(definitions[c]) for c in used):
         logic.append(library)
-    return hashlib.sha256(json.dumps([class_id, logic], sort_keys=True).encode()).hexdigest()[:24]
+    return hashlib.sha256(json.dumps([class_id, logic, engine()], sort_keys=True).encode()).hexdigest()[:24]
 
 
 def without_charge(definitions: dict[str, dict]) -> dict[str, dict]:
@@ -142,7 +148,11 @@ def _load(directory: str, shards: list[int], nice: int, library: str) -> None:
     load_library(Path(library))
     for shard in shards:
         for i, binary, key in pickle.loads((Path(directory) / f"mols-{shard}.pkl").read_bytes()):
-            _rows.append((i, Chem.Mol(binary), key))
+            mol = Chem.Mol(binary)
+            if "+" in key:  # the stored molecules have implicit hydrogens and RDKit's aromaticity, but the charge as drawn
+                mol = principal_form(mol)
+                key = Chem.MolToSmiles(mol)
+            _rows.append((i, mol, key))
 
 
 def _members(definitions: list[dict], classes: list[str]) -> dict[str, list[int]]:
@@ -221,7 +231,7 @@ class Benchmark:
     @cached_property
     def charged(self) -> np.ndarray:
         """Molecules with a net charge or a zwitterion's opposite charges."""
-        path = self.cache / "entity_forms.pkl"
+        path = self.cache / f"entity_forms-{hashlib.sha256(engine().encode()).hexdigest()[:12]}.pkl"
         if not path.exists():
             path.write_bytes(pickle.dumps([entity_form(Chem.MolFromSmiles(k)) for k in self.labels["keys"]]))
         self.charge_forms = np.array(pickle.loads(path.read_bytes()))
@@ -352,8 +362,7 @@ class ReviewedLabels:
         for row in self.rows:
             self.by_class.setdefault(row["class_id"], []).append(row)
         # labels decided on the canonical tautomer: the definition is judged on that structure too
-        self.judged = {(a["class_id"], a["molecule"]): a["judged_smiles"] for a in self.answers
-                       if a["convention"] == "TAUTOMER_OR_DRAWING" and a["option"] == self.settings.selected("TAUTOMER_OR_DRAWING")}
+        self.judged = judged_structures(self.answers, self.settings)
 
     @lru_cache(maxsize=None)
     def sampled_strata(self, class_id: str) -> dict[str, np.ndarray]:

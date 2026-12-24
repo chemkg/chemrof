@@ -30,9 +30,10 @@ from rdkit import Chem
 
 from chemrof.charge_scope import COMPOSITIONS, covers, entity_form
 from chemrof.conventions import CONVENTIONS, KEYS, ConventionSettings
+from chemrof.grouping.evaluate import GroupingRegistry
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema" / "reviewed_labels.yaml"
-LABEL_CLASS, ANSWER_CLASS = "ReviewedLabel", "ConventionAnswer"
+LABEL_CLASS, ANSWER_CLASS, DISAGREEMENT_CLASS = "ReviewedLabel", "ConventionAnswer", "LabelDisagreement"
 DEFAULT_POLICY = Path("src/data/reviewed_labels/policy.yaml")
 DECIDED = ("IN", "OUT")
 
@@ -46,6 +47,15 @@ class SamplePolicy(BaseModel):
     spot_check: int = 0
 
 
+class KeptDisagreement(BaseModel):
+    """Labels a definition contradicts on purpose, and why."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    molecules: list[str]
+    reason: str
+
+
 class LabelPolicy(BaseModel):
     """The configurable choices behind reviewed labels."""
 
@@ -53,6 +63,8 @@ class LabelPolicy(BaseModel):
 
     labels: Path
     answers: Path
+    disagreements: Path
+    kept_disagreements: dict[str, KeptDisagreement] = {}
     source: str
     sampling_definitions: Path
     top_up_per_split: int
@@ -185,6 +197,33 @@ def derive(labels: list[dict], answers: list[dict], settings: ConventionSettings
         verdict, by = resolve(row, index[row["class_id"], row["molecule"]], settings, covered, form[0] in COMPOSITIONS, bool(scope) and scope["scope"] == "SALT")
         out.append({**{k: v for k, v in row.items() if k != "resolved_by"}, "resolved_verdict": verdict, **({"resolved_by": by} if by else {})})
     return out
+
+
+def judged_structures(answers: list[dict], settings: ConventionSettings) -> dict[tuple[str, str], str]:
+    """The canonical tautomer, by class and molecule, for labels that were decided on it rather than on the drawing."""
+    return {(a["class_id"], a["molecule"]): a["judged_smiles"] for a in answers
+            if a["convention"] == "TAUTOMER_OR_DRAWING" and a["option"] == settings.selected("TAUTOMER_OR_DRAWING")}
+
+
+def disagreements(rows: list[dict], judged: dict[tuple[str, str], str], registry: GroupingRegistry, policy: LabelPolicy) -> list[dict]:
+    """Every decided label that the definitions in *registry* contradict, sorted by class and molecule."""
+    keep, out = ("class_id", "class_label", "molecule", "molecule_label", "resolved_verdict", "confidence", "resolved_by", "stratum", "split"), []
+    for row in rows:
+        c, m = row["class_id"], row["molecule"]
+        if row["resolved_verdict"] not in DECIDED or c not in registry.definitions:
+            continue
+        verdict = "IN" if registry.is_member(c, judged.get((c, m), row["smiles"])) else "OUT"
+        if verdict != row["resolved_verdict"]:
+            kept = policy.kept_disagreements.get(c)
+            on_purpose = kept is not None and m in kept.molecules
+            out.append({**{k: row[k] for k in keep if k in row}, "definition_verdict": verdict,
+                        "handling": "KEPT" if on_purpose else "OPEN", **({"note": kept.reason} if on_purpose else {})})
+    return sorted(out, key=lambda r: (r["class_id"], r["molecule"]))
+
+
+def write_disagreements(path: Path, rows: Iterable[dict]) -> None:
+    """Write disagreements as TSV."""
+    _write(path, rows, DISAGREEMENT_CLASS, ("class_id", "molecule"))
 
 
 def validate_labels(rows: list[dict], policy: LabelPolicy) -> list[str]:
