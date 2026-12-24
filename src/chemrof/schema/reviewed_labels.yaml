@@ -1,0 +1,174 @@
+id: https://w3id.org/chemrof/reviewed_labels
+name: chemrof_reviewed_labels
+title: ChEMROF reviewed class membership labels
+description: >-
+  Reviewed verdicts on whether a molecule belongs to a grouping class, judged from the
+  class's definition text and the molecule's structure. They let grouping definitions be
+  scored without treating every link a resource leaves out as an error.
+
+  Slots are flat so that labels are kept as TSV under src/data/reviewed_labels/. The
+  reviewers, conventions and sample sizes are policy, kept in
+  src/data/reviewed_labels/policy.yaml, not part of this schema.
+
+  This schema is maintained by hand and is separate from chemrof.yaml.
+license: https://creativecommons.org/publicdomain/zero/1.0/
+version: 0.1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  chemrof: https://w3id.org/chemrof/
+default_prefix: chemrof
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  ReviewedLabelCollection:
+    tree_root: true
+    attributes:
+      labels:
+        range: ReviewedLabel
+        multivalued: true
+        inlined_as_list: true
+
+  ReviewedLabel:
+    description: One reviewer verdict on one molecule and one grouping class.
+    slots:
+      - class_id
+      - class_label
+      - molecule
+      - molecule_label
+      - smiles
+      - stars
+      - source_label
+      - stratum
+      - stratum_size
+      - split
+      - verdict
+      - convention
+      - reason
+      - confidence
+      - basis
+      - reviewer
+      - reviewed_on
+      - review_status
+      - spot_check
+      - resolved_verdict
+      - resolved_by
+
+  ConventionAnswerCollection:
+    attributes:
+      answers:
+        range: ConventionAnswer
+        multivalued: true
+        inlined_as_list: true
+
+  ConventionAnswer:
+    description: >-
+      A reviewer's verdict on one molecule and class if one convention were settled in one way.
+      The option in force is chosen in config.yaml, so labels can be re-derived when it changes.
+    slots:
+      - class_id
+      - molecule
+      - convention
+      - option
+      - answer
+      - judged_smiles
+      - reason
+      - reviewer
+      - reviewed_on
+
+slots:
+  class_id: {required: true, description: The grouping class.}
+  class_label: {description: Name of the class in the source resource.}
+  molecule: {required: true, description: The molecule judged.}
+  molecule_label: {description: Name of the molecule. Not shown to a blind reviewer.}
+  smiles: {required: true, description: The structure the reviewer was shown.}
+  stars: {range: integer, description: Curation level of the molecule's entry in the source (ChEBI stars).}
+  resolved_verdict:
+    range: ResolvedVerdictEnum
+    description: The verdict used for scoring, derived from verdict and the convention answers under the settings in config.yaml.
+  resolved_by: {description: "The settings that decided it, as key=option; empty when no convention applied."}
+  option: {required: true, description: An option of the convention's setting (chemrof.conventions).}
+  answer: {required: true, range: AnswerEnum}
+  judged_smiles: {required: true, description: "The structure judged; the canonical tautomer where the option calls for it."}
+  source_label:
+    required: true
+    range: SourceLabelEnum
+    description: Whether the source resource (ChEBI) places the molecule in the class. Not shown to a blind reviewer.
+  stratum:
+    required: true
+    range: StratumEnum
+    description: The part of the benchmark the molecule was sampled from. Not shown to a blind reviewer.
+  stratum_size:
+    required: true
+    range: integer
+    description: Molecules in this stratum of this split when the sample was drawn, for weighting.
+  split:
+    required: true
+    range: SplitEnum
+    description: Side of the benchmark's training/held-out split.
+  verdict: {required: true, range: VerdictEnum}
+  convention:
+    description: The open question a CONVENTION verdict depends on; a key in chemrof.conventions.
+  reason: {required: true, description: "Why, from the definition text and the structure."}
+  confidence: {required: true, range: ReviewConfidenceEnum}
+  basis:
+    required: true
+    range: BasisEnum
+    description: What the verdict was judged against.
+  reviewer: {required: true, description: Who judged; a key of reviewers in the policy.}
+  reviewed_on: {required: true, range: date}
+  review_status: {required: true, range: ReviewStatusEnum}
+  spot_check: {range: boolean, description: Part of the random subset listed for a chemist to check first.}
+
+enums:
+  SourceLabelEnum:
+    permissible_values:
+      MEMBER:
+      NOT_MEMBER:
+  StratumEnum:
+    permissible_values:
+      AGREED_MEMBER: {description: "The source and the ChEMROF definition both accept the molecule."}
+      APPARENT_FALSE_POSITIVE: {description: "Only the ChEMROF definition accepts it."}
+      APPARENT_FALSE_NEGATIVE: {description: "Only the source accepts it."}
+      CHARGE_PROBE:
+        description: >-
+          A differently charged relative of a member, or a salt, solvate or mixture with a member as a component,
+          outside the scored strata. Drawn so that every class has labels of these forms; it counts only when a
+          definition accepts it.
+      NEWLY_ACCEPTED: {description: "Accepted by a later definition, but by neither the source nor the definition the sample was drawn from."}
+      NEAR_NEGATIVE: {description: "Neither accepts it, but the source places it in a parent of the class."}
+  SplitEnum:
+    permissible_values:
+      train:
+      heldout:
+  VerdictEnum:
+    permissible_values:
+      IN: {description: "The definition text and the structure make it a member."}
+      OUT: {description: "They exclude it."}
+      CONVENTION: {description: "The verdict depends on an open question recorded in convention; not decided."}
+      UNCLEAR: {description: "The text or structure does not allow a verdict."}
+  ReviewConfidenceEnum:
+    permissible_values:
+      HIGH:
+      LOW:
+  BasisEnum:
+    permissible_values:
+      TEXT_DEFINITION: {description: "The class has a text definition."}
+      NAME_AND_PARENTS: {description: "The class has none; judged from its name and its parents' texts."}
+  ReviewStatusEnum:
+    permissible_values:
+      AGENT_REVIEWED: {description: "Judged by an agent; pending a chemist's check."}
+      CHEMIST_CONFIRMED: {description: "A chemist agrees with the verdict."}
+      CHEMIST_CORRECTED: {description: "A chemist changed the verdict."}
+  ResolvedVerdictEnum:
+    permissible_values:
+      IN:
+      OUT:
+      EXCLUDED: {description: Left out of the structural score by a setting.}
+      UNDECIDED: {description: No setting decides it.}
+  AnswerEnum:
+    permissible_values:
+      IN:
+      OUT:
+      UNCLEAR:

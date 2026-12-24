@@ -1,0 +1,64 @@
+# Choices behind reviewed labels (schema: src/chemrof/schema/reviewed_labels.yaml).
+---
+labels: src/data/reviewed_labels/chebi.tsv
+answers: src/data/reviewed_labels/chebi_conventions.tsv
+source: ChEBI
+
+# The definitions the strata were drawn from (commit c0953b29), kept so that stratum sizes can be recomputed.
+sampling_definitions: src/data/reviewed_labels/sampling_definitions.yaml
+
+# Molecules drawn per class and stratum, half from each side of the benchmark split.
+# All are taken when a stratum has fewer.
+sample:
+  seed: 20261223
+  per_stratum:
+    AGREED_MEMBER: 10
+    APPARENT_FALSE_POSITIVE: 16
+    APPARENT_FALSE_NEGATIVE: 10
+    NEAR_NEGATIVE: 4
+  repeat_classes: 27      # reviewed a second time, independently, to measure agreement
+  spot_check: 60          # rows listed for a chemist to check first
+
+# Strata used for scoring. NEAR_NEGATIVE only checks for members both sides miss.
+scored_strata: [AGREED_MEMBER, APPARENT_FALSE_POSITIVE, APPARENT_FALSE_NEGATIVE]
+
+# When a changed definition accepts molecules outside the sampled strata, this many of them
+# are drawn from each side of the split and reviewed before the change is scored.
+top_up_per_split: 6
+
+# Which charge forms each class covers, used by conventions.charge: recorded_scope.
+charge_scopes: src/data/charge_scope/chebi.tsv
+# Which salts, solvates and mixtures each class covers, used by conventions.salts_and_mixtures: recorded_scope.
+salt_scopes: src/data/charge_scope/salts.tsv
+# Classes with no labelled molecule of a charge form get up to this many from each side of the split.
+charge_probes_per_split: 2
+# The same for each kind of salt, solvate and mixture.
+salt_probes_per_split: 1
+
+# Notes given to the reviewer for classes whose ChEBI text misleads or is missing.
+class_guidance:
+  CHEBI:25508: >-
+    The class covers neuraminic acid (5-amino-3,5-dideoxy-D-glycero-D-galacto-non-2-ulosonic acid), its N- and
+    O-substituted derivatives (sialic acids) and their glycosides, including oligosaccharides that contain a neuraminic
+    acid residue. The parent text 'a monosaccharide derivative' does not limit it to monosaccharides.
+
+# Classes whose definition rests on biosynthetic origin, occurrence or use. With
+# conventions.origin_or_use: separate_track they are reported in a separate track.
+origin_track_classes:
+  CHEBI:25409: monoterpenoid; derived from a monoterpene
+  CHEBI:26935: tetraterpenoid; derived from a tetraterpene
+  CHEBI:65321: terpenoid indole alkaloid; biosynthesised from tryptophan and isoprenoid units
+  CHEBI:23899: icosanoid; arises from oxidation of C20 essential fatty acids
+  CHEBI:62937: icosanoid anion; as icosanoid
+  CHEBI:3098: bile acid; occurs in bile
+  CHEBI:27933: beta-lactam antibiotic; used as an antibiotic
+  CHEBI:26848: tannin; astringent plant polyphenols
+
+reviewers:
+  claude-opus-5-6-blind:
+    kind: agent
+    description: >-
+      Claude Opus 5.6 in a fresh process per class, with no tools, files or memory. It saw
+      the ChEBI class name, text definition and parent texts, and for each molecule the SMILES
+      with formula, charge and ring sizes. It did not see molecule names, ChEBI's or
+      ChEMROF's verdicts, the ChEMROF definition, or which stratum a molecule came from.

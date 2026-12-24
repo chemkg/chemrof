@@ -1019,6 +1019,48 @@ def findings_detect_groupings(
         typer.echo(f"{link_examples(definitions, load_all(findings_dir, policy))} classification examples linked")
 
 
+labels_app = typer.Typer(help="Check reviewed class membership labels.", no_args_is_help=True)
+app.add_typer(labels_app, name="labels")
+
+
+@labels_app.command("validate")
+def labels_validate(policy_path: Path = typer.Option(
+        Path("src/data/reviewed_labels/policy.yaml"), "--policy", help="Reviewed-label policy file; names the label file."),
+        config: Path = typer.Option(Path("config.yaml"), "--config", "-c", help="Config file with the 'conventions:' section.")):
+    """Check the reviewed labels against the schema, the policy and the convention settings. Exits non-zero on a problem."""
+    from chemrof.charge_scope import read_scopes
+    from chemrof.conventions import ConventionSettings
+    from chemrof.reviewed_labels import LabelPolicy, derive, read_answers, read_labels, validate_answers, validate_labels
+
+    policy = LabelPolicy.load(policy_path)
+    rows, answers = read_labels(policy.labels), read_answers(policy.answers)
+    problems = validate_labels(rows, policy) + validate_answers(answers, policy)
+    if derive(rows, answers, ConventionSettings.load(config), read_scopes(policy.charge_scopes, policy.salt_scopes)) != rows:
+        problems.append(f"resolved verdicts do not match the conventions in {config}; run `chemrof labels derive`")
+    for p in problems:
+        typer.echo(p, err=True)
+    typer.echo(f"{len(rows)} labels, {len(problems)} problems")
+    if problems:
+        raise typer.Exit(code=1)
+
+
+@labels_app.command("derive")
+def labels_derive(policy_path: Path = typer.Option(
+        Path("src/data/reviewed_labels/policy.yaml"), "--policy", help="Reviewed-label policy file; names the label file."),
+        config: Path = typer.Option(Path("config.yaml"), "--config", "-c", help="Config file with the 'conventions:' section.")):
+    """Re-derive every resolved verdict from the convention settings. Run after changing one."""
+    from collections import Counter
+
+    from chemrof.charge_scope import read_scopes
+    from chemrof.conventions import ConventionSettings
+    from chemrof.reviewed_labels import LabelPolicy, derive, read_answers, read_labels, write_labels
+
+    policy = LabelPolicy.load(policy_path)
+    rows = derive(read_labels(policy.labels), read_answers(policy.answers), ConventionSettings.load(config), read_scopes(policy.charge_scopes, policy.salt_scopes))
+    write_labels(policy.labels, rows)
+    typer.echo(", ".join(f"{k} {v}" for k, v in sorted(Counter(r["resolved_verdict"] for r in rows).items())))
+
+
 @app.command(name="grouping-id")
 def grouping_id(
     definitions: Path = typer.Option(
