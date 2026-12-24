@@ -57,6 +57,10 @@ evaluator neutralises a molecule and tests the neutral parent against the refere
 grouping, then compares net charges. A specific charge state (e.g. acyl-CoA(4-)) adds
 a differentia on `elemental_charge`.
 
+A **component** grouping matches the parts of an entity as they are, which is what its OWL axiom (`has part` some class)
+states. The acetate in sodium acetate is not a carboxylic acid. To cover the salts of an acid, name an `AcidAnionGroupingClass`
+of the acid in `component_in_class`.
+
 ## Properties
 
 The properties named in definitions are ChEMROF slots. `src/chemrof/grouping/properties.py`

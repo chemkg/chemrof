@@ -224,15 +224,15 @@ class GroupingRegistry:
             return any(self._member(c, mol, key) for c in d["union_of_classes"])
         if kind == "GroupingByGenusAndComponent":
             return self._genus(d, mol, key) and any(
-                self._member(d["component_in_class"], m, state) for m, state in self._component_states(mol, key))
+                self._member(d["component_in_class"], m, state) for m, state in self._parts(mol, key))
         if kind in ("AcidAnionGroupingClass", "BaseCationGroupingClass", "ZwitterionGroupingClass"):
             return self._protonation_state(d, kind, mol)
         raise ValueError(f"{d['id']}: {kind} is not a molecule grouping")
 
-    def _component_states(self, mol: Chem.Mol, key: str) -> list[tuple[Chem.Mol, str]]:
-        """:func:`component_states` with their SMILES, remembered for the molecules seen."""
+    def _parts(self, mol: Chem.Mol, key: str) -> list[tuple[Chem.Mol, str]]:
+        """:func:`components` with their SMILES, remembered for the molecules seen."""
         if key not in self._components:
-            self._components[key] = [(m, Chem.MolToSmiles(m)) for m in component_states(mol)]
+            self._components[key] = [(m, Chem.MolToSmiles(m)) for m in components(mol)]
         return self._components[key]
 
     def _protonation_state(self, d: dict, kind: str, mol: Chem.Mol) -> bool:
@@ -249,20 +249,13 @@ class GroupingRegistry:
         return ok and self._member(ref, parent, Chem.MolToSmiles(parent))
 
 
-def component_states(mol: Chem.Mol) -> list[Chem.Mol]:
-    """The components of *mol*, each as drawn and, where that differs, with its protonation sites neutralised.
+def components(mol: Chem.Mol) -> list[Chem.Mol]:
+    """The components of *mol*, each as it is: an acetate ion stays an ion, as ``has part`` says in OWL.
 
-    >>> sodium_acetate = Chem.MolFromSmiles("CC(=O)[O-].[Na+]")
-    >>> [Chem.MolToSmiles(m) for m in component_states(sodium_acetate)]
-    ['CC(=O)[O-]', 'CC(=O)O', '[Na+]']
+    >>> [Chem.MolToSmiles(m) for m in components(Chem.MolFromSmiles("CC(=O)[O-].[Na+]"))]
+    ['CC(=O)[O-]', '[Na+]']
     """
-    out = []
-    for part in Chem.GetMolFrags(mol, asMols=True):
-        parent = neutral_parent(part)
-        out.append(part)
-        if Chem.GetFormalCharge(parent) != Chem.GetFormalCharge(part) or Chem.MolToSmiles(parent) != Chem.MolToSmiles(part):
-            out.append(parent)
-    return out
+    return list(Chem.GetMolFrags(mol, asMols=True))
 
 
 def load_definitions(directory: Path) -> list[dict]:

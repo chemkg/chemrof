@@ -428,6 +428,22 @@ def component_queries(classes: list[str]) -> dict[str, dict]:
     return {f"tmp:{c}": {"id": f"tmp:{c}", "type": "GroupingByGenusAndComponent", "genus": SEVERAL, "component_in_class": c} for c in classes}
 
 
+def parent_queries(classes: list[str]) -> dict[str, dict]:
+    """As :func:`component_queries`, but a component also counts when its neutral parent is in the class.
+
+    >>> parent_queries(["a"])["tmp:a"]["component_in_class"], sorted(parent_queries(["a"]))
+    ('tmp:any:a', ['tmp:a', 'tmp:anion:a', 'tmp:any:a', 'tmp:cation:a', 'tmp:zwitterion:a'])
+    """
+    out = {}
+    for c in classes:
+        states = {f"tmp:anion:{c}": {"type": "AcidAnionGroupingClass", "conjugate_base_of": c}, f"tmp:cation:{c}": {"type": "BaseCationGroupingClass", "conjugate_acid_of": c},
+                  f"tmp:zwitterion:{c}": {"type": "ZwitterionGroupingClass", "zwitterion_of": c}}
+        out |= {k: {"id": k, **d} for k, d in states.items()}
+        out[f"tmp:any:{c}"] = {"id": f"tmp:any:{c}", "type": "GroupingByUnion", "union_of_classes": [c, *states]}
+        out[f"tmp:{c}"] = {**component_queries([c])[f"tmp:{c}"], "component_in_class": f"tmp:any:{c}"}
+    return out
+
+
 def scope_conflicts(bench: Benchmark, definitions: dict[str, dict], scopes: dict[str, dict], classes: list[str]) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     """Where definitions contradict their recorded charge and salt scopes, over every structure.
 

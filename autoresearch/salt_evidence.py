@@ -20,8 +20,7 @@ import typer
 from rdkit import Chem
 
 import evaluate as ev
-from chemrof.charge_scope import SOLVENTS
-from chemrof.grouping.evaluate import component_states
+from chemrof.charge_scope import SOLVENTS, neutral_parent
 from prepare import ROOT
 
 KINDS = {"salt": ("SALT",), "permanent_ion_salt": ("PERMANENT_ION_SALT",), "solvate": ("SOLVATE",), "mixture": ("MIXTURE", "DETACHED_PROTON")}
@@ -37,7 +36,7 @@ def main_component(mol: Chem.Mol) -> list[str]:
     """
     parts = [p for p in Chem.GetMolFrags(mol, asMols=True) if Chem.MolToSmiles(p) not in SOLVENTS] or list(Chem.GetMolFrags(mol, asMols=True))
     best = max(parts, key=lambda p: (any(a.GetAtomicNum() == 6 for a in p.GetAtoms()), p.GetNumHeavyAtoms()))
-    return [Chem.MolToSmiles(m) for m in component_states(best)]
+    return list(dict.fromkeys((Chem.MolToSmiles(best), Chem.MolToSmiles(neutral_parent(best)))))
 
 
 def sibling_salts(name: str, by_name: dict[str, str]) -> list[str]:
@@ -60,8 +59,8 @@ def main(output: Path) -> None:
         entry[k].append(i)
     partner = {i: [j for s in main_component(Chem.MolFromSmiles(keys[i])) for j in entry.get(s, [])] for i in several}
     single = {c: definitions[c] for c in definitions}
-    queries = ev.component_queries(list(scopes))
-    fits = bench.predict({**single, **queries}, list(queries))
+    queries = ev.parent_queries(list(scopes))
+    fits = bench.predict({**single, **queries}, [f"tmp:{c}" for c in scopes])
     own = bench.predict(single, list(scopes))
     bench.close()
     db = sqlite3.connect(f"file:{Path(bench.config['chebi_db']).expanduser()}?mode=ro", uri=True)

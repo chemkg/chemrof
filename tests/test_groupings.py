@@ -64,12 +64,32 @@ def test_all_genera_resolve(registry):
 def test_an_entity_counts_because_a_component_is_a_member():
     reg = GroupingRegistry([
         {"id": "acid", "type": "GroupingBySmarts", "genus": "CHEBI:23367", "smarts_string": "[CX3](=O)[OX2H1]"},
+        {"id": "carboxylate", "type": "AcidAnionGroupingClass", "conjugate_base_of": "acid"},
         {"id": "salt", "type": "GroupingByGenusAndPropertyValue", "genus": "CHEBI:23367", "on_property": "chemrof:is_salt", "value": "true"},
-        {"id": "acid salt", "type": "GroupingByGenusAndComponent", "genus": "salt", "component_in_class": "acid"},
+        {"id": "salt with acid", "type": "GroupingByGenusAndComponent", "genus": "salt", "component_in_class": "acid"},
+        {"id": "acid salt", "type": "GroupingByGenusAndComponent", "genus": "salt", "component_in_class": "carboxylate"},
     ])
-    assert reg.is_member("acid salt", "CC(=O)[O-].[Na+]")  # the component matches once its proton is restored
+    sodium_acetate = "CC(=O)[O-].[Na+]"
+    assert not reg.is_member("salt with acid", sodium_acetate)  # its part is the anion, as the OWL axiom says
+    assert reg.is_member("salt with acid", "CC(=O)O.CC(=O)[O-].[Na+]")  # sodium diacetate has both
+    assert reg.is_member("acid salt", sodium_acetate)
     assert not reg.is_member("acid salt", "CC(=O)O")  # not a salt
-    assert not reg.is_member("acid salt", "CC[NH3+].[Cl-]")  # no acid among the components
+    assert not reg.is_member("acid salt", "CC[NH3+].[Cl-]")  # no carboxylate among the components
+
+
+@pytest.mark.parametrize("d", [d for d in load_definitions(EXAMPLES) if d["type"].endswith("GroupingByGenusAndComponent")], ids=lambda d: d["id"])
+def test_component_groupings_agree_with_has_part(registry, d):
+    """A member has a component that is itself a member of the component class: what the OWL axiom states."""
+    for ex in d["classification_examples"]:
+        parts = [registry.is_member(d["component_in_class"], part) for part in ex["smiles_string"].split(".")]
+        whole = registry.is_member(d["genus"], ex["smiles_string"])
+        assert registry.is_member(d["id"], ex["smiles_string"]) == (whole and any(parts))
+
+
+def test_a_dianion_is_not_the_xanthene_it_comes_from(registry):
+    fluoresceinate = "[O-]C(=O)c1ccccc1-c1c2ccc(=O)cc-2oc2cc([O-])ccc12"
+    assert not registry.is_member("chemrof:XanthenesSingleMolecule", fluoresceinate)
+    assert not registry.is_member("chemrof:XanthenesPermanentIonSalts", f"C[N+](C)(C)C.C[N+](C)(C)C.{fluoresceinate}")
 
 
 def test_metaclasses_cover_examples():
