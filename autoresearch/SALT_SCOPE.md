@@ -59,6 +59,8 @@ a salt of a permanent ion *with a component that is a xanthene*. Removing it fro
 - **Shared predicates:** five new ones, about the kind of entity: `is_salt`, `is_ordinary_salt`, `is_permanent_ion_salt`, `is_solvate` and `is_mixture`. The two charge predicates now share their code and give the same results. None is specific to a class.
 - The test and the loop's guard now cover salts: a definition fails if it accepts a kind its record leaves out, rejects one the record takes in, or accepts one for any reason other than a component.
 
+- **Since then** a component matches only as it is, not also by its neutral parent ([REVIEW.md](REVIEW.md)). 38 memberships left; the counts below are from before that.
+
 ## Consequences
 
 Compared with the definitions after the charge scopes. Counts are class memberships.

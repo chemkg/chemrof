@@ -182,6 +182,7 @@ neutral partner is an entry too (5 of 73).
 
 ## Decided since
 
+- Whether an ion is permanent no longer depends on the resonance form drawn ([REVIEW.md](REVIEW.md)). 88 entries changed form, so counts on this page differ slightly from the record. No scope changed.
 - Permanent ions stay in neutral classes as recorded. "Neutral" means no ion made by gaining or losing a proton and no zwitterion; it does not mean "no net charge".
 - Salts are read class by class as well: [SALT_SCOPE.md](SALT_SCOPE.md). That replaces the blanket "salts are out" rule used on this page.
 - The three further unsupported findings are withdrawn with a reason, like the first 17.
