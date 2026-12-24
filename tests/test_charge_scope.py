@@ -129,6 +129,25 @@ def test_verdicts_do_not_depend_on_the_resonance_form(registry):
         assert members[0] == members[1], name
 
 
+@pytest.mark.parametrize("name,smiles,form", [
+    ("sodium tetraphenylborate", "[Na+].c1ccc([B-](c2ccccc2)(c2ccccc2)c2ccccc2)cc1", "PERMANENT_ION_SALT"),
+    ("potassium ferrocyanide", "N#[C][Fe-4]([C]#N)([C]#N)([C]#N)([C]#N)[C]#N.[K+].[K+].[K+].[K+]", "PERMANENT_ION_SALT"),
+    ("tetramethylammonium chloride", "C[N+](C)(C)C.[Cl-]", "PERMANENT_ION_SALT"),
+    ("sodium acetate", "CC(=O)[O-].[Na+]", "SALT"),
+    ("potassium chloride", "[K+].[Cl-]", "SALT"),
+    ("acetic acid with hydrogen chloride", "CC(=O)O.Cl", "MIXTURE"),
+    ("phenol with hydrogen chloride", "Oc1ccccc1.Cl", "MIXTURE"),
+    ("nitrobenzene with hydrogen chloride", "O=[N+]([O-])c1ccccc1.Cl", "MIXTURE"),
+    ("nitrobenzene with acetic acid", "O=[N+]([O-])c1ccccc1.CC(=O)O", "MIXTURE"),
+    ("trimethylamine hydrochloride", "CN(C)C.Cl", "SALT"),
+    ("trimethylamine N-oxide hydrochloride", "C[N+](C)(C)[O-].Cl", "SALT"),
+    ("pyridine N-oxide hydrochloride", "[O-][n+]1ccccc1.Cl", "SALT"),
+    ("pyridinium acetate, drawn uncharged", "c1ccncc1.CC(=O)O", "SALT"),
+])
+def test_kinds_of_salt(name, smiles, form):
+    assert entity_form(Chem.MolFromSmiles(smiles)) == form
+
+
 def test_moving_a_charge_is_not_moving_a_proton(registry):
     """A betaine whose cation is delocalised has no uncharged tautomer, so it is not a zwitterion."""
     betaine = "CN(C)c1cc[n+](CC(N)C(=O)[O-])cc1"

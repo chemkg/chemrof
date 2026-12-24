@@ -41,7 +41,7 @@ ROOTS = {
     "chemrof:OrdinarySalt": {"name": "salt without a permanent organic ion", "genus": SALT, "on_property": "chemrof:is_ordinary_salt", "value": "true", "value_datatype": "xsd:boolean",
                              "description": "A salt none of whose organic ions is permanent: proton transfer would neutralise each of them."},
     "chemrof:PermanentIonSalt": {"name": "salt of a permanent organic ion", "genus": SALT, "on_property": "chemrof:is_permanent_ion_salt", "value": "true", "value_datatype": "xsd:boolean",
-                                 "description": "A salt of an organic ion that no gain or loss of protons makes neutral, such as a quaternary ammonium halide."},
+                                 "description": "A salt of an organic ion that no gain or loss of protons makes neutral, such as a quaternary ammonium halide or a tetraphenylborate."},
     "chemrof:Solvate": {"name": "solvate", "genus": "CHEBI:23367", "on_property": "chemrof:is_solvate", "value": "true", "value_datatype": "xsd:boolean",
                         "description": "One uncharged compound together with a solvent, usually water. A hydrated salt is a salt."},
     "chemrof:Mixture": {"name": "other entity of several components", "genus": "CHEBI:23367", "on_property": "chemrof:is_mixture", "value": "true", "value_datatype": "xsd:boolean",
@@ -174,7 +174,7 @@ def main() -> None:
             out[c] = loop.helper_examples(ws, c, owner, d)
     registry = GroupingRegistry(d.values())
     for c, x in d.items():  # a helper class whose own examples no longer hold gets new ones
-        if c not in scopes and any(registry.is_member(c, e["smiles_string"]) != e["expected_member"] for e in x.get("classification_examples", [])):
+        if c not in scopes and c not in stale and any(registry.is_member(c, e["smiles_string"]) != e["expected_member"] for e in x.get("classification_examples", [])):
             owner = next(t for t in targets if t in d and c in ev.closure(t, d))
             out[c] = loop.helper_examples(ws, c, owner, d)
     ws.bench.close()

@@ -36,7 +36,10 @@ SOLVENTS = frozenset(Chem.CanonSmiles(s) for s in (
     "O", "[2H]O[2H]", "CO", "CCO", "CC(C)O", "CC(C)=O", "CS(C)=O", "CC#N", "ClCCl", "CN(C)C=O", "CCOC(C)=O", "c1ccccc1", "Cc1ccccc1"))
 STRONG_ACID = "[$([F,Cl,Br,I;H1;D0]),$([OX2H1][SX4](=O)(=O)),$([OX2H1][N+](=O)[O-]),$([OX2H1][Cl])]"
 WEAK_ACID = "[$([OX2H1][CX3]=O),$([OX2H1]P=O)]"
-BASE = "[$([NX3;!$(N[#6]=[O,S]);!$(N[#16,#15]=O)]),$([NX2]=[#6]),$([nX2])]"
+#: A nitrogen that can take up a proton. The charge of a nitro or nitrone nitrogen rules it out.
+BASE = "[$([NX3;+0;!$(N[#6]=[O,S]);!$(N[#16,#15]=O)]),$([NX2]=[#6]),$([nX2])]"
+#: Groups that only a strong acid protonates: the oxygen of an N-oxide or a carboxylate, and a sulfilimine nitrogen.
+WEAK_BASE = "[$([O-][NX4+]),$([O-][n+]),$([O-][#6]=O),$([NX2]=[#16;!$(*=O)])]"
 
 #: Elements that can hold a delocalised positive charge with a complete octet.
 CHARGE_CARRIERS = frozenset({7, 8, 16, 34})
@@ -229,11 +232,16 @@ def composition(mol: Chem.Mol) -> str:
     """The kind of an entity with several components, one of :data:`COMPOSITIONS`.
 
     A salt has an ion and its counter-ion, or an acid and a base drawn uncharged; it may be hydrated as well.
-    PERMANENT_ION_SALT is a salt of an organic ion that no proton transfer neutralises. A solvate is a compound with
+    PERMANENT_ION_SALT is a salt of an organic ion, positive or negative, that no proton transfer neutralises. A solvate is a compound with
     a solvent, usually water. DETACHED_PROTON is one compound whose proton is drawn apart. Anything else is a mixture.
 
     >>> [composition(Chem.MolFromSmiles(s)) for s in ("CC(=O)[O-].[Na+]", "CCN.Cl", "C[N+](C)(C)C.[Cl-]", "Oc1ccccc1.O", "CCCCC.c1ccncc1", "CC(=O)[O-].[H+]")]
     ['SALT', 'SALT', 'PERMANENT_ION_SALT', 'SOLVATE', 'MIXTURE', 'DETACHED_PROTON']
+
+    An acid makes a salt only with something it can protonate:
+
+    >>> [composition(Chem.MolFromSmiles(s)) for s in ("CC(=O)O.Cl", "O=[N+]([O-])c1ccccc1.Cl", "C[N+](C)(C)[O-].Cl", "C#C[B-](C#C)(C#C)C#C.[K+]")]
+    ['MIXTURE', 'MIXTURE', 'SALT', 'PERMANENT_ION_SALT']
     """
     parts = Chem.GetMolFrags(mol, asMols=True)
     protons = [p for p in parts if p.GetNumAtoms() == 1 and p.GetAtomWithIdx(0).GetAtomicNum() == 1]
@@ -243,8 +251,8 @@ def composition(mol: Chem.Mol) -> str:
     solute = {Chem.MolToSmiles(p): p for p in rest if Chem.MolToSmiles(p) not in SOLVENTS}
     has = lambda smarts: any(p.HasSubstructMatch(_query(smarts)) for p in solute.values())  # noqa: E731
     charged = bool(protons) or any(Chem.GetFormalCharge(p) for p in rest)
-    if charged or (len(solute) > 1 and (has(STRONG_ACID) or (has(WEAK_ACID) and has(BASE)))):
-        permanent = any(any(a.GetAtomicNum() == 6 for a in p.GetAtoms()) and Chem.GetFormalCharge(neutral_parent(p)) > 0 for p in solute.values())
+    if charged or (len(solute) > 1 and ((has(BASE) and (has(STRONG_ACID) or has(WEAK_ACID))) or (has(STRONG_ACID) and has(WEAK_BASE)))):
+        permanent = any(any(a.GetAtomicNum() == 6 for a in p.GetAtoms()) and Chem.GetFormalCharge(neutral_parent(p)) != 0 for p in solute.values())
         return "PERMANENT_ION_SALT" if permanent else "SALT"
     return "SOLVATE" if len(solute) == 1 and len(solute) < len(rest) and sum(Chem.MolToSmiles(p) not in SOLVENTS for p in rest) == 1 else "MIXTURE"
 

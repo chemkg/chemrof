@@ -25,7 +25,7 @@ The form does not depend on which resonance form is drawn ([how](../../docs/repr
 So a class for neutral compounds leaves out proton-transfer ions and zwitterions. Neutral does not mean "no net charge": permanent ions are
 decided for each class.
 
-Entities of several components are `SALT`, `PERMANENT_ION_SALT` (a salt of a permanent organic ion), `SOLVATE`, `MIXTURE`, or `DETACHED_PROTON` (one
+Entities of several components are `SALT`, `PERMANENT_ION_SALT` (a salt of a permanent organic ion of either sign: quaternary ammonium, tetraphenylborate, ferrocyanide), `SOLVATE`, `MIXTURE`, or `DETACHED_PROTON` (one
 compound whose proton is drawn apart; it counts with the mixtures).
 
 ## The decision

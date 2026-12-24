@@ -108,6 +108,13 @@ def test_a_dianion_is_not_the_xanthene_it_comes_from(registry):
     ("CHEBI:36807", "methylamine hydrochloride with a hydron", "CN.[H+].[Cl-]", True),
     ("CHEBI:36807", "hemihydrochloride of an aminooxy compound", "Cl.NOCC(=O)O.NOCC(=O)O", True),
     ("CHEBI:36807", "hydroxylamine hydrochloride: an inorganic base", "Cl.NO", False),
+    ("CHEBI:36807", "nitrobenzene with hydrogen chloride", "O=[N+]([O-])c1ccccc1.Cl", False),
+    # ChEBI files these as quaternary ammonium salts, not hydrochlorides: the proton is on the acid group
+    ("CHEBI:36807", "betaine hydrochloride", "C[N+](C)(C)CC(=O)O.[Cl-]", False),
+    ("CHEBI:35273", "betaine hydrochloride", "C[N+](C)(C)CC(=O)O.[Cl-]", True),
+    ("chemrof:OrganicNitrogenBase", "nitrobenzene", "O=[N+]([O-])c1ccccc1", False),
+    ("chemrof:OrganicNitrogenBase", "a nitrone", "CC=[N+]([O-])C", False),
+    ("chemrof:OrganicNitrogenBase", "4-nitroaniline", "Nc1ccc(cc1)[N+](=O)[O-]", True),
     # ChEBI has classes of their own for the types whose aryl ring is joined to the pyran by another ring
     ("CHEBI:50753", "isoflavanone", "O=C1c2ccccc2OCC1c1ccccc1", True),
     ("CHEBI:50753", "medicarpin, a pterocarpan", "COc1ccc2c(c1)OC1c3ccc(O)cc3OCC21", False),
