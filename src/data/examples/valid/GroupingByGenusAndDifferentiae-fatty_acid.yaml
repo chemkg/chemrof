@@ -1,14 +1,28 @@
 id: CHEBI:35366
 name: fatty acid
-description: 'An aliphatic monocarboxylic acid: a monocarboxylic acid with no aromatic ring that is not an alpha-amino acid.'
-genus: CHEBI:25384
+description: An aliphatic monocarboxylic acid without amino nitrogen, phosphorus, sulfonic or sulfuric acid groups or aromatic rings, with at least two carbons that carry no oxygen (sugar acids have fewer). It is acyclic, or has at most two separate rings and its carboxy group at the end of an unbranched chain of at least four further carbons, as in prostaglandins and epoxy fatty acids.
+genus: chemrof:AcylChainAcid
 differentiae:
 - on_property: chemrof:aromatic_ring_count
   min_value: 0
   max_value: 0
-- counted_group: chemrof:AlphaAminoAcidMotif
+- counted_group: chemrof:AminoNitrogenOrPhosphorus
   min_value: 0
   max_value: 0
+- counted_group: chemrof:HexavalentSulfur
+  min_value: 0
+  max_value: 0
+- counted_group: chemrof:RingFusionAtom
+  min_value: 0
+  max_value: 0
+- on_property: chemrof:ring_count
+  min_value: 0
+  max_value: 2
+- counted_group: chemrof:DeoxygenatedCarbon
+  min_value: 2
+- on_property: chemrof:is_neutral_form
+  value: 'true'
+  value_datatype: xsd:boolean
 classification_examples:
 - example_entity: CHEBI:17418
   name: valeric acid
@@ -35,5 +49,3 @@ classification_examples:
   name: chloroacetic acid
   smiles_string: O=C(O)CCl
   expected_member: false
-  known_definition_disagreement: true
-  upstream_finding: chemrof.finding:g2ahg3sxbj

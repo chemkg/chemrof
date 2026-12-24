@@ -61,6 +61,17 @@ def test_all_genera_resolve(registry):
         registry.is_member(class_id, "CCO")
 
 
+def test_an_entity_counts_because_a_component_is_a_member():
+    reg = GroupingRegistry([
+        {"id": "acid", "type": "GroupingBySmarts", "genus": "CHEBI:23367", "smarts_string": "[CX3](=O)[OX2H1]"},
+        {"id": "salt", "type": "GroupingByGenusAndPropertyValue", "genus": "CHEBI:23367", "on_property": "chemrof:is_salt", "value": "true"},
+        {"id": "acid salt", "type": "GroupingByGenusAndComponent", "genus": "salt", "component_in_class": "acid"},
+    ])
+    assert reg.is_member("acid salt", "CC(=O)[O-].[Na+]")  # the component matches once its proton is restored
+    assert not reg.is_member("acid salt", "CC(=O)O")  # not a salt
+    assert not reg.is_member("acid salt", "CC[NH3+].[Cl-]")  # no acid among the components
+
+
 def test_metaclasses_cover_examples():
     found = {d["type"] for d in load_definitions(EXAMPLES)}
     assert found <= set(METACLASSES)

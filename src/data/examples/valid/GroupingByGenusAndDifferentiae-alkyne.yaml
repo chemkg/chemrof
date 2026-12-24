@@ -1,6 +1,6 @@
 id: CHEBI:22339
 name: alkyne
-description: An acyclic hydrocarbon with at least one C#C triple bond.
+description: An acyclic hydrocarbon with one carbon-carbon triple bond and no double bond, without charge.
 genus: CHEBI:24632
 differentiae:
 - on_property: chemrof:ring_count
@@ -8,6 +8,16 @@ differentiae:
   max_value: 0
 - on_property: chemrof:carbon_carbon_triple_bond_count
   min_value: 1
+  max_value: 1
+- on_property: chemrof:carbon_carbon_double_bond_count
+  min_value: 0
+  max_value: 0
+- counted_group: chemrof:OpenValenceCarbon
+  min_value: 0
+  max_value: 0
+- on_property: chemrof:is_neutral_form
+  value: 'true'
+  value_datatype: xsd:boolean
 classification_examples:
 - example_entity: CHEBI:27518
   name: acetylene
@@ -29,5 +39,3 @@ classification_examples:
   name: butenyne
   smiles_string: C#CC=C
   expected_member: false
-  known_definition_disagreement: true
-  upstream_finding: chemrof.finding:56vhy5m6uo

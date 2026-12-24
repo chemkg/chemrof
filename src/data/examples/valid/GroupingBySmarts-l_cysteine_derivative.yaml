@@ -1,8 +1,8 @@
 id: CHEBI:83824
 name: L-cysteine derivative
-description: A compound containing an L-cysteine unit (R configuration at the alpha carbon, sulfur on the beta carbon) modified at the amino, carboxy or thiol group. L-cysteine itself is excluded only by ChEBI's naming; the definition admits it.
-genus: CHEBI:50860
-smarts_string: '[#7][C@@H]([CH2][#16])[CX3]=[OX1]'
+description: An L-cysteine substituted at nitrogen, sulfur or the carboxy group; peptides are excluded.
+genus: chemrof:NeutralOrPermanentlyChargedOrganicMolecule
+smarts_string: '[#7;!$([#7][CX3](=O)[CX4][#7])][C@@H]([CH2][#16])[CX3](=[OX1])[OX2,OX1-,$([NX3;!$([NX3][CX4][CX3]=O)])]'
 classification_examples:
 - example_entity: CHEBI:45658
   name: <em>S</em>-methylcysteine
@@ -25,6 +25,7 @@ classification_examples:
   smiles_string: N[C@H](CSCCB(O)O)C(=O)O
   expected_member: true
   known_definition_disagreement: true
+  upstream_finding: chemrof.finding:3k3ucxxyog
 - example_entity: CHEBI:31637
   name: Fudosteine
   smiles_string: N[C@@H](CSCCCO)C(=O)O
