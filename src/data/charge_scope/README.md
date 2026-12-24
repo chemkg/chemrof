@@ -17,8 +17,10 @@ neutral wording.
 ## Charge forms
 
 `NEUTRAL`, `ANION` and `CATION` (made by losing or gaining protons), `PERMANENT_ION` (no proton transfer makes it
-neutral, such as a quaternary ammonium or a flavylium), `ZWITTERION` (a proton on the cationic atom, so an uncharged tautomer
+neutral, such as a quaternary ammonium, or none does without breaking up an aromatic ring, such as a flavylium), `ZWITTERION` (a proton on the cationic atom, so an uncharged tautomer
 exists). A betaine or a nitro compound has no uncharged tautomer and is `NEUTRAL`.
+
+The form does not depend on which resonance form is drawn ([how](../../docs/representation-invariance.md#resonance-forms)).
 
 So a class for neutral compounds leaves out proton-transfer ions and zwitterions. Neutral does not mean "no net charge": permanent ions are
 decided for each class.

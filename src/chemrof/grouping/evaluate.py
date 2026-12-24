@@ -36,7 +36,7 @@ from typing import Iterable, Optional
 import yaml
 from rdkit import Chem
 
-from chemrof.charge_scope import neutral_parent
+from chemrof.charge_scope import neutral_parent, principal_form, same_protons
 from chemrof.grouping.properties import PropertyValue, compute_property
 
 #: Classes treated as satisfied by every molecule (the top of the genus chains).
@@ -73,16 +73,19 @@ def standard_form(mol: Chem.Mol) -> Chem.Mol:
     SMARTS patterns and properties assume implicit hydrogens and RDKit's aromaticity
     model. A molecule can arrive written otherwise: Kekulé bonds from a molfile,
     hydrogens as explicit atoms, aromatic flags from another toolkit. Hydrogens are
-    made implicit and aromaticity is perceived again, so the verdict does not depend
-    on how the molecule was written.
+    made implicit and aromaticity is perceived again, and a delocalised positive charge
+    is put where :func:`chemrof.charge_scope.principal_form` has it, so the verdict does
+    not depend on how the molecule was written or which resonance form was drawn.
 
     >>> kekule = Chem.MolFromSmiles("OC1=CC=CC=C1", sanitize=False)
     >>> Chem.MolToSmiles(standard_form(kekule))
     'Oc1ccccc1'
     >>> Chem.MolToSmiles(standard_form(Chem.AddHs(Chem.MolFromSmiles("[NH3+]CC(=O)O"))))
     '[NH3+]CC(=O)O'
+    >>> Chem.MolToSmiles(standard_form(Chem.MolFromSmiles("CN1C=CC(=[NH+]C)C=C1")))
+    'CNc1cc[n+](C)cc1'
     """
-    return perceive_aromaticity(Chem.RemoveHs(mol))
+    return principal_form(perceive_aromaticity(Chem.RemoveHs(mol)))
 
 
 def perceive_aromaticity(mol: Chem.Mol) -> Chem.Mol:
@@ -245,7 +248,7 @@ class GroupingRegistry:
         else:
             charges = [a.GetFormalCharge() for a in mol.GetAtoms()]
             ok = charge == 0 and any(c > 0 for c in charges) and any(c < 0 for c in charges)
-            ok, ref = ok and Chem.MolToSmiles(parent) != Chem.MolToSmiles(mol), d["zwitterion_of"]
+            ok, ref = ok and not same_protons(mol, parent), d["zwitterion_of"]
         return ok and self._member(ref, parent, Chem.MolToSmiles(parent))
 
 

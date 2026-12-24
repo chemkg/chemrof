@@ -12,7 +12,8 @@ from pathlib import Path
 import pytest
 from rdkit import Chem
 
-from chemrof.charge_scope import COMPOSITIONS, SALTS, covers, entity_form, read_records, read_scopes, validate_records
+from chemrof.charge_scope import (COMPOSITIONS, SALTS, charge_form, covers, entity_form, neutral_parent, principal_form, read_records,
+                                  read_scopes, resonance_forms, validate_records)
 from chemrof.grouping.evaluate import GroupingRegistry, load_definitions, metaclass_of
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -89,3 +90,47 @@ def test_the_check_notices_a_class_that_drops_or_adds_salts():
     helper = parts[1]
     widened = {**DEFINITIONS, helper: {**DEFINITIONS[helper], "genus": "chemrof:Salt"}}
     assert any("accepts SALT" in p for p in contradictions(c, GroupingRegistry(widened.values())))
+
+
+# -- one verdict for every resonance form ------------------------------------------------------
+
+DELOCALISED = [
+    # the same ion drawn two ways, and its form
+    ("rhodamine 110", "Nc1ccc2c(-c3ccccc3C(=O)O)c3ccc(N)cc3[o+]c2c1", "[NH2+]=c1ccc2c(-c3ccccc3C(=O)O)c3ccc(N)cc3oc-2c1", "PERMANENT_ION"),
+    ("pelargonidin", "Oc1ccc(cc1)-c1[o+]c2cc(O)cc(O)c2cc1O", "[OH+]=C1C=CC(C=C1)=C1Oc2cc(O)cc(O)c2C=C1O", "PERMANENT_ION"),
+    ("thionine", "Nc1ccc2nc3ccc(N)cc3[s+]c2c1", "Nc1ccc2nc3ccc(=[NH2+])cc-3sc2c1", "PERMANENT_ION"),
+    ("4-amino-1-methylpyridinium", "C[n+]1ccc(N)cc1", "CN1C=CC(=[NH2+])C=C1", "PERMANENT_ION"),
+    ("methylene blue cation", "CN(C)c1ccc2nc3ccc(N(C)C)cc3[s+]c2c1", "CN(C)c1ccc2nc3ccc(=[N+](C)C)cc-3sc2c1", "PERMANENT_ION"),
+    ("4-(dimethylamino)pyridinium", "CN(C)c1cc[nH+]cc1", "C[N+](C)=c1cc[nH]cc1", "CATION"),
+    ("metformin(1+)", "CN(C)C(=[NH2+])NC(N)=N", "C[N+](C)=C(N)NC(N)=N", "CATION"),
+    ("2-aminothiazolium", "Nc1[nH+]ccs1", "Nc1[nH]cc[s+]1", "CATION"),
+    ("proflavine(1+)", "Nc1ccc2cc3ccc(N)cc3[nH+]c2c1", "[NH2+]=c1ccc2cc3ccc(N)cc3[nH]c-2c1", "CATION"),
+]
+
+
+@pytest.mark.parametrize("name,one,other,form", DELOCALISED, ids=[d[0] for d in DELOCALISED])
+def test_the_form_does_not_depend_on_the_resonance_form_drawn(name, one, other, form):
+    drawn = [Chem.MolFromSmiles(s) for s in (one, other)]
+    drawn += [m for d in drawn for m in resonance_forms(d)]
+    assert {charge_form(m) for m in drawn} == {form}
+    assert len({Chem.MolToSmiles(principal_form(m)) for m in drawn}) == 1
+    assert len({Chem.MolToSmiles(neutral_parent(m)) for m in drawn}) == 1
+
+
+@pytest.mark.parametrize("smiles", ["c1ccc(-c2ccc3ccccc3[o+]2)cc1", "Oc1ccc2ccc(-c3ccccc3)[o+]c2c1", "Oc1cc(O)c2cc(O)c(-c3ccc(O)c(O)c3)[o+]c2c1"])
+def test_flavyliums_are_permanent_with_or_without_hydroxy_groups(smiles):
+    assert charge_form(Chem.MolFromSmiles(smiles)) == "PERMANENT_ION"
+
+
+def test_verdicts_do_not_depend_on_the_resonance_form(registry):
+    """Every class, on the delocalised ions above: moving the charge changes no verdict."""
+    for name, one, other, _ in DELOCALISED:
+        members = [{c for c in SCOPES if registry.is_member(c, s)} for s in (one, other)]
+        assert members[0] == members[1], name
+
+
+def test_moving_a_charge_is_not_moving_a_proton(registry):
+    """A betaine whose cation is delocalised has no uncharged tautomer, so it is not a zwitterion."""
+    betaine = "CN(C)c1cc[n+](CC(N)C(=O)[O-])cc1"
+    assert charge_form(Chem.MolFromSmiles(betaine)) == "NEUTRAL"
+    assert not registry.is_member("CHEBI:35238", betaine)  # amino-acid zwitterion

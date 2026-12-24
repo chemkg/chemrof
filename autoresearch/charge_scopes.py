@@ -275,8 +275,8 @@ def probes(per_form: int = 2) -> None:
     definitions = bench.load()
     apart = [c for c in scopes if not any(ev.metaclass_of(definitions[x]) in ev.PROTONATION for x in ev.closure(c, definitions))]
     fits, accepted = bench.predict(ev.without_charge(definitions), apart), bench.predict(definitions, list(scopes))
-    queries = ev.component_queries(list(scopes))
-    by_component = bench.predict({**definitions, **queries}, list(queries))
+    wide, exact = ({c: v for c, v in zip(scopes, bench.predict({**definitions, **q}, [f"tmp:{c}" for c in scopes]).values())}
+                   for q in (ev.parent_queries(list(scopes)), ev.component_queries(list(scopes))))
     bench.close()
     bench.charged  # fills charge_forms
     size = np.array([len(k) for k in bench.labels["keys"]])
@@ -286,10 +286,10 @@ def probes(per_form: int = 2) -> None:
         pool = fits[c] if c in fits else np.isin(bench.group, np.unique(bench.group[accepted[c]]))
         for form in (*CHARGE_FORMS, *COMPOSITIONS):
             if form in COMPOSITIONS:  # a member component is what counts, except in a class about salts itself
-                pool = accepted[c] if scopes[c]["scope"] == "SALT" else by_component[f"tmp:{c}"]
+                pool = accepted[c] if scopes[c]["scope"] == "SALT" else wide[c]  # with salts of members' ions, which must stay out
             found = np.flatnonzero(pool & (bench.charge_forms == form))
             for i in found[np.argsort(size[found], kind="stable")][:per_form]:
-                rows.append({"class_id": c, "molecule": bench.ids[i], "smiles": bench.labels["keys"][i], "form": form, "fits_structure": str(form in COMPOSITIONS or c in fits or bool(accepted[c][i])).lower()})
+                rows.append({"class_id": c, "molecule": bench.ids[i], "smiles": bench.labels["keys"][i], "form": form, "fits_structure": str(bool(accepted[c][i] or exact[c][i]) if form in COMPOSITIONS else c in fits or bool(accepted[c][i])).lower()})
     with open(ROOT / "src/data/charge_scope/probes.tsv", "w", newline="") as fh:
         writer = csv.DictWriter(fh, list(rows[0]), delimiter="\t", lineterminator="\n")
         writer.writeheader()

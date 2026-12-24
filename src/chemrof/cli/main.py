@@ -817,7 +817,7 @@ def check_invariance(
     ),
     variants: Optional[str] = typer.Option(
         None, "--variants",
-        help="Comma-separated variant kinds: renumber, kekule, aromatic, random_smiles, explicit_h, inchi.",
+        help="Comma-separated variant kinds: renumber, kekule, aromatic, random_smiles, explicit_h, resonance, inchi.",
     ),
     n: Optional[int] = typer.Option(None, "--n", help="Random renumberings and random SMILES per molecule."),
     seed: Optional[int] = typer.Option(None, "--seed", help="Seed for the random variants."),
@@ -1059,6 +1059,26 @@ def labels_derive(policy_path: Path = typer.Option(
     rows = derive(read_labels(policy.labels), read_answers(policy.answers), ConventionSettings.load(config), read_scopes(policy.charge_scopes, policy.salt_scopes))
     write_labels(policy.labels, rows)
     typer.echo(", ".join(f"{k} {v}" for k, v in sorted(Counter(r["resolved_verdict"] for r in rows).items())))
+
+
+@labels_app.command("disagreements")
+def labels_disagreements(policy_path: Path = typer.Option(
+        Path("src/data/reviewed_labels/policy.yaml"), "--policy", help="Reviewed-label policy file; names the label file."),
+        config: Path = typer.Option(Path("config.yaml"), "--config", "-c", help="Config file with the 'conventions:' section."),
+        definitions: Path = typer.Option(Path("src/data/examples/valid"), "--definitions", "-d", help=_DEFINITIONS_HELP)):
+    """List every reviewed label that the current definitions contradict. Run after changing a definition or a label."""
+    from collections import Counter
+
+    from chemrof.conventions import ConventionSettings
+    from chemrof.grouping.evaluate import GroupingRegistry
+    from chemrof.reviewed_labels import LabelPolicy, disagreements, judged_structures, read_answers, read_labels, write_disagreements
+
+    policy = LabelPolicy.load(policy_path)
+    judged = judged_structures(read_answers(policy.answers), ConventionSettings.load(config))
+    rows = disagreements(read_labels(policy.labels), judged, GroupingRegistry.from_directory(definitions), policy)
+    write_disagreements(policy.disagreements, rows)
+    counts = Counter((r["resolved_verdict"], r["handling"]) for r in rows)
+    typer.echo(f"{len(rows)} labels contradicted in {len({r['class_id'] for r in rows})} classes: " + ", ".join(f"reviewed {v} {h} {n}" for (v, h), n in sorted(counts.items())))
 
 
 @app.command(name="grouping-id")

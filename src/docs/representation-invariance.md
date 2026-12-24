@@ -20,6 +20,7 @@ and its Morgan fingerprints up to radius 2. ChEMROF tests them.
 | `aromatic` | the Kekulé form with aromaticity perceived again |
 | `random_smiles` | a non-canonical SMILES from a random root atom (RDKit `doRandom`), parsed again |
 | `explicit_h` | hydrogens as explicit atoms (`Chem.AddHs`) |
+| `resonance` | a delocalised positive charge drawn on each other atom that can carry it; none for most molecules |
 | `inchi` | a round trip through standard InChI (weaker check, see below) |
 
 The InChI round trip can change the molecule: InChI normalises mobile hydrogens and
@@ -61,6 +62,22 @@ Before this, the first sweep found 73 failures in 10,548 variants:
   `D` (explicit connections), which counts hydrogen atoms.
 
 Atom renumbering and random SMILES caused no failures.
+
+## Resonance forms
+
+A cation such as rhodamine 110 can be drawn with its charge on the ring oxygen or on an amino nitrogen. Before the
+evaluator dealt with this, about 520 of the 1,582 ChEBI entries with such a charge had a verdict on some class that depended
+on the drawing; now none does. `chemrof.charge_scope.principal_form` puts the charge in one place, taking the form
+with complete octets and
+
+1. the most aromatic rings that are not quinoid,
+2. then the charge on an atom that has a hydrogen,
+3. then the charge on nitrogen.
+
+The same form decides whether a cation is **permanent**: it is when, in that form, the charge is on an atom without
+hydrogen. So flavylium cations are permanent with or without hydroxy groups, and so are ethidium and the rhodamines,
+because removing a proton would leave a quinoid ring. Protonated guanidines, amidines and aminopyridines are not.
+Only positive charges are moved. A delocalised anion is neutralised by adding a proton wherever its charge is drawn.
 
 ## Fingerprints
 

@@ -29,7 +29,7 @@ ROOTS = {
     NEUTRAL: {"name": "neutral organic molecule", "genus": ORGANIC, "on_property": PREDICATE[NEUTRAL], "value": "true", "value_datatype": "xsd:boolean",
               "description": "An organic compound that is one covalently connected molecule without charge. Betaines, nitro compounds and N-oxides qualify; ions, zwitterions, salts, solvates and mixtures do not."},
     WITH_PERMANENT: {"name": "neutral or permanently charged organic molecule", "genus": ORGANIC, "on_property": PREDICATE[WITH_PERMANENT], "value": "true", "value_datatype": "xsd:boolean",
-                     "description": "An organic compound that is one covalently connected molecule with its protonation sites uncharged: a neutral molecule, or an ion that no gain or loss of protons makes neutral, such as a quaternary ammonium or a flavylium."},
+                     "description": "An organic compound that is one covalently connected molecule with its protonation sites uncharged: a neutral molecule, or an ion that no gain or loss of protons makes neutral, such as a quaternary ammonium, or none without breaking up an aromatic ring, such as a flavylium."},
     ANION: {"name": "entity with net negative charge", "genus": "CHEBI:23367", "differentiae": [{"on_property": "chemrof:elemental_charge", "max_value": -1}, {"on_property": "chemrof:component_count", "min_value": 1, "max_value": 1}],
             "description": "A single entity whose net charge is negative. Zwitterions, betaines and salts are not included."},
     CATION: {"name": "entity with net positive charge", "genus": "CHEBI:23367", "differentiae": [{"on_property": "chemrof:elemental_charge", "min_value": 1}, {"on_property": "chemrof:component_count", "min_value": 1, "max_value": 1}],

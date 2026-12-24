@@ -38,6 +38,9 @@ STRONG_ACID = "[$([F,Cl,Br,I;H1;D0]),$([OX2H1][SX4](=O)(=O)),$([OX2H1][N+](=O)[O
 WEAK_ACID = "[$([OX2H1][CX3]=O),$([OX2H1]P=O)]"
 BASE = "[$([NX3;!$(N[#6]=[O,S]);!$(N[#16,#15]=O)]),$([NX2]=[#6]),$([nX2])]"
 
+#: Elements that can hold a delocalised positive charge with a complete octet.
+CHARGE_CARRIERS = frozenset({7, 8, 16, 34})
+
 CHARGE_FORMS = ("NEUTRAL", "ZWITTERION", "ANION", "CATION", "PERMANENT_ION", "MULTI_COMPONENT")
 
 
@@ -46,23 +49,162 @@ def _uncharger() -> rdMolStandardize.Uncharger:
     return rdMolStandardize.Uncharger()
 
 
+def _conjugated_cations(mol: Chem.Mol) -> list[int]:
+    """Atoms of a Kekulé structure whose positive charge can move: N, O, S or Se with one double bond, not in a dipole such as a nitro group."""
+    return [a.GetIdx() for a in mol.GetAtoms() if a.GetFormalCharge() == 1 and a.GetAtomicNum() in CHARGE_CARRIERS
+            and sum(b.GetBondType() == Chem.BondType.DOUBLE for b in a.GetBonds()) == 1
+            and not any(n.GetFormalCharge() < 0 for n in a.GetNeighbors())]
+
+
+def _charge_paths(mol: Chem.Mol, site: int) -> dict[int, tuple[int, ...]]:
+    """Where else the charge at *site* can sit with every octet complete, and the atoms its double bonds shift along.
+
+    The path alternates double and single bonds and ends at a lone pair. Which Kekulé structure is given does not matter:
+    two structures that differ in where the charge sits always differ by such a path.
+    """
+    paths: dict[int, tuple[int, ...]] = {}
+    stack = [(site,)]
+    while stack:
+        path = stack.pop()
+        for bond in mol.GetAtomWithIdx(path[-1]).GetBonds():
+            x = bond.GetOtherAtom(mol.GetAtomWithIdx(path[-1]))
+            if bond.GetBondType() != Chem.BondType.DOUBLE or x.GetIdx() in path:
+                continue
+            for b in x.GetBonds():
+                y = b.GetOtherAtom(x)
+                if b.GetBondType() != Chem.BondType.SINGLE or y.GetIdx() in path:
+                    continue
+                longer = (*path, x.GetIdx(), y.GetIdx())
+                orders = [c.GetBondType() for c in y.GetBonds()]
+                if orders.count(Chem.BondType.DOUBLE) == 1:
+                    stack.append(longer)
+                elif set(orders) == {Chem.BondType.SINGLE} and y.GetAtomicNum() in CHARGE_CARRIERS and y.GetFormalCharge() == 0:
+                    paths.setdefault(y.GetIdx(), longer)
+    return paths
+
+
+def _shift_charge(kekule: Chem.Mol, path: tuple[int, ...]) -> Chem.Mol:
+    """The resonance form with the charge moved from the first atom of *path* to the last."""
+    out = Chem.RWMol(kekule)
+    for i, (a, b) in enumerate(zip(path, path[1:])):
+        out.GetBondBetweenAtoms(a, b).SetBondType(Chem.BondType.DOUBLE if i % 2 else Chem.BondType.SINGLE)
+    for idx, charge in ((path[0], 0), (path[-1], 1)):
+        atom = out.GetAtomWithIdx(idx)
+        atom.SetNumExplicitHs(atom.GetTotalNumHs())
+        atom.SetNoImplicit(True)
+        atom.SetFormalCharge(charge)
+    Chem.SanitizeMol(out)
+    return out.GetMol()
+
+
+def resonance_forms(mol: Chem.Mol) -> list[Chem.Mol]:
+    """The other ways to draw *mol* with one delocalised positive charge moved and every octet complete.
+
+    >>> [Chem.MolToSmiles(m) for m in resonance_forms(Chem.MolFromSmiles("CN(C)c1cc[nH+]cc1"))]
+    ['C[N+](C)=c1cc[nH]cc1']
+    """
+    kekule = Chem.Mol(mol)
+    Chem.Kekulize(kekule, clearAromaticFlags=True)
+    return [_shift_charge(kekule, path) for site in _conjugated_cations(kekule) for path in _charge_paths(kekule, site).values()]
+
+
+def intact_aromatic_rings(mol: Chem.Mol) -> int:
+    """Aromatic rings that are not quinoid: no double bond leaves the ring, and a six-membered ring has three of its own.
+
+    >>> [intact_aromatic_rings(Chem.MolFromSmiles(s)) for s in ("c1ccc2ncccc2c1", "O=c1cc[nH]cc1", "c1cc[nH]c1")]
+    [2, 0, 1]
+    """
+    def intact(ring: tuple[int, ...]) -> bool:
+        atoms = [mol.GetAtomWithIdx(i) for i in ring]
+        return all(a.GetIsAromatic() for a in atoms) and not any(
+            b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtomIdx(a.GetIdx()) not in ring for a in atoms for b in a.GetBonds()
+        ) and not (len(ring) == 6 and any(a.GetAtomicNum() in CHARGE_CARRIERS and a.GetFormalCharge() == 0 and a.GetTotalDegree() + (a.GetAtomicNum() != 7) == 3 for a in atoms))
+    return sum(intact(r) for r in mol.GetRingInfo().AtomRings())
+
+
+def _skeleton_ranks(mol: Chem.Mol) -> list[int]:
+    """Atom ranks that ignore bond orders and charges, so they are the same for every resonance form. Equivalent atoms share one."""
+    out = Chem.RWMol(mol)
+    for atom in out.GetAtoms():
+        atom.SetNumExplicitHs(atom.GetTotalNumHs())
+        atom.SetNoImplicit(True)
+        atom.SetFormalCharge(0)
+        atom.SetIsAromatic(False)
+    for bond in out.GetBonds():
+        bond.SetBondType(Chem.BondType.SINGLE)
+        bond.SetIsAromatic(False)
+    out.UpdatePropertyCache(strict=False)
+    Chem.FastFindRings(out)
+    return list(Chem.CanonicalRankAtoms(out, breakTies=False, includeChirality=False))
+
+
+def principal_form(mol: Chem.Mol) -> Chem.Mol:
+    """*mol* with each delocalised positive charge drawn in one place, however it was drawn before.
+
+    Of the resonance forms with complete octets, the one with most intact aromatic rings is taken, and among equals one
+    with the charge on an atom that has a hydrogen, then one with it on nitrogen. Atoms keep their order. Rhodamine 110, drawn as an iminium or an oxonium:
+
+    >>> [Chem.MolToSmiles(principal_form(Chem.MolFromSmiles(s))) for s in ("[NH2+]=c1ccc2cc3ccc(N)cc3oc-2c1", "Nc1ccc2cc3ccc(N)cc3[o+]c2c1")]
+    ['Nc1ccc2cc3ccc(N)cc3[o+]c2c1', 'Nc1ccc2cc3ccc(N)cc3[o+]c2c1']
+    """
+    if not any(a.GetFormalCharge() > 0 and any(b.GetBondType() in (Chem.BondType.DOUBLE, Chem.BondType.AROMATIC) for b in a.GetBonds()) for a in mol.GetAtoms()):
+        return mol
+    kekule = Chem.Mol(mol)
+    Chem.Kekulize(kekule, clearAromaticFlags=True)
+    out, ranks = mol, _skeleton_ranks(mol)
+    for site in _conjugated_cations(kekule):
+        if kekule.GetAtomWithIdx(site).GetFormalCharge() != 1:
+            continue
+        paths = {site: (site,), **_charge_paths(kekule, site)}
+        forms = {i: _shift_charge(kekule, p) if len(p) > 1 else out for i, p in paths.items()}
+        def preference(i: int) -> tuple:
+            atom = forms[i].GetAtomWithIdx(i)
+            hydrogens = atom.GetTotalNumHs()
+            return intact_aromatic_rings(forms[i]), hydrogens > 0, atom.GetAtomicNum() == 7, hydrogens, ranks[i], Chem.MolToSmiles(forms[i])
+
+        best = max(forms, key=preference)
+        out = forms[best]
+        kekule = Chem.Mol(out)
+        Chem.Kekulize(kekule, clearAromaticFlags=True)
+    return out
+
+
 def neutral_parent(mol: Chem.Mol) -> Chem.Mol:
     """Neutralise *mol* by adding or removing protons where possible.
 
     >>> Chem.MolToSmiles(neutral_parent(Chem.MolFromSmiles("[NH3+]CC(=O)[O-]")))
     'NCC(=O)O'
+
+    A delocalised charge is read from the :func:`principal_form`, so the result does not depend on the resonance form drawn:
+
+    >>> [Chem.MolToSmiles(neutral_parent(Chem.MolFromSmiles(s))) for s in ("CN(C)c1cc[nH+]cc1", "C[N+](C)=c1cc[nH]cc1")]
+    ['CN(C)c1ccncc1', 'CN(C)c1ccncc1']
     """
-    return _uncharger().uncharge(Chem.Mol(mol))
+    return _uncharger().uncharge(Chem.Mol(principal_form(mol)))
+
+
+def same_protons(mol: Chem.Mol, parent: Chem.Mol) -> bool:
+    """Whether *parent*, the :func:`neutral_parent` of *mol*, has its hydrogens where *mol* has them.
+
+    >>> [same_protons(m, neutral_parent(m)) for m in map(Chem.MolFromSmiles, ("C[N+](C)(C)CC(=O)[O-]", "[NH3+]CC(=O)[O-]"))]
+    [True, False]
+    """
+    return all(a.GetTotalNumHs() == b.GetTotalNumHs() for a, b in zip(mol.GetAtoms(), parent.GetAtoms()))
 
 
 def charge_form(mol: Chem.Mol) -> str:
     """One of :data:`CHARGE_FORMS`.
 
     ANION and CATION are ions made by losing or gaining protons. PERMANENT_ION is an ion whose
-    protonation sites are all in their neutral state already.
+    protonation sites are all in their neutral state already. A delocalised cation is permanent when its charge
+    has no hydrogen beside it in the form with most intact aromatic rings (:func:`principal_form`). So a
+    hydroxyflavylium is permanent, although losing its proton gives a neutral quinoid compound, and a
+    protonated aminopyridine is not. The verdict is the same for every resonance form.
 
     >>> charge_form(Chem.MolFromSmiles("C[N+](C)(C)CC(=O)O"))  # drawn with its acid group protonated
     'PERMANENT_ION'
+    >>> [charge_form(Chem.MolFromSmiles(s)) for s in ("Oc1ccc2ccc(-c3ccccc3)[o+]c2c1", "[OH+]=c1ccc2ccc(-c3ccccc3)oc-2c1")]
+    ['PERMANENT_ION', 'PERMANENT_ION']
     """
     if len(Chem.GetMolFrags(mol)) > 1:
         return "MULTI_COMPONENT"
@@ -70,7 +212,7 @@ def charge_form(mol: Chem.Mol) -> str:
     if not any(a.GetFormalCharge() for a in mol.GetAtoms()):
         return "NEUTRAL"
     parent = neutral_parent(mol)
-    unchanged = all(a.GetFormalCharge() == b.GetFormalCharge() for a, b in zip(mol.GetAtoms(), parent.GetAtoms()))
+    unchanged = same_protons(mol, parent)
     if charge == 0:
         return "NEUTRAL" if unchanged else "ZWITTERION"
     if unchanged:
