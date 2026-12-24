@@ -215,6 +215,11 @@ class TestGenericGroupingEquivalentClasses:
         assert "ObjectIntersectionOf(CHEBI:33709 CHEBI:33655)" in self._axiom_for(owl, "CHEBI:33856")
         assert "ObjectUnionOf(CHEBI:15693 CHEBI:24978)" in self._axiom_for(owl, "chemrof:AldoseOrKetose")
 
+    def test_genus_and_component(self):
+        owl = dicts_to_owl([{"id": "chemrof:XantheneSalt", "type": "chemrof:GroupingByGenusAndComponent",
+                             "genus": "chemrof:Salt", "component_in_class": "CHEBI:38835"}])
+        assert "ObjectIntersectionOf(chemrof:Salt ObjectSomeValuesFrom(BFO:0000051 CHEBI:38835))" in self._axiom_for(owl, "chemrof:XantheneSalt")
+
     def test_genus_and_differentiae(self):
         owl = dicts_to_owl([
             {"id": "CHEBI:18310", "type": "chemrof:GroupingByGenusAndDifferentiae", "genus": "CHEBI:24632",

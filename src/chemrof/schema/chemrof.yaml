@@ -458,6 +458,38 @@ classes:
     examples:
       - value: unsaturated fatty acid
     title: grouping by union
+  GroupingByGenusAndComponent:
+    is_a: MoleculeGroupingClass
+    description: >-
+      A grouping meta-pattern defined by a genus of multi-component entities plus the class that one of the
+      components belongs to (e.g. salt of a xanthene = salt with a component that is a xanthene). It keeps
+      entities that count because of a component apart from the component's own class. A component matches as
+      drawn or with its protonation sites neutralised. Renders to an OWL EquivalentClasses axiom over an
+      ObjectSomeValuesFrom has part.
+    slots:
+      - genus
+      - component_in_class
+    slot_usage:
+      classifies:
+        range: ChemicalEntity
+      genus:
+        required: true
+      component_in_class:
+        required: true
+    defining_slots:
+      - genus
+      - component_in_class
+    annotations:
+      owl_rendering: equivalent_class
+      definition_tier: tier2
+      owl.template: |-
+        EquivalentClasses(
+          {{id}}
+          ObjectIntersectionOf({{genus}} ObjectSomeValuesFrom(BFO:0000051 {{component_in_class}}))
+        )
+    examples:
+      - value: salt of a xanthene
+    title: grouping by genus and component
   GroupingByGenusAndDifferentiae:
     is_a: MoleculeGroupingClass
     description: >-
@@ -2698,6 +2730,12 @@ slots:
     minimum_cardinality: 2
     description: The grouping classes whose combined members form a GroupingByUnion.
     title: union of classes
+  component_in_class:
+    annotations:
+      owl.ignore: true
+    range: MoleculeGroupingClass
+    description: The grouping class that a component of a member of a GroupingByGenusAndComponent belongs to.
+    title: component in class
   differentiae:
     annotations:
       owl.ignore: true

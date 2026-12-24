@@ -32,6 +32,7 @@ OWL renderings, is in [Grouping metaclasses](../grouping-definitions.md)):
 | a parent class plus a number of occurrences of a group | `GroupingByGenusAndGroupCount` |
 | a parent class plus several of the above | `GroupingByGenusAndDifferentiae` |
 | members of all, or any, of some classes | `GroupingByIntersection`, `GroupingByUnion` |
+| salts, solvates or mixtures with a component in some class | `GroupingByGenusAndComponent` |
 | the charged forms of another class | `AcidAnionGroupingClass`, `BaseCationGroupingClass`, `ZwitterionGroupingClass` |
 
 Prefer a non-SMARTS metaclass where one fits. Those render to an OWL

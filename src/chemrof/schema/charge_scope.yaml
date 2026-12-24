@@ -1,0 +1,187 @@
+id: https://w3id.org/chemrof/charge_scope
+name: chemrof_charge_scope
+title: ChEMROF charge scope of mirrored grouping classes
+description: >-
+  Which charge forms each mirrored class is meant to cover, with the evidence for that reading.
+  Kept as TSV under src/data/charge_scope/. Thresholds and overrides are policy, kept in
+  src/data/charge_scope/policy.yaml. The charge forms of a molecule are defined in
+  src/chemrof/charge_scope.py.
+
+  This schema is maintained by hand and is separate from chemrof.yaml.
+license: https://creativecommons.org/publicdomain/zero/1.0/
+version: 0.1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  chemrof: https://w3id.org/chemrof/
+default_prefix: chemrof
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  ChargeScopeCollection:
+    tree_root: true
+    attributes:
+      scopes:
+        range: ChargeScope
+        multivalued: true
+        inlined_as_list: true
+
+  SaltScopeCollection:
+    attributes:
+      scopes:
+        range: SaltScope
+        multivalued: true
+        inlined_as_list: true
+
+  SaltScope:
+    description: >-
+      Which entities of several components one class covers because one of their components is a member.
+      The kinds are those of `composition` in src/chemrof/charge_scope.py.
+    slots:
+      - class_id
+      - class_label
+      - salts
+      - salts_certainty
+      - permanent_ion_salts
+      - permanent_ion_salts_certainty
+      - solvates
+      - solvates_certainty
+      - mixtures
+      - mixtures_certainty
+      - curation_conflict
+      - rationale
+      - members_by_composition
+      - salt_partners
+      - permanent_ion_salt_partners
+      - solvate_partners
+      - mixture_partners
+      - component_fits
+      - sibling_salt_classes
+      - text_salt_words
+      - second_reading
+      - second_reading_reason
+      - decided_by
+      - decided_on
+      - review_status
+
+  ChargeScope:
+    description: The charge forms one class covers.
+    slots:
+      - class_id
+      - class_label
+      - scope
+      - scope_certainty
+      - permanent_ions
+      - permanent_ions_certainty
+      - zwitterions
+      - zwitterions_certainty
+      - rationale
+      - members_by_form
+      - ion_partners
+      - zwitterion_partners
+      - fits_by_form
+      - sibling_classes
+      - conjugate_links
+      - text_charge_words
+      - second_reading
+      - second_reading_reason
+      - decided_by
+      - decided_on
+      - review_status
+
+slots:
+  class_id: {range: uriorcurie, identifier: true}
+  class_label: {required: true}
+  scope:
+    description: The protonation states the class is meant for.
+    range: ScopeEnum
+    required: true
+  scope_certainty: {range: CertaintyEnum, required: true}
+  permanent_ions:
+    description: Whether a class for neutral compounds also covers ions that no proton transfer can neutralise.
+    range: CoverageEnum
+    required: true
+  permanent_ions_certainty: {range: CertaintyEnum}
+  zwitterions:
+    description: >-
+      Whether a class for neutral compounds also covers zwitterions, whose net charge is zero but whose
+      protons sit elsewhere. Betaines have no uncharged tautomer and count as neutral.
+    range: CoverageEnum
+    required: true
+  zwitterions_certainty: {range: CertaintyEnum}
+  salts:
+    description: Whether salts count (acid with base, or an ion with its counter-ion), hydrated or not.
+    range: CoverageEnum
+    required: true
+  salts_certainty: {range: CertaintyEnum, required: true}
+  permanent_ion_salts:
+    description: Whether salts of organic ions that no proton transfer neutralises count, such as quaternary ammonium halides.
+    range: CoverageEnum
+    required: true
+  permanent_ion_salts_certainty: {range: CertaintyEnum, required: true}
+  solvates:
+    description: Whether a compound with a solvent, usually water, counts.
+    range: CoverageEnum
+    required: true
+  solvates_certainty: {range: CertaintyEnum, required: true}
+  mixtures:
+    description: Whether other entities of several components count, including those whose proton is drawn apart.
+    range: CoverageEnum
+    required: true
+  mixtures_certainty: {range: CertaintyEnum, required: true}
+  curation_conflict:
+    description: "The compositions that ChEBI's curated (3-star) entries leave out and its 2-star entries put in."
+  members_by_composition: {description: "ChEBI's members of the class with several components, by composition and star rating."}
+  salt_partners:
+    description: >-
+      Of the salts whose main component is itself an entry and a member of the class, how many are members too, by star rating.
+  permanent_ion_salt_partners: {description: "As salt_partners, for salts of permanent ions."}
+  solvate_partners: {description: "As salt_partners, for solvates."}
+  mixture_partners: {description: "As salt_partners, for mixtures."}
+  component_fits:
+    description: >-
+      Of the 3-star entities with a component that meets the class's definition, how many ChEBI lists, by composition, beside the
+      rate for single molecules that meet it.
+  sibling_salt_classes: {description: "ChEBI classes named for salts of this class."}
+  text_salt_words: {description: Words about salts or mixtures in the class's text definition.}
+  rationale: {required: true, description: Why this reading was chosen.}
+  members_by_form: {description: "ChEBI's members of the class, by charge form."}
+  ion_partners:
+    description: "Of the ions made by gain or loss of protons from a neutral member and present in ChEBI, how many are members too."
+  zwitterion_partners: {description: "As ion_partners, for zwitterions."}
+  fits_by_form:
+    description: "Of the molecules that meet the class's structural definition whatever their charge, how many ChEBI lists, by charge form."
+  sibling_classes: {description: "ChEBI classes named for the ion or zwitterion of this class."}
+  conjugate_links: {description: "ChEBI's conjugate acid, conjugate base and tautomer links of the class."}
+  text_charge_words: {description: Words about charge in the class's text definition.}
+  second_reading:
+    description: "A blind second reader's scope, permanent ions and zwitterions, from the same evidence without this decision."
+  second_reading_reason: {}
+  decided_by: {required: true}
+  decided_on: {range: date, required: true}
+  review_status: {range: ReviewStatusEnum, required: true}
+
+enums:
+  ScopeEnum:
+    permissible_values:
+      NEUTRAL: {description: The uncharged compound.}
+      ANION: {description: Net negative species only.}
+      CATION: {description: Net positive species only.}
+      ZWITTERION: {description: Zwitterions only.}
+      SALT: {description: Entities of several components only.}
+      EITHER: {description: Entities of any charge.}
+  CoverageEnum:
+    permissible_values:
+      INCLUDED: {}
+      EXCLUDED: {}
+  CertaintyEnum:
+    permissible_values:
+      CLEAR: {description: The evidence points one way.}
+      PRESUMED: {description: Too few cases to tell; follows the nearest parent class with evidence or the ChEBI-wide pattern.}
+      UNCLEAR: {description: "The evidence conflicts, or the second reader disagreed. The recorded value is a fallback."}
+  ReviewStatusEnum:
+    permissible_values:
+      AGENT_REVIEWED: {description: Read by agents only; pending a check by a chemist or curator.}
+      CONFIRMED: {description: Confirmed by a chemist or curator.}
+      CORRECTED: {description: Changed by a chemist or curator.}

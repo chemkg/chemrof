@@ -35,8 +35,8 @@ from typing import Iterable, Optional
 
 import yaml
 from rdkit import Chem
-from rdkit.Chem.MolStandardize import rdMolStandardize
 
+from chemrof.charge_scope import neutral_parent
 from chemrof.grouping.properties import PropertyValue, compute_property
 
 #: Classes treated as satisfied by every molecule (the top of the genus chains).
@@ -51,6 +51,7 @@ METACLASSES = (
     "GroupingByGenusAndDifferentiae",
     "GroupingByIntersection",
     "GroupingByUnion",
+    "GroupingByGenusAndComponent",
     "AcidAnionGroupingClass",
     "BaseCationGroupingClass",
     "ZwitterionGroupingClass",
@@ -64,11 +65,6 @@ def _smarts(pattern: str) -> Chem.Mol:
     if mol is None:
         raise ValueError(f"invalid SMARTS: {pattern}")
     return mol
-
-
-@lru_cache(maxsize=1)
-def _uncharger() -> rdMolStandardize.Uncharger:
-    return rdMolStandardize.Uncharger()
 
 
 def standard_form(mol: Chem.Mol) -> Chem.Mol:
@@ -113,15 +109,6 @@ def perceive_aromaticity(mol: Chem.Mol) -> Chem.Mol:
     return m
 
 
-def neutral_parent(mol: Chem.Mol) -> Chem.Mol:
-    """Neutralise *mol* by adding or removing protons where possible.
-
-    >>> Chem.MolToSmiles(neutral_parent(Chem.MolFromSmiles("[NH3+]CC(=O)[O-]")))
-    'NCC(=O)O'
-    """
-    return _uncharger().uncharge(Chem.Mol(mol))
-
-
 def _norm(value: PropertyValue) -> str:
     """Normalise a computed property value for comparison with a YAML literal.
 
@@ -157,6 +144,7 @@ class GroupingRegistry:
                 raise ValueError(f"{d['id']}: unsupported metaclass {d['type']}")
             self.definitions[d["id"]] = d
         self._cache: dict[tuple[str, str], bool] = {}
+        self._components: dict[str, list[tuple[Chem.Mol, str]]] = {}
 
     @classmethod
     def from_directory(cls, directory: Path, cache: bool = True) -> "GroupingRegistry":
@@ -234,9 +222,18 @@ class GroupingRegistry:
             return all(self._member(c, mol, key) for c in d["intersection_of_classes"])
         if kind == "GroupingByUnion":
             return any(self._member(c, mol, key) for c in d["union_of_classes"])
+        if kind == "GroupingByGenusAndComponent":
+            return self._genus(d, mol, key) and any(
+                self._member(d["component_in_class"], m, state) for m, state in self._component_states(mol, key))
         if kind in ("AcidAnionGroupingClass", "BaseCationGroupingClass", "ZwitterionGroupingClass"):
             return self._protonation_state(d, kind, mol)
         raise ValueError(f"{d['id']}: {kind} is not a molecule grouping")
+
+    def _component_states(self, mol: Chem.Mol, key: str) -> list[tuple[Chem.Mol, str]]:
+        """:func:`component_states` with their SMILES, remembered for the molecules seen."""
+        if key not in self._components:
+            self._components[key] = [(m, Chem.MolToSmiles(m)) for m in component_states(mol)]
+        return self._components[key]
 
     def _protonation_state(self, d: dict, kind: str, mol: Chem.Mol) -> bool:
         parent = neutral_parent(mol)
@@ -250,6 +247,22 @@ class GroupingRegistry:
             ok = charge == 0 and any(c > 0 for c in charges) and any(c < 0 for c in charges)
             ok, ref = ok and Chem.MolToSmiles(parent) != Chem.MolToSmiles(mol), d["zwitterion_of"]
         return ok and self._member(ref, parent, Chem.MolToSmiles(parent))
+
+
+def component_states(mol: Chem.Mol) -> list[Chem.Mol]:
+    """The components of *mol*, each as drawn and, where that differs, with its protonation sites neutralised.
+
+    >>> sodium_acetate = Chem.MolFromSmiles("CC(=O)[O-].[Na+]")
+    >>> [Chem.MolToSmiles(m) for m in component_states(sodium_acetate)]
+    ['CC(=O)[O-]', 'CC(=O)O', '[Na+]']
+    """
+    out = []
+    for part in Chem.GetMolFrags(mol, asMols=True):
+        parent = neutral_parent(part)
+        out.append(part)
+        if Chem.GetFormalCharge(parent) != Chem.GetFormalCharge(part) or Chem.MolToSmiles(parent) != Chem.MolToSmiles(part):
+            out.append(parent)
+    return out
 
 
 def load_definitions(directory: Path) -> list[dict]:
