@@ -773,6 +773,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-predicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared predicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1442,6 +1459,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-predicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared predicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1584,6 +1618,12 @@ that explains the disagreement.</p>
 <td>2</td>
 <td>EquivalentClasses</td>
 </tr>
+<tr>
+<td><code>GroupingByGenusAndComponent</code></td>
+<td>multi-component entities, such as salts, with a component in a given grouping</td>
+<td>2</td>
+<td>EquivalentClasses</td>
+</tr>
 </tbody>
 </table>
 <p>Counted groups (carboxy group, hydroxy group, ...) are <code>MolecularComponentGroupingClass</code>
@@ -1594,6 +1634,9 @@ ChEBI keeps an acid, its anions, cations and zwitterion as separate classes. So 
 evaluator neutralises a molecule and tests the neutral parent against the referenced
 grouping, then compares net charges. A specific charge state (e.g. acyl-CoA(4-)) adds
 a differentia on <code>elemental_charge</code>.</p>
+<p>A <strong>component</strong> grouping matches the parts of an entity as they are, which is what its OWL axiom (<code>has part</code> some class)
+states. The acetate in sodium acetate is not a carboxylic acid. To cover the salts of an acid, name an <code>AcidAnionGroupingClass</code>
+of the acid in <code>component_in_class</code>.</p>
 <h2 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h2>
 <p>The properties named in definitions are ChEMROF slots. <code>src/chemrof/grouping/properties.py</code>
 computes them with RDKit:</p>
@@ -1608,6 +1651,14 @@ computes them with RDKit:</p>
   the carbon skeleton bonded to the carbonyl carbon of a carboxylic acid, carboxylate,
   ester or thioester. It is undefined when a molecule has two or more chains.</li>
 </ul>
+<h3 id="shared-predicates">Shared predicates<a class="headerlink" href="#shared-predicates" title="Permanent link">&para;</a></h3>
+<p>A differentia can also name a predicate of <code>src/chemrof/grouping/predicates.py</code> in its
+<code>on_property</code> slot, for a structural feature that has no ChEMROF slot. Predicates are
+compositions of <code>Has</code>, <code>Count</code>, <code>AllOf</code>, <code>AnyOf</code> and <code>Not</code>, and are shared between classes.
+The library is empty at present: no definition has needed one. The autoresearch
+benchmark (<code>autoresearch/</code>) calls definitions without predicates tier 1, those with
+predicates tier 2, and those with free code (<code>FreeCode</code>) tier 3. It counts
+differentiae, intersections and unions as tier 1, unlike the table above.</p>
 <h2 id="checking-definitions">Checking definitions<a class="headerlink" href="#checking-definitions" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>chemrof<span class="w"> </span>check-groupings<span class="w">                       </span><span class="c1"># evaluate all classification examples</span>
 chemrof<span class="w"> </span>classify-groupings<span class="w"> </span><span class="s2">"NCC(=O)O"</span><span class="w">         </span><span class="c1"># list the groupings glycine belongs to</span>

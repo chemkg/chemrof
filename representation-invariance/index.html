@@ -1026,6 +1026,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#resonance-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resonance forms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fingerprints" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1434,6 +1445,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#resonance-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resonance forms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fingerprints" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1504,6 +1526,10 @@ and its Morgan fingerprints up to radius 2. ChEMROF tests them.</p>
 <td>hydrogens as explicit atoms (<code>Chem.AddHs</code>)</td>
 </tr>
 <tr>
+<td><code>resonance</code></td>
+<td>a delocalised positive charge drawn on each other atom that can carry it; none for most molecules</td>
+</tr>
+<tr>
 <td><code>inchi</code></td>
 <td>a round trip through standard InChI (weaker check, see below)</td>
 </tr>
@@ -1541,6 +1567,20 @@ atoms so that an aromatic <code>[nH]</code> keeps its hydrogen).</p>
   <code>D</code> (explicit connections), which counts hydrogen atoms.</li>
 </ul>
 <p>Atom renumbering and random SMILES caused no failures.</p>
+<h2 id="resonance-forms">Resonance forms<a class="headerlink" href="#resonance-forms" title="Permanent link">&para;</a></h2>
+<p>A cation such as rhodamine 110 can be drawn with its charge on the ring oxygen or on an amino nitrogen. Before the
+evaluator dealt with this, about 520 of the 1,582 ChEBI entries with such a charge had a verdict on some class that depended
+on the drawing; now none does. <code>chemrof.charge_scope.principal_form</code> puts the charge in one place, taking the form
+with complete octets and</p>
+<ol>
+<li>the most aromatic rings that are not quinoid,</li>
+<li>then the charge on an atom that has a hydrogen,</li>
+<li>then the charge on nitrogen.</li>
+</ol>
+<p>The same form decides whether a cation is <strong>permanent</strong>: it is when, in that form, the charge is on an atom without
+hydrogen. So flavylium cations are permanent with or without hydroxy groups, and so are ethidium and the rhodamines,
+because removing a proton would leave a quinoid ring. Protonated guanidines, amidines and aminopyridines are not.
+Only positive charges are moved. A delocalised anion is neutralised by adding a proton wherever its charge is drawn.</p>
 <h2 id="fingerprints">Fingerprints<a class="headerlink" href="#fingerprints" title="Permanent link">&para;</a></h2>
 <p>Nothing in ChEMROF uses Morgan fingerprints. If they are introduced, keep the radius at
 2 or below: LeanSMILES shows (<code>Molecule.not_forall_morganBits_relabel_three</code>) that

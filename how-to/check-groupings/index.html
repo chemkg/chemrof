@@ -1554,7 +1554,7 @@ is written differently.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">))</span>
 <span class="go">['known_disagreement', 'pass']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"example_name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"class_id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"CHEBI:15904"</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"known_disagreement"</span><span class="p">]</span>
-<span class="go">['9,10-Dihydrojasmonic acid', '3-methyl lauric acid']</span>
+<span class="go">['9,10-Dihydrojasmonic acid']</span>
 </code></pre></div>
 <h3 id="what-to-do-about-a-fail">What to do about a FAIL<a class="headerlink" href="#what-to-do-about-a-fail" title="Permanent link">&para;</a></h3>
 <ol>
@@ -1621,6 +1621,10 @@ grouping, the example, the variant kind, both verdicts and the variant SMILES.</
 <td>the graph with hydrogens as explicit atoms</td>
 </tr>
 <tr>
+<td><code>resonance</code></td>
+<td>a delocalised positive charge drawn on each other atom that can carry it; none for most molecules</td>
+</tr>
+<tr>
 <td><code>inchi</code></td>
 <td>a round trip through InChI</td>
 </tr>
@@ -1661,7 +1665,7 @@ chemrof<span class="w"> </span>check-invariance<span class="w"> </span>--verbose
 <p>The defaults come from the <code>invariance:</code> section of <code>config.yaml</code>; any option
 given on the command line overrides it, and <code>--config FILE</code> reads another file:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">invariance</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">variants</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">renumber</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">kekule</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">aromatic</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">random_smiles</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">explicit_h</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">inchi</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">variants</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">renumber</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">kekule</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">aromatic</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">random_smiles</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">explicit_h</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">resonance</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">inchi</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">n</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span><span class="w">            </span><span class="c1"># random renumberings and random SMILES per molecule</span>
 <span class="w">  </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42</span>
 <span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span><span class="w">      </span><span class="c1"># examples checked by the default pytest run</span>
