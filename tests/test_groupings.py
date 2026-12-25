@@ -61,6 +61,69 @@ def test_all_genera_resolve(registry):
         registry.is_member(class_id, "CCO")
 
 
+def test_an_entity_counts_because_a_component_is_a_member():
+    reg = GroupingRegistry([
+        {"id": "acid", "type": "GroupingBySmarts", "genus": "CHEBI:23367", "smarts_string": "[CX3](=O)[OX2H1]"},
+        {"id": "carboxylate", "type": "AcidAnionGroupingClass", "conjugate_base_of": "acid"},
+        {"id": "salt", "type": "GroupingByGenusAndPropertyValue", "genus": "CHEBI:23367", "on_property": "chemrof:is_salt", "value": "true"},
+        {"id": "salt with acid", "type": "GroupingByGenusAndComponent", "genus": "salt", "component_in_class": "acid"},
+        {"id": "acid salt", "type": "GroupingByGenusAndComponent", "genus": "salt", "component_in_class": "carboxylate"},
+    ])
+    sodium_acetate = "CC(=O)[O-].[Na+]"
+    assert not reg.is_member("salt with acid", sodium_acetate)  # its part is the anion, as the OWL axiom says
+    assert reg.is_member("salt with acid", "CC(=O)O.CC(=O)[O-].[Na+]")  # sodium diacetate has both
+    assert reg.is_member("acid salt", sodium_acetate)
+    assert not reg.is_member("acid salt", "CC(=O)O")  # not a salt
+    assert not reg.is_member("acid salt", "CC[NH3+].[Cl-]")  # no carboxylate among the components
+
+
+@pytest.mark.parametrize("d", [d for d in load_definitions(EXAMPLES) if d["type"].endswith("GroupingByGenusAndComponent")], ids=lambda d: d["id"])
+def test_component_groupings_agree_with_has_part(registry, d):
+    """A member has a component that is itself a member of the component class: what the OWL axiom states."""
+    for ex in d["classification_examples"]:
+        parts = [registry.is_member(d["component_in_class"], part) for part in ex["smiles_string"].split(".")]
+        whole = registry.is_member(d["genus"], ex["smiles_string"])
+        assert registry.is_member(d["id"], ex["smiles_string"]) == (whole and any(parts))
+
+
+def test_a_dianion_is_not_the_xanthene_it_comes_from(registry):
+    fluoresceinate = "[O-]C(=O)c1ccccc1-c1c2ccc(=O)cc-2oc2cc([O-])ccc12"
+    assert not registry.is_member("chemrof:XanthenesSingleMolecule", fluoresceinate)
+    assert not registry.is_member("chemrof:XanthenesPermanentIonSalts", f"C[N+](C)(C)C.C[N+](C)(C)C.{fluoresceinate}")
+
+
+@pytest.mark.parametrize("class_id,name,smiles,member", [
+    # any counter-anion, not only halides
+    ("CHEBI:35273", "bretylium tosylate", "CC[N+](C)(C)Cc1ccccc1Br.Cc1ccc(S(=O)(=O)[O-])cc1", True),
+    ("CHEBI:35273", "trimethylcetylammonium pentachlorophenate", "CCCCCCCCCCCCCCCC[N+](C)(C)C.[O-]c1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl", True),
+    ("CHEBI:35273", "tetramethylammonium bromide", "C[N+](C)(C)C.[Br-]", True),
+    ("CHEBI:35273", "trimethylamine hydrochloride", "CN(C)C.Cl", False),
+    ("CHEBI:35273", "sodium salt of a sulfobetaine precursor", "C[N+](C)(C)CC(=O)[O-].[Na+].[Cl-]", False),
+    # a hydrochloride needs a proton on the base, not only a chloride and some nitrogen
+    ("CHEBI:36807", "carbachol", "C[N+](C)(C)CCOC(N)=O.[Cl-]", False),
+    ("CHEBI:36807", "thiamine chloride", "Cc1ncc(C[n+]2csc(CCO)c2C)c(N)n1.[Cl-]", False),
+    ("CHEBI:36807", "thiamine chloride hydrochloride", "Cc1ncc(C[n+]2csc(CCO)c2C)c(N)n1.[Cl-].Cl", True),
+    ("CHEBI:36807", "rhodamine 123, drawn as an iminium", "COC(=O)c1ccccc1-c1c2ccc(=[NH2+])cc-2oc2cc(N)ccc12.[Cl-]", False),
+    ("CHEBI:36807", "methylamine hydrochloride as ions", "C[NH3+].[Cl-]", True),
+    ("CHEBI:36807", "methylamine hydrochloride with a hydron", "CN.[H+].[Cl-]", True),
+    ("CHEBI:36807", "hemihydrochloride of an aminooxy compound", "Cl.NOCC(=O)O.NOCC(=O)O", True),
+    ("CHEBI:36807", "hydroxylamine hydrochloride: an inorganic base", "Cl.NO", False),
+    ("CHEBI:36807", "nitrobenzene with hydrogen chloride", "O=[N+]([O-])c1ccccc1.Cl", False),
+    # ChEBI files these as quaternary ammonium salts, not hydrochlorides: the proton is on the acid group
+    ("CHEBI:36807", "betaine hydrochloride", "C[N+](C)(C)CC(=O)O.[Cl-]", False),
+    ("CHEBI:35273", "betaine hydrochloride", "C[N+](C)(C)CC(=O)O.[Cl-]", True),
+    ("chemrof:OrganicNitrogenBase", "nitrobenzene", "O=[N+]([O-])c1ccccc1", False),
+    ("chemrof:OrganicNitrogenBase", "a nitrone", "CC=[N+]([O-])C", False),
+    ("chemrof:OrganicNitrogenBase", "4-nitroaniline", "Nc1ccc(cc1)[N+](=O)[O-]", True),
+    # ChEBI has classes of their own for the types whose aryl ring is joined to the pyran by another ring
+    ("CHEBI:50753", "isoflavanone", "O=C1c2ccccc2OCC1c1ccccc1", True),
+    ("CHEBI:50753", "medicarpin, a pterocarpan", "COc1ccc2c(c1)OC1c3ccc(O)cc3OCC21", False),
+    ("CHEBI:50753", "coumestan", "O=c1oc2ccccc2c2oc3ccccc3c12", False),
+])
+def test_boundaries_of_three_reviewed_classes(registry, class_id, name, smiles, member):
+    assert registry.is_member(class_id, smiles) == member
+
+
 def test_metaclasses_cover_examples():
     found = {d["type"] for d in load_definitions(EXAMPLES)}
     assert found <= set(METACLASSES)

@@ -37,7 +37,7 @@ The same rows are available from Python:
 >>> sorted(Counter(r["status"] for r in rows))
 ['known_disagreement', 'pass']
 >>> [r["example_name"] for r in rows if r["class_id"] == "CHEBI:15904" and r["status"] == "known_disagreement"]
-['9,10-Dihydrojasmonic acid', '3-methyl lauric acid']
+['9,10-Dihydrojasmonic acid']
 
 ```
 
@@ -92,6 +92,7 @@ grouping, the example, the variant kind, both verdicts and the variant SMILES.
 | `aromatic` | the form with aromaticity perceived again |
 | `random_smiles` | a random-rooted, non-canonical SMILES, parsed again (`n` times) |
 | `explicit_h` | the graph with hydrogens as explicit atoms |
+| `resonance` | a delocalised positive charge drawn on each other atom that can carry it; none for most molecules |
 | `inchi` | a round trip through InChI |
 
 | status | meaning |
@@ -115,7 +116,7 @@ given on the command line overrides it, and `--config FILE` reads another file:
 
 ```yaml
 invariance:
-  variants: [renumber, kekule, aromatic, random_smiles, explicit_h, inchi]
+  variants: [renumber, kekule, aromatic, random_smiles, explicit_h, resonance, inchi]
   n: 5            # random renumberings and random SMILES per molecule
   seed: 42
   sample: 60      # examples checked by the default pytest run

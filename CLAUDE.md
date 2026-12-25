@@ -7,8 +7,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The source is here: `src/chemrof/schema/chemrof.yaml`
 
 DO NOT edit other files in src/chemrof/schema, these are all auto-generated from the yaml, as is standard for LinkML repos.
-The one exception is `src/chemrof/schema/findings.yaml`, a separate hand-maintained schema for upstream findings
-(see `src/docs/upstream-findings.md`).
+The exceptions are three separate hand-maintained schemas: `src/chemrof/schema/findings.yaml` for upstream findings
+(see `src/docs/upstream-findings.md`), `src/chemrof/schema/reviewed_labels.yaml` for reviewed membership labels
+(see `src/data/reviewed_labels/README.md`), and
+`src/chemrof/schema/charge_scope.yaml` for the charge forms each mirrored class covers (see `src/data/charge_scope/README.md`).
 
 ## Upstream findings
 

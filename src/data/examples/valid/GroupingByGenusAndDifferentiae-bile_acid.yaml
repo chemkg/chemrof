@@ -1,23 +1,27 @@
 id: CHEBI:3098
 name: bile acid
-description: A steroid monocarboxylic acid with a C24 to C27 cholanic or cholestanoic skeleton.
-genus: CHEBI:35341
+description: 'A hydroxy-5beta-cholan-24-oic acid: 24 skeletal carbons, 5beta configuration, a free carboxy group and at least one free hydroxy group, not conjugated.'
+genus: chemrof:Beta5CholanicAcidUnit
 differentiae:
-- counted_group: CHEBI:46883
+- counted_group: CHEBI:43176
   min_value: 1
-  max_value: 1
-- on_property: chemrof:carbon_atom_count
-  min_value: 24
-  max_value: 27
+- counted_group: chemrof:AmideBond
+  min_value: 0
+  max_value: 0
+- counted_group: chemrof:SugarRing
+  min_value: 0
+  max_value: 0
 classification_examples:
 - example_entity: CHEBI:176828
   name: 3-Ketocholanic Acid
   smiles_string: CC(CCC(=O)O)C1CCC2C3CCC4CC(=O)CCC4(C)C3CCC12C
   expected_member: true
+  known_definition_disagreement: true
 - example_entity: CHEBI:181892
   name: 4-(3-Hydroxy-10,13-dimethyl-2,3,4,5,6,7,8,9,14,15,16,17-dodecahydro-1H-cyclopenta[a]phenanthren-17-yl)pentanoic acid
   smiles_string: CC(CCC(=O)O)C1CCC2C3CCC4CC(O)CCC4(C)C3C=CC12C
   expected_member: true
+  known_definition_disagreement: true
 - example_entity: CHEBI:125457
   name: 13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-3,16,17-triol
   smiles_string: CC12CCC3c4ccc(O)cc4CCC3C1CC(O)C2O
@@ -31,8 +35,16 @@ classification_examples:
   smiles_string: CCCCCCCCCCCCCCCC/C=C/CC/C=C/CCCC(=O)O
   expected_member: true
   known_definition_disagreement: true
+  upstream_finding: chemrof.finding:rh2gtvpu72
 - example_entity: CHEBI:181126
   name: Hyodeoxycholylglycine
   smiles_string: CC(CCC(=O)NCC(=O)O)C1CCC2C3CC(O)C4CC(O)CCC4(C)C3CCC12C
   expected_member: false
-  known_definition_disagreement: true
+- example_entity: CHEBI:176415
+  name: 3alpha-Hydroxy-5beta-chola-7,9(11)-dien-24-oic Acid
+  smiles_string: C[C@H](CCC(=O)O)[C@H]1CC[C@H]2C3=CC[C@@H]4C[C@H](O)CC[C@]4(C)C3=CC[C@]12C
+  expected_member: true
+- example_entity: CHEBI:178713
+  name: 3beta-Hydroxy-11-oxo-5beta-chol-8-en-24-oic Acid
+  smiles_string: C[C@H](CCC(=O)O)[C@H]1CC[C@H]2C3=C(C(=O)C[C@]12C)[C@@]1(C)CC[C@H](O)C[C@H]1CC3
+  expected_member: true

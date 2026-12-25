@@ -1,0 +1,73 @@
+# Choices behind the charge and salt scopes (schema: src/chemrof/schema/charge_scope.yaml).
+---
+scopes: src/data/charge_scope/chebi.tsv
+source: ChEBI
+
+# How the evidence is read. Ratios compare how often ChEBI lists a charge form with how
+# often it lists neutral molecules that meet the same structural definition.
+thresholds:
+  either_partner_rate: 0.5        # ion partners listed at least this often: the class takes any charge
+  clear_partner_rate: 0.1         # listed at most this often, over enough partners: clearly out
+  enough_partners: 5
+  mixed_partner_rate: 0.25        # listed at least this often: the evidence conflicts
+  included_ratio: 0.5             # permanent ions listed at least this often relative to neutrals: in
+  excluded_ratio: 0.25            # at most this often: out
+  enough_listed: 4                # at least this many listed, to call a form in or the evidence conflicting
+  enough_expected: 3              # at least this many expected, to call a form out
+
+# With too few cases of its own, a class follows the second reader's reading of its text, then its nearest
+# parent with a decision, then this ChEBI-wide pattern. Permanent ions are listed
+# 0.8 times as often as neutral molecules over the structural classes; zwitterion partners almost never.
+defaults:
+  permanent_ions: INCLUDED
+  zwitterions: EXCLUDED
+
+# While the evidence for permanent ions is mixed, the second reader breaks the tie. If that reader cannot tell
+# either, and for zwitterions always, the form is left out.
+when_unclear: EXCLUDED
+
+# Readings the thresholds cannot make.
+overrides:
+  CHEBI:24471: {scope: EITHER, reason: "'Molecular entity' covers any charge, and halide ions are listed about as often as neutral molecules"}
+  CHEBI:33582: {scope: EITHER, reason: "'Molecular entity' covers any charge; 96% of ion partners are members"}
+  CHEBI:50860: {scope: EITHER, reason: "'Molecular entity' covers any charge; 96% of ion partners are members"}
+  CHEBI:33892: {scope: EITHER, reason: "Complexes are named with whatever charge they have; half of the members are ions"}
+  CHEBI:36563: {scope: EITHER, reason: "Complexes are named with whatever charge they have; 8 of 28 members are ions"}
+  CHEBI:33465: {scope: EITHER, reason: "The element in any form; most members are ions such as phosphide"}
+  CHEBI:30413: {scope: EITHER, reason: "ChEBI lists hemes with iron(II) or iron(III) and with the propionates charged or not"}
+  CHEBI:26355: {scope: EITHER, reason: "As heme: two of five members are ions"}
+  CHEBI:24479: {scope: EITHER, reason: "As heme: three of four members are ions"}
+  CHEBI:24480: {scope: EITHER, certainty: UNCLEAR, reason: "Only one member, which is neutral; read as heme a and heme b"}
+  CHEBI:36807: {scope: SALT, reason: "A hydrochloride is a salt by its text; 397 of 398 members have several components"}
+  CHEBI:35273: {scope: SALT, certainty: UNCLEAR, reason: "The name says salt and 97 of 119 members have several components, but 20 are the bare cation"}
+  CHEBI:51082: {scope: SALT, reason: "46 of 48 members have several components"}
+  CHEBI:57643: {permanent_ions: EXCLUDED, reason: "ChEBI has a class for the 1+ form and links it as the conjugate acid"}
+  CHEBI:64482: {permanent_ions: EXCLUDED, reason: "ChEBI has a class for the 1+ form and links it as the conjugate acid"}
+
+# Entities of several components: salts, salts of permanent ions, solvates and mixtures, each decided by itself.
+# "Listed" is the share, among entities whose main component is an entry and a member of the class, that are members too.
+salts:
+  scopes: src/data/charge_scope/salts.tsv
+  # ChEBI's curators (3 stars) link a salt to its components with has-part and rarely make it a member of their
+  # classes. Entries that others deposited (2 stars) are mostly classified as if they were the component.
+  # The curated entries are taken as the intention; [3, 2, 1] would count all entries alike.
+  decide_by_stars: [3]
+  # Two measures: the share of entities listed whose main component is a member, and the listing rate of entities with a
+  # component that fits the definition, relative to single molecules that fit it. If both have enough cases they must agree.
+  enough_partners: 5
+  enough_expected: 3
+  enough_listed: 4
+  included_rate: 0.5              # listed at least this often: in
+  excluded_rate: 0.25             # at most this often: out; between the two the evidence is mixed
+  # A class that is clearly out by the curated entries is still marked UNCLEAR when the others put it in at least this often.
+  conflict_rate: 0.5
+  # Used with too few curated cases, and when the evidence is mixed and the second reader cannot tell either. A parent that takes
+  # them in says nothing about its subclasses; a parent that leaves them out settles it for them.
+  default: EXCLUDED
+  overrides:
+    CHEBI:36807: {salts: INCLUDED, permanent_ion_salts: INCLUDED, reason: "The class is about salts itself"}
+    CHEBI:35273: {salts: INCLUDED, permanent_ion_salts: INCLUDED, reason: "The class is about salts itself"}
+    CHEBI:51082: {salts: INCLUDED, permanent_ion_salts: INCLUDED, reason: "The class is about salts itself"}
+    CHEBI:33892: {salts: INCLUDED, permanent_ion_salts: INCLUDED, reason: "3-star members include 7 ordinary salts and 8 salts of permanent ions; the second reader takes in both"}
+
+second_reader: {kind: agent, model: claude-opus-5-6, effort: medium}

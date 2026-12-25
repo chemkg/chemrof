@@ -188,7 +188,7 @@ is which is configured under `grouping.slots`: the roles `reference`,
 
 | included | excluded |
 |---|---|
-| metaclass; `genus`, `subtype_of`; `smarts_string`; `on_property`, `min_value`, `max_value`, `value`, `value_datatype`; `counted_group`; `differentiae`; `intersection_of_classes`, `union_of_classes`; `conjugate_base_of`, `conjugate_acid_of`, `zwitterion_of` | `id`, `name`, `description`, `classification_examples`, `cxsmiles_string`, mappings, `replaced_by` |
+| metaclass; `genus`, `subtype_of`; `smarts_string`; `on_property`, `min_value`, `max_value`, `value`, `value_datatype`; `counted_group`; `differentiae`; `intersection_of_classes`, `union_of_classes`; `conjugate_base_of`, `conjugate_acid_of`, `zwitterion_of`; `component_in_class` | `id`, `name`, `description`, `classification_examples`, `cxsmiles_string`, mappings, `replaced_by` |
 
 A definition with a slot that has no role is an error, so a newly added
 logical slot cannot be left out of the hash by accident. The normalisation rules

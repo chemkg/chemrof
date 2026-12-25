@@ -86,7 +86,7 @@ class SlotRoles(_Strict):
     """How each slot of a grouping definition enters the canonical form."""
 
     #: single-valued references to another class
-    reference: list[str] = ["genus", "counted_group", "conjugate_base_of", "conjugate_acid_of", "zwitterion_of"]
+    reference: list[str] = ["genus", "counted_group", "conjugate_base_of", "conjugate_acid_of", "zwitterion_of", "component_in_class"]
     #: multivalued references; order not significant
     reference_set: list[str] = ["intersection_of_classes", "union_of_classes", "subtype_of"]
     #: numbers, written as plain decimals

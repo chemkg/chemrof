@@ -70,7 +70,7 @@ identifiers:
       lowercase: true
       domain_tag: chemrof-grouping
     slots:
-      reference: [genus, counted_group, conjugate_base_of, conjugate_acid_of, zwitterion_of]
+      reference: [genus, counted_group, conjugate_base_of, conjugate_acid_of, zwitterion_of, component_in_class]
       reference_set: [intersection_of_classes, union_of_classes, subtype_of]
       number: [min_value, max_value]
       iri: [on_property, value_datatype]
@@ -84,13 +84,34 @@ identifiers:
 # Read by `chemrof check-invariance` and tests/test_invariance.py; gen-project ignores it.
 # See src/docs/representation-invariance.md.
 invariance:
-  # renumber | kekule | aromatic | random_smiles | explicit_h | inchi (inchi is a weaker check)
-  variants: [renumber, kekule, aromatic, random_smiles, explicit_h, inchi]
+  # renumber | kekule | aromatic | random_smiles | explicit_h | resonance | inchi (inchi is a weaker check)
+  variants: [renumber, kekule, aromatic, random_smiles, explicit_h, resonance, inchi]
   n: 5                # random renumberings and random SMILES per molecule
   seed: 42
   sample: 60          # classification examples checked by the default pytest run
   # Real limitations only, each with a note: {class_id, example_entity, variant, note}
   expected_failures: []
+
+# Class membership conventions: how questions that a class's text and a structure do not settle
+# are answered. Read by the grouping benchmark (autoresearch/) and by reviewed labels
+# (chemrof labels derive); gen-project ignores it. Options and their wording: chemrof.conventions.
+conventions:
+  # Charge is read class by class (src/data/charge_scope/chebi.tsv). A class for neutral compounds leaves out ions made by
+  # gaining or losing a proton, and zwitterions. "Neutral" does not mean "no net charge": whether ions that no proton
+  # transfer can neutralise count, such as quaternary ammoniums and flavyliums, is recorded for each class.
+  charge: recorded_scope               # | follow_source_split (no net charge at all) | agnostic
+  derivative: keep_group_or_skeleton   # | include_derivatives. A ChEBI member ruled out here is a finding
+  fused_rings: count_unless_excluded   # | standalone_only
+  # Salts, salts of permanent ions, solvates and mixtures are read class by class too (src/data/charge_scope/salts.tsv).
+  # One that counts is a member because a component is.
+  salts_and_mixtures: recorded_scope   # | exclude (has-part, never is-a) | include_by_component
+  text_vs_name: text                   # | name. The mismatch is a finding
+  tautomer: canonical                  # | as_drawn
+  origin_or_use: separate_track        # | structural_proxy. separate_track: left out of the structural score
+  tautomer_canonicaliser:              # RDKit's TautomerEnumerator, keeping stereochemistry
+    max_tautomers: 200
+    max_transforms: 200
+    max_heavy_atoms: 120
 
 # Curation policy for `chemrof add` (defaults illustrated). Read by
 # chemrof.add.policy; gen-project ignores this section.

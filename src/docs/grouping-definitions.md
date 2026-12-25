@@ -45,6 +45,7 @@ The definitions are the declarative successor to the generated programs of
 | `GroupingByGenusAndDifferentiae` | genus and several differentiae (property values, ranges, group counts) | 2 | EquivalentClasses |
 | `GroupingByIntersection` | members of all of several groupings | 2 | EquivalentClasses |
 | `GroupingByUnion` | members of any of several groupings | 2 | EquivalentClasses |
+| `GroupingByGenusAndComponent` | multi-component entities, such as salts, with a component in a given grouping | 2 | EquivalentClasses |
 
 Counted groups (carboxy group, hydroxy group, ...) are `MolecularComponentGroupingClass`
 instances carrying a SMARTS. An occurrence is a distinct atom matching the SMARTS's
@@ -55,6 +56,10 @@ ChEBI keeps an acid, its anions, cations and zwitterion as separate classes. So 
 evaluator neutralises a molecule and tests the neutral parent against the referenced
 grouping, then compares net charges. A specific charge state (e.g. acyl-CoA(4-)) adds
 a differentia on `elemental_charge`.
+
+A **component** grouping matches the parts of an entity as they are, which is what its OWL axiom (`has part` some class)
+states. The acetate in sodium acetate is not a carboxylic acid. To cover the salts of an acid, name an `AcidAnionGroupingClass`
+of the acid in `component_in_class`.
 
 ## Properties
 
@@ -70,6 +75,16 @@ computes them with RDKit:
   `carbon_carbon_double_bond_number`, `carbon_carbon_triple_bond_number`. The chain is
   the carbon skeleton bonded to the carbonyl carbon of a carboxylic acid, carboxylate,
   ester or thioester. It is undefined when a molecule has two or more chains.
+
+### Shared predicates
+
+A differentia can also name a predicate of `src/chemrof/grouping/predicates.py` in its
+`on_property` slot, for a structural feature that has no ChEMROF slot. Predicates are
+compositions of `Has`, `Count`, `AllOf`, `AnyOf` and `Not`, and are shared between classes.
+The library is empty at present: no definition has needed one. The autoresearch
+benchmark (`autoresearch/`) calls definitions without predicates tier 1, those with
+predicates tier 2, and those with free code (`FreeCode`) tier 3. It counts
+differentiae, intersections and unions as tier 1, unlike the table above.
 
 ## Checking definitions
 

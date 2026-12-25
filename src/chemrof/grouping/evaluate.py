@@ -35,8 +35,8 @@ from typing import Iterable, Optional
 
 import yaml
 from rdkit import Chem
-from rdkit.Chem.MolStandardize import rdMolStandardize
 
+from chemrof.charge_scope import neutral_parent, principal_form, same_protons
 from chemrof.grouping.properties import PropertyValue, compute_property
 
 #: Classes treated as satisfied by every molecule (the top of the genus chains).
@@ -51,6 +51,7 @@ METACLASSES = (
     "GroupingByGenusAndDifferentiae",
     "GroupingByIntersection",
     "GroupingByUnion",
+    "GroupingByGenusAndComponent",
     "AcidAnionGroupingClass",
     "BaseCationGroupingClass",
     "ZwitterionGroupingClass",
@@ -66,27 +67,25 @@ def _smarts(pattern: str) -> Chem.Mol:
     return mol
 
 
-@lru_cache(maxsize=1)
-def _uncharger() -> rdMolStandardize.Uncharger:
-    return rdMolStandardize.Uncharger()
-
-
 def standard_form(mol: Chem.Mol) -> Chem.Mol:
     """The representation grouping definitions are written against.
 
     SMARTS patterns and properties assume implicit hydrogens and RDKit's aromaticity
     model. A molecule can arrive written otherwise: Kekulé bonds from a molfile,
     hydrogens as explicit atoms, aromatic flags from another toolkit. Hydrogens are
-    made implicit and aromaticity is perceived again, so the verdict does not depend
-    on how the molecule was written.
+    made implicit and aromaticity is perceived again, and a delocalised positive charge
+    is put where :func:`chemrof.charge_scope.principal_form` has it, so the verdict does
+    not depend on how the molecule was written or which resonance form was drawn.
 
     >>> kekule = Chem.MolFromSmiles("OC1=CC=CC=C1", sanitize=False)
     >>> Chem.MolToSmiles(standard_form(kekule))
     'Oc1ccccc1'
     >>> Chem.MolToSmiles(standard_form(Chem.AddHs(Chem.MolFromSmiles("[NH3+]CC(=O)O"))))
     '[NH3+]CC(=O)O'
+    >>> Chem.MolToSmiles(standard_form(Chem.MolFromSmiles("CN1C=CC(=[NH+]C)C=C1")))
+    'CNc1cc[n+](C)cc1'
     """
-    return perceive_aromaticity(Chem.RemoveHs(mol))
+    return principal_form(perceive_aromaticity(Chem.RemoveHs(mol)))
 
 
 def perceive_aromaticity(mol: Chem.Mol) -> Chem.Mol:
@@ -111,15 +110,6 @@ def perceive_aromaticity(mol: Chem.Mol) -> Chem.Mol:
     m.UpdatePropertyCache()
     Chem.SetAromaticity(m)
     return m
-
-
-def neutral_parent(mol: Chem.Mol) -> Chem.Mol:
-    """Neutralise *mol* by adding or removing protons where possible.
-
-    >>> Chem.MolToSmiles(neutral_parent(Chem.MolFromSmiles("[NH3+]CC(=O)[O-]")))
-    'NCC(=O)O'
-    """
-    return _uncharger().uncharge(Chem.Mol(mol))
 
 
 def _norm(value: PropertyValue) -> str:
@@ -157,6 +147,7 @@ class GroupingRegistry:
                 raise ValueError(f"{d['id']}: unsupported metaclass {d['type']}")
             self.definitions[d["id"]] = d
         self._cache: dict[tuple[str, str], bool] = {}
+        self._components: dict[str, list[tuple[Chem.Mol, str]]] = {}
 
     @classmethod
     def from_directory(cls, directory: Path, cache: bool = True) -> "GroupingRegistry":
@@ -234,9 +225,18 @@ class GroupingRegistry:
             return all(self._member(c, mol, key) for c in d["intersection_of_classes"])
         if kind == "GroupingByUnion":
             return any(self._member(c, mol, key) for c in d["union_of_classes"])
+        if kind == "GroupingByGenusAndComponent":
+            return self._genus(d, mol, key) and any(
+                self._member(d["component_in_class"], m, state) for m, state in self._parts(mol, key))
         if kind in ("AcidAnionGroupingClass", "BaseCationGroupingClass", "ZwitterionGroupingClass"):
             return self._protonation_state(d, kind, mol)
         raise ValueError(f"{d['id']}: {kind} is not a molecule grouping")
+
+    def _parts(self, mol: Chem.Mol, key: str) -> list[tuple[Chem.Mol, str]]:
+        """:func:`components` with their SMILES, remembered for the molecules seen."""
+        if key not in self._components:
+            self._components[key] = [(m, Chem.MolToSmiles(m)) for m in components(mol)]
+        return self._components[key]
 
     def _protonation_state(self, d: dict, kind: str, mol: Chem.Mol) -> bool:
         parent = neutral_parent(mol)
@@ -248,8 +248,17 @@ class GroupingRegistry:
         else:
             charges = [a.GetFormalCharge() for a in mol.GetAtoms()]
             ok = charge == 0 and any(c > 0 for c in charges) and any(c < 0 for c in charges)
-            ok, ref = ok and Chem.MolToSmiles(parent) != Chem.MolToSmiles(mol), d["zwitterion_of"]
+            ok, ref = ok and not same_protons(mol, parent), d["zwitterion_of"]
         return ok and self._member(ref, parent, Chem.MolToSmiles(parent))
+
+
+def components(mol: Chem.Mol) -> list[Chem.Mol]:
+    """The components of *mol*, each as it is: an acetate ion stays an ion, as ``has part`` says in OWL.
+
+    >>> [Chem.MolToSmiles(m) for m in components(Chem.MolFromSmiles("CC(=O)[O-].[Na+]"))]
+    ['CC(=O)[O-]', '[Na+]']
+    """
+    return list(Chem.GetMolFrags(mol, asMols=True))
 
 
 def load_definitions(directory: Path) -> list[dict]:

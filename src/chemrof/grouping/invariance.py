@@ -17,6 +17,9 @@ The variant kinds:
     a non-canonical SMILES written from a random root atom, parsed again
 ``explicit_h``
     hydrogens as explicit atoms (``Chem.AddHs``)
+``resonance``
+    a delocalised positive charge drawn on each other atom that can carry it
+    (:func:`chemrof.charge_scope.resonance_forms`); none for most molecules
 ``inchi``
     a round trip through standard InChI. InChI normalises tautomers and some
     charges, so this is a weaker check, reported apart from the others.
@@ -50,13 +53,14 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 from rdkit import Chem
 
+from chemrof.charge_scope import resonance_forms
 from chemrof.grouping.evaluate import GroupingRegistry, metaclass_of, perceive_aromaticity
 
 #: Section of config.yaml holding the invariance settings.
 CONFIG_SECTION = "invariance"
 
-VariantKind = Literal["renumber", "kekule", "aromatic", "random_smiles", "explicit_h", "inchi"]
-VARIANT_KINDS: tuple[str, ...] = ("renumber", "kekule", "aromatic", "random_smiles", "explicit_h", "inchi")
+VariantKind = Literal["renumber", "kekule", "aromatic", "random_smiles", "explicit_h", "resonance", "inchi"]
+VARIANT_KINDS: tuple[str, ...] = ("renumber", "kekule", "aromatic", "random_smiles", "explicit_h", "resonance", "inchi")
 #: Kinds that may legitimately change the molecule; their failures are reported apart.
 WEAK_KINDS = frozenset({"inchi"})
 
@@ -212,6 +216,9 @@ def variants(mol: Chem.Mol, config: InvarianceConfig) -> Iterator[Variant]:
             yield Variant("random_smiles", i, Chem.MolFromSmiles(s))
     if "explicit_h" in kinds:
         yield Variant("explicit_h", None, Chem.AddHs(mol))
+    if "resonance" in kinds:
+        for i, m in enumerate(resonance_forms(mol)):
+            yield Variant("resonance", i, m)
     if "inchi" in kinds:
         m = inchi_round_trip(mol)
         if m is not None:

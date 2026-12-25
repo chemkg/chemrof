@@ -49,6 +49,8 @@ from typing import Callable, Optional, Union
 from rdkit import Chem
 from rdkit.Chem import rdMolDescriptors
 
+from chemrof.grouping.predicates import PREDICATES, local_name
+
 PropertyValue = Union[int, bool, str, None]
 
 # The carbonyl carbon of a carboxylic acid, carboxylate, carboxylic ester or thioester
@@ -207,7 +209,7 @@ PROPERTIES: dict[str, Callable[[Chem.Mol], PropertyValue]] = {
 
 
 def compute_property(curie: str, mol: Chem.Mol) -> PropertyValue:
-    """Compute the ChEMROF property named by *curie* for *mol*.
+    """Compute the ChEMROF property, or shared predicate, named by *curie* for *mol*.
 
     >>> compute_property("chemrof:ring_count", Chem.MolFromSmiles("c1ccccc1"))
     1
@@ -217,5 +219,7 @@ def compute_property(curie: str, mol: Chem.Mol) -> PropertyValue:
     KeyError: 'no evaluator for property chemrof:no_such_property'
     """
     if curie not in PROPERTIES:
+        if local_name(curie) in PREDICATES:
+            return PREDICATES[local_name(curie)](mol)
         raise KeyError(f"no evaluator for property {curie}")
     return PROPERTIES[curie](mol)

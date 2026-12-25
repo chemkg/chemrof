@@ -303,3 +303,13 @@ def test_cli_detect_groupings_is_idempotent(workspace, findings):
 def test_cli_detect_groupings_needs_a_date(workspace):
     result = runner.invoke(app, ["findings", "detect-groupings", "--findings-dir", str(workspace / "findings"), "--no-link"])
     assert result.exit_code != 0
+
+
+def test_withdrawn_findings_need_a_reason_and_are_never_requested(policy, tmp_path):
+    findings = [f for f in read_findings(FINDINGS_DIR / "chebi.tsv", policy) if f["report_status"] == "WITHDRAWN"]
+    assert findings
+    without = {k: v for k, v in findings[0].items() if k != "status_reason"}
+    assert "a withdrawn finding needs a status_reason" in validate_finding(without, policy)
+    confirmed = [{**f, "confidence": "CONFIRMED"} for f in findings]
+    written, _ = render_all(confirmed, policy, tmp_path, FINDINGS_DIR)
+    assert written == []
