@@ -76,6 +76,7 @@ can often be reused directly.
 
 ## Related pages
 
+- [Classification decisions](../explanations/classification-decisions.md) explains which repeated algorithms make candidates for shared properties.
 - [Grouping metaclasses](../grouping-definitions.md): the metaclasses and their OWL rendering.
 - [Add a grouping definition](../how-to/add-grouping-definition.md): writing one.
 - [Related formalisation work](formalisation.md): other ways of making chemical classes computable.

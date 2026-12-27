@@ -79,12 +79,13 @@ computes them with RDKit:
 ### Shared predicates
 
 A differentia can also name a predicate of `src/chemrof/grouping/predicates.py` in its
-`on_property` slot, for a structural feature that has no ChEMROF slot. Predicates are
-compositions of `Has`, `Count`, `AllOf`, `AnyOf` and `Not`, and are shared between classes.
-The library is empty at present: no definition has needed one. The autoresearch
-benchmark (`autoresearch/`) calls definitions without predicates tier 1, those with
-predicates tier 2, and those with free code (`FreeCode`) tier 3. It counts
-differentiae, intersections and unions as tier 1, unlike the table above.
+`on_property` slot, for a structural feature that has no ChEMROF slot. The library includes charge-form, component-count and ring-system predicates.
+A definition can reuse one directly or use a named composition built with
+`Has`, `Count`, `AllOf`, `AnyOf` and `Not`. In the autoresearch benchmark,
+tier measures use of library predicates or free code. Differentiae,
+intersections and unions can therefore be tier 1 there. The table above
+describes the shape of a metaclass. See [Classification decisions](explanations/classification-decisions.md)
+for the distinction between direct and inherited predicate use.
 
 ## Checking definitions
 
