@@ -84,8 +84,9 @@ undefined. The shipped `longest_chain_carbon_number` counts all carbons in
 the largest eligible skeleton, including branches. The choice mattered for
 the icosanoid definition. The shipped long-chain fatty acid definition uses
 two counted patterns. It requires at least one match for a 13-carbon path and
-zero for a 23-carbon path. See its [definition and examples](../grouping-definitions.md). In the placement study, grouping rules plus a
-stereochemical parent rule gave an exact parent for 20 of 22 entries. The
+zero for a 23-carbon path. [Definition and examples](../grouping-definitions.md)
+
+In the placement study, grouping rules plus a stereochemical parent rule gave an exact parent for 20 of 22 entries. The
 authors knew the required parents when writing the rules, so this measures
 placement conditional on coverage. [Placement study and limitations](https://github.com/chemkg/chemrof/pull/122)
 
@@ -148,9 +149,9 @@ distance predicates, remain open.
 
 **Shipped baseline.** At the revision evaluated, the improvement loop could
 accept a held-out F1 tie when the target’s **direct** tier fell, subject to
-its aggregate dependent-score guard and charge/salt veto. It already checked
-classification under alternative representations of the same structure.
-That invariance check asks a different question from comparing verdicts
+its aggregate dependent-score guard and charge/salt veto. The separate
+invariance suite checks classification under alternative representations of
+the same structure. That check asks a different question from comparing verdicts
 before and after editing a definition. [Baseline loop](https://github.com/chemkg/chemrof/blob/75163a1a2fcfaf7b092645c3e7381dcda1c5e503/autoresearch/loop.py) · [Representation invariance](../representation-invariance.md) · [Invariance tests](https://github.com/chemkg/chemrof/pull/120)
 
 **Experimental tie-break.** A prototype also considered removal of an inherited
