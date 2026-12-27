@@ -6,14 +6,17 @@ per-class code. The same definition is used both to classify structures and, for
 metaclasses, to generate an OWL axiom.
 
 ```yaml
-# src/data/examples/valid/GroupingByGenusAndRangeRestriction-long_chain_fatty_acid.yaml (excerpt)
+# src/data/examples/valid/GroupingByGenusAndDifferentiae-long_chain_fatty_acid.yaml (excerpt)
 id: CHEBI:15904
 name: long-chain fatty acid
-description: A fatty acid with a chain of 13 to 22 carbons.
+description: A fatty acid with a main chain of 13 to 22 carbons.
 genus: CHEBI:35366            # fatty acid
-on_property: chemrof:carbon_number
-min_value: 13
-max_value: 22
+differentiae:
+- counted_group: chemrof:AcylChainC13
+  min_value: 1
+- counted_group: chemrof:AcylChainC23
+  min_value: 0
+  max_value: 0
 classification_examples:
 - example_entity: CHEBI:168416
   name: 9-tridecynoic acid
@@ -79,12 +82,14 @@ computes them with RDKit:
 ### Shared predicates
 
 A differentia can also name a predicate of `src/chemrof/grouping/predicates.py` in its
-`on_property` slot, for a structural feature that has no ChEMROF slot. Predicates are
-compositions of `Has`, `Count`, `AllOf`, `AnyOf` and `Not`, and are shared between classes.
-The library is empty at present: no definition has needed one. The autoresearch
-benchmark (`autoresearch/`) calls definitions without predicates tier 1, those with
-predicates tier 2, and those with free code (`FreeCode`) tier 3. It counts
-differentiae, intersections and unions as tier 1, unlike the table above.
+`on_property` slot, for a structural feature that has no ChEMROF slot. The library includes charge-form, component-count and
+ring-system predicates.
+A definition can reuse one directly or use a named composition built with
+`Has`, `Count`, `AllOf`, `AnyOf` and `Not`. In the autoresearch benchmark,
+tier measures use of library predicates or free code. Differentiae,
+intersections and unions can therefore be tier 1 there. The table above
+describes the shape of a metaclass. See [Classification decisions](explanations/classification-decisions.md)
+for the distinction between direct and inherited predicate use.
 
 ## Checking definitions
 

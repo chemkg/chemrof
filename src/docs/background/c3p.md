@@ -41,9 +41,12 @@ ChEMROF has a few lines of YAML:
 id: CHEBI:15904
 name: long-chain fatty acid
 genus: CHEBI:35366            # fatty acid
-on_property: chemrof:carbon_number
-min_value: 13
-max_value: 22
+differentiae:
+- counted_group: chemrof:AcylChainC13
+  min_value: 1
+- counted_group: chemrof:AcylChainC23
+  min_value: 0
+  max_value: 0
 ```
 
 One evaluator (`src/chemrof/grouping/evaluate.py`) interprets every metaclass,
@@ -76,6 +79,7 @@ can often be reused directly.
 
 ## Related pages
 
+- [Classification decisions](../explanations/classification-decisions.md) explains which repeated algorithms make candidates for shared properties.
 - [Grouping metaclasses](../grouping-definitions.md): the metaclasses and their OWL rendering.
 - [Add a grouping definition](../how-to/add-grouping-definition.md): writing one.
 - [Related formalisation work](formalisation.md): other ways of making chemical classes computable.
