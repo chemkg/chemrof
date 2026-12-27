@@ -41,9 +41,12 @@ ChEMROF has a few lines of YAML:
 id: CHEBI:15904
 name: long-chain fatty acid
 genus: CHEBI:35366            # fatty acid
-on_property: chemrof:carbon_number
-min_value: 13
-max_value: 22
+differentiae:
+- counted_group: chemrof:AcylChainC13
+  min_value: 1
+- counted_group: chemrof:AcylChainC23
+  min_value: 0
+  max_value: 0
 ```
 
 One evaluator (`src/chemrof/grouping/evaluate.py`) interprets every metaclass,
