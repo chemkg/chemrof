@@ -184,12 +184,22 @@ change annotation of CHEBI:83281 with chemrof:smiles_string from '[H]C(=O)C1=C(C
 # double bonds lose their configuration. The same happens to cis-geranoyl-CoA
 # (CHEBI:15523): the release SMILES has ...CCC/C(C)=CC(=O)S..., with no Z
 # configuration, while the REST API and its InChIKey
-# (FWLPCGPDGSQPGT-RWOXWOGGSA-N) are Z. This is a defect in the release process,
-# not in one term, so the fix is in the export, not the records. Re-checked on
-# 2026-12-12 against the REST API and the OAK semsql build of ChEBI dated
-# 2026-12-03.
+# (FWLPCGPDGSQPGT-RWOXWOGGSA-N) are Z. It affects every structure whose SMILES
+# needs a backslash. In release 258 (2026-12-17), all 20,764 database SMILES
+# that contain a backslash lose them in chebi.obo and chebi.owl, and no other
+# SMILES differs: 14,938 records lose all E/Z configuration and 5,202 lose some
+# (3,817 and 1,609 of them 3-star). For 19,308 the release SMILES no longer
+# reproduces the record's standard InChIKey, and for 448 it is the structure of
+# a different record, such as anandamide (CHEBI:2700) becoming
+# N-(2-hydroxyethyl)eicosa-5,8,11,14-tetraenamide (CHEBI:107655). This is a
+# defect in the release process, not in one term, so the fix is in the export,
+# not the records. Measured on 2026-12-31 against the release 258 flat files,
+# chebi.obo and chebi.owl; the full list and the script are in
+# chebi-scratch/smiles-backslash/.
 # Evidence: https://www.ebi.ac.uk/chebi/backend/api/public/compound/36183/,
 # https://www.ebi.ac.uk/chebi/backend/api/public/compound/15523/,
 # https://github.com/chemkg/chemrof/issues/101,
-# https://github.com/chemkg/chemrof/pull/107
-# Detected by manual; verified 2026-12-12.
+# https://github.com/chemkg/chemrof/pull/107,
+# https://github.com/chemkg/chemrof/issues/129,
+# https://github.com/chemkg/chemrof/blob/e71e2bb6450e018fc9d58c5335ce8d6a6d22e606/chebi-scratch/smiles-backslash/README.md
+# Detected by manual; verified 2026-12-31.
