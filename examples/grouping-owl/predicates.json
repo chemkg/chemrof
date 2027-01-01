@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "iri_map": {"classes": {
+    "Molecule": "urn:demo:Molecule",
+    "Nucleobase": "urn:demo:Nucleobase",
+    "PurineNucleobase": "urn:demo:PurineNucleobase",
+    "PurineContainingCompound": "urn:demo:PurineContainingCompound",
+    "NeutralFiveNBase": "urn:demo:NeutralFiveNBase",
+    "Unresolved": "urn:demo:Unresolved"
+  }},
+  "predicates": {
+    "purineSkeleton@1": {
+      "iri": "urn:demo:purineSkeleton-v1",
+      "kind": "smarts",
+      "meaning": "Contains this fused purine atom topology, allowing any bond order and substitution.",
+      "scope": "One connected molecule as supplied, including its charge and tautomer.",
+      "conventions": "RDKit sanitized SMILES, no standardization, HasSubstructMatch with useChirality=True.",
+      "smarts_string": "[#7]1~[#6]~[#7]~[#6]2~[#6]~1~[#7]~[#6]~[#7]~[#6]~2",
+      "implementation": "external.py#purine_skeleton",
+      "evaluator_version": "demo 1 / RDKit 2026.09.3"
+    },
+    "neutralFiveN@1": {
+      "iri": "urn:demo:neutralFiveN-v1",
+      "kind": "procedure",
+      "meaning": "Exactly five nitrogen atoms and zero net formal charge.",
+      "scope": "One connected molecule as supplied, including its charge and tautomer.",
+      "conventions": "RDKit sanitized SMILES, all atoms, any isotope, no neutralization.",
+      "implementation": "external.py#neutral_five_n",
+      "evaluator_version": "demo 1 / RDKit 2026.09.3"
+    }
+  },
+  "records": [
+    {"id":"PurineNucleobase", "type":"GroupingByIntersection", "definition_complete":true,
+     "intersection_of_classes":["Nucleobase","PurineContainingCompound"]},
+    {"id":"PurineContainingCompound", "type":"GroupingBySmarts", "definition_complete":true,
+     "genus":"Molecule", "predicate":"purineSkeleton@1",
+     "smarts_string":"[#7]1~[#6]~[#7]~[#6]2~[#6]~1~[#7]~[#6]~[#7]~[#6]~2"},
+    {"id":"NeutralFiveNBase", "type":"GroupingByGenusAndDifferentiae", "definition_complete":true,
+     "genus":"Nucleobase", "differentiae":[{"predicate":"neutralFiveN@1"}]},
+    {"id":"Unresolved", "type":"GroupingByGenusAndDifferentiae", "definition_complete":true,
+     "genus":"Molecule", "differentiae":[{"predicate":"neutralFiveN@1"},{"predicate":"missing@1"}]}
+  ]
+}

@@ -211,6 +211,8 @@ class GroupingRegistry:
         return _in_range(value, lo, hi)
 
     def _evaluate(self, d: dict, mol: Chem.Mol, key: str) -> bool:
+        if "predicate" in d or any("predicate" in diff for diff in d.get("differentiae", [])):
+            raise ValueError("A versioned predicate requires a matching external evaluator")
         kind = metaclass_of(d)
         if kind == "GroupingBySmarts":
             pattern = _smarts(d["smarts_string"])

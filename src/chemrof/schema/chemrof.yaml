@@ -293,11 +293,54 @@ classes:
     examples:
       - value: nucleobase
     title: molecule grouping class
+  StructuralPredicate:
+    description: >-
+      A versioned unary condition on a molecule. The compiler registry keys these
+      specifications by predicate. Each IRI denotes a pattern
+      individual. Implementation references are inert provenance.
+    attributes:
+      predicate:
+        identifier: true
+        range: string
+        pattern: '^[A-Za-z][A-Za-z0-9._-]*@[1-9][0-9]*$'
+      iri:
+        range: uri
+        required: true
+        description: Dedicated OWL pattern individual IRI for this version.
+      kind:
+        range: StructuralPredicateKind
+        required: true
+      meaning:
+        range: string
+        required: true
+        description: Necessary and sufficient test for a positive result.
+      scope:
+        range: string
+        required: true
+        description: Applicable subjects, chemical forms and representation boundaries.
+      conventions:
+        range: string
+        required: true
+        description: Normalization and matching conventions.
+      implementation:
+        range: string
+        required: true
+        description: Reference to the implementation of the test.
+      evaluator_version:
+        range: string
+        required: true
+        description: Version of the evaluator including relevant dependencies.
+    slots:
+      - smarts_string
   GroupingBySmarts:
     is_a: MoleculeGroupingClass
-    description: A grouping meta-pattern whose members are the individuals of a genus class that additionally match a SMARTS substructure pattern. SMARTS matching is a computational (non-DL) criterion, so the OWL rendering asserts only the genus as a necessary superclass (SubClassOf) and carries the SMARTS as an annotation for external cheminformatics classification. Concrete groupings are supplied as data instances (genus + smarts_string), not as schema subclasses.
+    description: >-
+      Members of a genus matching a SMARTS substructure. The native template gives
+      only the necessary genus. The grouping compiler can include the external
+      match restriction when an explicit predicate binding agrees with the exact pattern.
     slots:
       - genus
+      - predicate
     slot_usage:
       classifies:
         range: Molecule
@@ -497,10 +540,10 @@ classes:
     description: >-
       A genus-differentia grouping meta-pattern whose definition is the conjunction of a genus and one or
       more differentiae, each a GroupingDifferentia restricting a named ChEMROF property (exact value or
-      integer range) or the count of a named group. This is the general composition form ("tier 2") of
+      integer range), counting a named group or referencing a structural predicate. This is the general composition form ("tier 2") of
       which GroupingByGenusAndRangeRestriction, GroupingByGenusAndPropertyValue and
-      GroupingByGenusAndGroupCount are the single-differentia special cases. Renders to an OWL
-      EquivalentClasses axiom; class definitions carry no code, only property names and values.
+      GroupingByGenusAndGroupCount are the single-differentia special cases. Use the grouping
+      compiler for predicates. The native template falls back to the genus for these records.
     slots:
       - genus
       - differentiae
@@ -514,6 +557,9 @@ classes:
       owl_rendering: equivalent_class
       definition_tier: tier2
       owl.template: |-
+        {% if differentiae | selectattr('predicate', 'defined') | selectattr('predicate') | list %}
+        SubClassOf({{id}} {{genus}})
+        {% else %}
         EquivalentClasses(
           {{id}}
           ObjectIntersectionOf(
@@ -524,6 +570,7 @@ classes:
             DataSomeValuesFrom({{d.on_property}} DatatypeRestriction(xsd:integer{% if d.min_value is defined and d.min_value is not none and d.min_value != '' %} xsd:minInclusive "{{d.min_value}}"^^xsd:integer{% endif %}{% if d.max_value is defined and d.max_value is not none and d.max_value != '' %} xsd:maxInclusive "{{d.max_value}}"^^xsd:integer{% endif %})){% endif %}{% endfor %}
           )
         )
+        {% endif %}
     examples:
       - value: hydroxy fatty acid
         description: genus fatty acid (CHEBI:35366), differentia at least one alcoholic hydroxy group.
@@ -532,7 +579,7 @@ classes:
     description: >-
       One differentia of a GroupingByGenusAndDifferentiae definition. Exactly one form is used - counted_group
       with min_value/max_value (a group count); on_property with value (an exact property value); or
-      on_property with min_value/max_value (an integer range).
+      on_property with min_value/max_value (an integer range) or predicate (a structural condition).
     slots:
       - on_property
       - value
@@ -540,6 +587,7 @@ classes:
       - min_value
       - max_value
       - counted_group
+      - predicate
     title: grouping differentia
   ClassificationExample:
     description: >-
@@ -2738,6 +2786,10 @@ slots:
     range: MoleculeGroupingClass
     description: The grouping class that a component of a member of a GroupingByGenusAndComponent belongs to.
     title: component in class
+  predicate:
+    range: StructuralPredicate
+    inlined: false
+    description: Reference to an explicitly bound condition by name and positive integer version.
   differentiae:
     annotations:
       owl.ignore: true
@@ -4115,6 +4167,12 @@ slots:
     range: float
     title: score
 enums:
+  StructuralPredicateKind:
+    permissible_values:
+      smarts:
+        description: Substructure test with a required smarts_string.
+      procedure:
+        description: Named external procedure without a SMARTS field.
   ThermodynamicQuantityTypeEnum:
     description: >-
       Thermodynamic quantities that can be reported for a reaction. Transformed

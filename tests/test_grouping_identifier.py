@@ -196,3 +196,9 @@ class TestCLI:
         rows = self._rows("--config", str(CONFIG), "--canonical")
         assert len(rows) == len(definitions)
         assert all(len(r) == 5 and r[4].startswith("{") for r in rows)
+
+
+def test_predicate_version_changes_identity():
+    a = dict(ACID, predicate="acid@1")
+    b = dict(a, predicate="acid@2")
+    assert grouping_ids([a]) != grouping_ids([b])

@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "CHEBI:33856",
+      "name": "aromatic amino acid",
+      "intersection_of_classes": [
+        "CHEBI:33709",
+        "CHEBI:33655"
+      ],
+      "type": "GroupingByIntersection"
+    },
+    {
+      "id": "chemrof:AldoseOrKetose",
+      "name": "aldose or ketose unit",
+      "union_of_classes": [
+        "chemrof:AldoseUnit",
+        "chemrof:KetoseUnit"
+      ],
+      "type": "GroupingByUnion"
+    },
+    {
+      "id": "CHEBI:18133",
+      "name": "hexose",
+      "genus": "CHEBI:35381",
+      "on_property": "chemrof:carbon_atom_count",
+      "min_value": 6,
+      "max_value": 6,
+      "type": "GroupingByGenusAndRangeRestriction"
+    },
+    {
+      "id": "CHEBI:58342",
+      "name": "acyl-CoA(4-)",
+      "genus": "CHEBI:58946",
+      "on_property": "chemrof:elemental_charge",
+      "value": "-4",
+      "value_datatype": "xsd:integer",
+      "type": "GroupingByGenusAndPropertyValue"
+    },
+    {
+      "id": "CHEBI:17855",
+      "name": "triglyceride",
+      "genus": "CHEBI:47778",
+      "counted_group": "chemrof:CarboxylicEsterGroup",
+      "min_value": 3,
+      "max_value": 3,
+      "type": "GroupingByGenusAndGroupCount"
+    },
+    {
+      "id": "chemrof:HalogenMolecularEntitySalts",
+      "name": "halogen molecular entity, salts",
+      "genus": "chemrof:OrdinarySalt",
+      "component_in_class": "chemrof:HalogenMolecularEntitySingleMolecule",
+      "type": "GroupingByGenusAndComponent"
+    },
+    {
+      "id": "CHEBI:23824",
+      "name": "diol",
+      "genus": "CHEBI:33822",
+      "differentiae": [
+        {
+          "counted_group": "CHEBI:43176",
+          "min_value": 2,
+          "max_value": 2
+        },
+        {
+          "on_property": "chemrof:is_neutral_form",
+          "value": "true",
+          "value_datatype": "xsd:boolean"
+        }
+      ],
+      "type": "GroupingByGenusAndDifferentiae"
+    },
+    {
+      "name": "carboxylic acid",
+      "id": "CHEBI:33575",
+      "genus": "chemrof:NeutralOrPermanentlyChargedOrganicMolecule",
+      "smarts_string": "[CX3](=O)[OX2H1]",
+      "type": "GroupingBySmarts"
+    },
+    {
+      "id": "chemrof:DicarboxylicAcidAnion",
+      "name": "dicarboxylic acid anion",
+      "conjugate_base_of": "CHEBI:35692",
+      "type": "AcidAnionGroupingClass"
+    }
+  ],
+  "iri_map": {
+    "classes": {
+      "CHEBI:17855": "http://purl.obolibrary.org/obo/CHEBI_17855",
+      "CHEBI:18133": "http://purl.obolibrary.org/obo/CHEBI_18133",
+      "CHEBI:23824": "http://purl.obolibrary.org/obo/CHEBI_23824",
+      "CHEBI:33575": "http://purl.obolibrary.org/obo/CHEBI_33575",
+      "CHEBI:33655": "http://purl.obolibrary.org/obo/CHEBI_33655",
+      "CHEBI:33709": "http://purl.obolibrary.org/obo/CHEBI_33709",
+      "CHEBI:33822": "http://purl.obolibrary.org/obo/CHEBI_33822",
+      "CHEBI:33856": "http://purl.obolibrary.org/obo/CHEBI_33856",
+      "CHEBI:35381": "http://purl.obolibrary.org/obo/CHEBI_35381",
+      "CHEBI:43176": "http://purl.obolibrary.org/obo/CHEBI_43176",
+      "CHEBI:47778": "http://purl.obolibrary.org/obo/CHEBI_47778",
+      "CHEBI:58342": "http://purl.obolibrary.org/obo/CHEBI_58342",
+      "CHEBI:58946": "http://purl.obolibrary.org/obo/CHEBI_58946",
+      "chemrof:AldoseOrKetose": "https://w3id.org/chemrof/AldoseOrKetose",
+      "chemrof:AldoseUnit": "https://w3id.org/chemrof/AldoseUnit",
+      "chemrof:CarboxylicEsterGroup": "https://w3id.org/chemrof/CarboxylicEsterGroup",
+      "chemrof:DicarboxylicAcidAnion": "https://w3id.org/chemrof/DicarboxylicAcidAnion",
+      "chemrof:HalogenMolecularEntitySalts": "https://w3id.org/chemrof/HalogenMolecularEntitySalts",
+      "chemrof:HalogenMolecularEntitySingleMolecule": "https://w3id.org/chemrof/HalogenMolecularEntitySingleMolecule",
+      "chemrof:KetoseUnit": "https://w3id.org/chemrof/KetoseUnit",
+      "chemrof:NeutralOrPermanentlyChargedOrganicMolecule": "https://w3id.org/chemrof/NeutralOrPermanentlyChargedOrganicMolecule",
+      "chemrof:OrdinarySalt": "https://w3id.org/chemrof/OrdinarySalt"
+    },
+    "data_properties": {
+      "chemrof:carbon_atom_count": {
+        "iri": "https://example.org/grouping/carbonCount",
+        "datatype": "xsd:integer"
+      },
+      "chemrof:elemental_charge": {
+        "iri": "https://example.org/grouping/netCharge",
+        "datatype": "xsd:integer"
+      },
+      "chemrof:is_neutral_form": {
+        "iri": "https://example.org/grouping/neutral",
+        "datatype": "xsd:boolean"
+      }
+    },
+    "object_properties": {
+      "counted_group": "https://example.org/grouping/hasOccurrence",
+      "component_in_class": "https://example.org/grouping/hasComponent"
+    }
+  }
+}
