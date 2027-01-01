@@ -50,10 +50,23 @@ give the opposite configuration.
 ## Effect on ChEMROF
 
 Grouping examples whose SMILES were taken from a semsql build of ChEBI carry the stripped form.
-68 classification examples, across 54 groupings, have fewer defined E/Z configurations than
-ChEBI's database: 36 are exact copies of the release SMILES, and 32 are the release SMILES
-rewritten. None of the 68 verdicts changes when the database SMILES is used instead, because no
-current grouping depends on E/Z. They are listed in `chemrof_examples.tsv`.
+68 classification examples, across 54 groupings, had fewer defined E/Z configurations than
+ChEBI's database: 36 were exact copies of the release SMILES, and 32 were the release SMILES
+rewritten. Each is the same molecule as the database record once stereo is ignored, and none of the
+68 verdicts changes with the database SMILES, because no current grouping depends on E/Z.
+`chemrof_examples.tsv` lists them as found. They now carry ChEBI's database SMILES, so re-running
+`measure.py` writes an empty table.
+
+Other ChEMROF data sampled from the release still carry stripped SMILES (release 258, rows whose
+SMILES has fewer defined E/Z configurations than the database record):
+
+| file | rows | affected |
+|---|---|---|
+| `src/data/reviewed_labels/chebi.tsv` | 11,981 | 1,695 |
+| `src/data/charge_scope/probes.tsv` | 2,629 | 107 |
+
+The reviewed labels were judged against these structures, so a label for a class that depends on
+E/Z may need reviewing again, not only its SMILES replacing.
 
 ## Files
 
