@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChEMROF grouping compiler v2 JSON messages",
+  "oneOf": [
+    {"$ref": "#/$defs/request"},
+    {"$ref": "#/$defs/response"},
+    {"$ref": "#/$defs/error"}
+  ],
+  "$defs": {
+    "predicates": {
+      "type": "object", "propertyNames": {"pattern": "^[A-Za-z][A-Za-z0-9._-]*@[1-9][0-9]*$"},
+      "additionalProperties": {"$ref": "#/$defs/spec"}
+    },
+    "text": {"type": "string", "pattern": "\\S"},
+    "spec": {
+      "type": "object", "additionalProperties": false,
+      "required": ["iri", "kind", "meaning", "scope", "conventions", "implementation", "evaluator_version"],
+      "properties": {
+        "iri": {"$ref": "#/$defs/iri"},
+        "kind": {"enum": ["smarts", "procedure"]},
+        "meaning": {"$ref": "#/$defs/text"},
+        "scope": {"$ref": "#/$defs/text"},
+        "conventions": {"$ref": "#/$defs/text"},
+        "implementation": {"$ref": "#/$defs/text"},
+        "evaluator_version": {"$ref": "#/$defs/text"},
+        "smarts_string": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"kind": {"const": "smarts"}}},
+      "then": {"required": ["smarts_string"]},
+      "else": {"not": {"required": ["smarts_string"]}}
+    },
+    "iri": {"type": "string", "pattern": "^(https?://|urn:)", "format": "iri"},
+    "counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "descriptor": {
+      "type": "object", "required": ["iri", "datatype"], "additionalProperties": false,
+      "properties": {
+        "iri": {"$ref": "#/$defs/iri"},
+        "datatype": {"enum": ["xsd:boolean", "xsd:integer", "xsd:string"]}
+      }
+    },
+    "request": {
+      "type": "object", "required": ["version", "records", "iri_map", "predicates"], "additionalProperties": false,
+      "properties": {
+        "version": {"const": 2},
+        "predicates": {"$ref": "#/$defs/predicates"},
+        "records": {"type": "array", "items": {"type": "object"}},
+        "iri_map": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "classes": {"type": "object", "propertyNames": {"minLength": 1}, "additionalProperties": {"$ref": "#/$defs/iri"}},
+            "data_properties": {"type": "object", "propertyNames": {"minLength": 1}, "additionalProperties": {"$ref": "#/$defs/descriptor"}},
+            "object_properties": {
+              "type": "object", "additionalProperties": false,
+              "properties": {"counted_group": {"$ref": "#/$defs/iri"}, "component_in_class": {"$ref": "#/$defs/iri"}}
+            }
+          }
+        }
+      }
+    },
+    "row": {
+      "type": "object", "required": ["id", "type", "status", "axioms", "diagnostics", "external_predicates", "predicate_dependencies", "circular"],
+      "properties": {
+        "external_predicates": {"type": "array", "items": {"type": "string"}},
+        "predicate_dependencies": {"type": "array", "items": {"type": "string"}},
+        "circular": {"type": "boolean"},
+        "id": {"type": ["string", "null"]},
+        "type": {"type": "string"},
+        "status": {"enum": ["equivalent", "partial", "skipped"]},
+        "axioms": {"type": "array", "items": {"type": "string"}},
+        "diagnostics": {
+          "type": "array", "items": {
+            "type": "object", "required": ["code", "path"],
+            "properties": {"code": {"type": "string"}, "path": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "response": {
+      "type": "object", "required": ["version", "ontology", "records", "coverage", "predicates"],
+      "properties": {
+        "version": {"const": 2},
+        "ontology": {"type": "string"},
+        "predicates": {"$ref": "#/$defs/predicates"},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/row"}},
+        "coverage": {
+          "type": "object", "required": ["by_rule", "by_reason", "with_direct_predicates", "with_predicates"],
+          "properties": {
+            "with_direct_predicates": {"type": "integer", "minimum": 0},
+            "with_predicates": {"type": "integer", "minimum": 0},
+            "by_rule": {"type": "object", "additionalProperties": {"$ref": "#/$defs/counts"}},
+            "by_reason": {"$ref": "#/$defs/counts"}
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object", "required": ["version", "error"], "additionalProperties": false,
+      "properties": {"version": {"const": 2}, "error": {"type": "string"}}
+    }
+  }
+}

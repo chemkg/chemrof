@@ -94,7 +94,7 @@ class SlotRoles(_Strict):
     #: CURIEs that are not groupings (properties, datatypes); expanded to IRIs
     iri: list[str] = ["on_property", "value_datatype"]
     #: strings compared as written (surrounding whitespace stripped)
-    string: list[str] = ["smarts_string"]
+    string: list[str] = ["smarts_string", "predicate"]
     #: literal values: booleans and numbers normalised, other strings as written
     value: list[str] = ["value"]
     #: multivalued nested objects, each canonicalised with these same rules; order not significant

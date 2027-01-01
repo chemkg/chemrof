@@ -32,6 +32,7 @@ Repository layout:
 - schema: [src/chemrof/schema/chemrof.yaml](src/chemrof/schema/chemrof.yaml)
   (the other files in that directory are generated)
 - grouping definitions and other examples: [src/data/examples/valid](src/data/examples/valid)
+- [Compile grouping records to OWL with an explicit IRI map](examples/grouping-owl/README.md)
 - upstream findings: [src/data/findings](src/data/findings)
 - documentation source: [src/docs](src/docs)
 - 2021–2024 exemplar database (frozen): [database](database)

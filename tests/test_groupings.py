@@ -220,3 +220,10 @@ class TestCli:
         assert "CHEBI:15904" in result.output  # long-chain fatty acid
         assert "CHEBI:26607" in result.output  # saturated fatty acid
         assert "CHEBI:28868" not in result.output  # not the anion
+
+
+def test_external_predicate_requires_explicit_evaluator():
+    rule = {"id": "chemrof:X", "type": "GroupingBySmarts", "genus": "CHEBI:23367",
+            "smarts_string": "C", "predicate": "carbon@1"}
+    with pytest.raises(ValueError, match="external evaluator"):
+        GroupingRegistry([rule]).is_member(rule["id"], "C")
